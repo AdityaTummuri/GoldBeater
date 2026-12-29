@@ -8,6 +8,7 @@ Included
 Loaded by the pages it makes, from cdn.jsdelivr.net
 - Typefaces from Fontsource, SIL Open Font License 1.1.
 - Matter.js 0.20.0, MIT, in games only.
+- Three.js 0.185.1, MIT, in pages with a 3D scene only.
 
 Formats followed
 - DESIGN.md, google-labs-code/design.md, Apache-2.0. The format only; no code is included.
