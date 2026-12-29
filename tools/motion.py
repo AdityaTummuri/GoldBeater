@@ -1,13 +1,13 @@
 """Films and measures lib/motion.mjs in a real browser: page transitions, openings, sections, buttons, the calm, print,
 script-off and narrow versions, load and frame times, the studio's sandbox, and every sound.
-First: npm ci --prefix tools ; pip install playwright pillow numpy ; playwright install --with-deps chromium
+First: npm ci --prefix tools ; pip install playwright pillow numpy
 python3 tools/motion.py OUT [parts, comma separated] [looks, comma separated]
 parts: transitions open scroll buttons safe narrow load frames sound studio audio. Prints ok or FAIL for each check and
 exits 1 if any failed. Pictures land in OUT, pages in OUT/pages. Pages whose renderer does not use motion.mjs yet get it added here."""
 import base64, functools, http.server, io, json, os, subprocess, sys, threading
 import numpy as np
 from PIL import Image, ImageDraw
-from common import sync_playwright, page, ARGS, CHROME
+from common import sync_playwright, browser, page
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); O = os.path.abspath(sys.argv[1]); P = os.path.join(O, 'pages'); os.makedirs(O, exist_ok=True)
 ALL = 'transitions open scroll buttons safe narrow load frames sound studio audio'.split(); parts = sys.argv[2].split(',') if len(sys.argv) > 2 and sys.argv[2] else ALL
 BUILD = r"""
@@ -150,9 +150,9 @@ def audio(b):
         X = np.fft.rfft(bed, 2 * len(bed)); w = np.abs(X); w = np.convolve(w, np.ones(401) / 401, 'same') + 1e-9; r = np.fft.irfft(np.abs(X / w) ** 2)[:30 * SR]; k = SR + int(np.abs(r[SR:]).argmax()); ok(abs(r[k] / r[0]) < .3, f'{l} sound: no loop between 1 and 30 s', f'best match {abs(r[k] / r[0]):.2f} at {k / SR:.1f} s'); shots += [(l + ' tap', spectrum(tap[:57600])), (l + ' open', spectrum(opened[:57600])), (l + ' bed 60s', spectrum(bed))]
     sheet('sound', shots, 3, 560); g.context.close()
 
-LINUX = [] if sys.platform == 'darwin' else ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox']; DO = dict(transitions=transitions, open=opening, scroll=scroll, buttons=buttons, safe=safe, narrow=narrow, load=load, frames=frames, sound=sounds, studio=studio)
+DO = dict(transitions=transitions, open=opening, scroll=scroll, buttons=buttons, safe=safe, narrow=narrow, load=load, frames=frames, sound=sounds, studio=studio)
 with sync_playwright() as p:
-    b = p.chromium.launch(executable_path=None if LINUX else CHROME, args=[*ARGS, *LINUX])
+    b = browser(p)
     for part in parts:
         for l in LOOKS if part in DO else [None]:
             try: DO[part](b, l) if l else audio(b)

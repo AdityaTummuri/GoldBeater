@@ -30,10 +30,10 @@ For another MCP app, download this repository and point the app at the server:
 
 ## What it makes
 
-- **Site:** hero with live artwork, features, steps, menus or price lists, plans, questions, opening hours. Every section is optional.
-- **App:** a records app with search, filters, undo and CSV export. It saves in the visitor's browser.
-- **Dashboard:** from finished numbers, or straight from a CSV. The tool does the sums and ignores an unfinished month.
-- **Document:** a report, proposal or guide that prints cleanly.
+- **Site:** hero with live or 3D artwork, features, steps, menus or price lists, plans, questions, opening hours. Every section is optional, and each look has two opening layouts.
+- **App:** a records app with search, filters, sorting, totals, undo and CSV export. It saves in the visitor's browser.
+- **Dashboard:** from finished numbers, or straight from a CSV. The tool does the sums, shows missing months as gaps and refuses to guess at unclear dates or mixed currencies.
+- **Document:** a report, proposal, menu or guide with tables and charts that prints cleanly.
 - **README:** clean Markdown and a banner in the brand's own lettering, for light and dark mode. This page was made with it.
 - **Game:** a stacking game with real physics, built from the brand's own words.
 - **Art:** one script that adds the brand's moving artwork to any page you already have.
@@ -42,26 +42,34 @@ For another MCP app, download this repository and point the app at the server:
 
 | Command | What it does |
 |---|---|
-| `brand` | Sets the name, look and colour, writes `DESIGN.md`, and restyles everything already made |
-| `slots` | Shows what content a kind needs |
-| `make` | Renders it, or edits one line with `set` |
+| `make` | Makes everything asked for in one call, brand included. Later edits send only the changed words with `set` |
+| `brand` | Changes the name, look, colour, language or artwork, and restyles everything already made |
+| `slots` | Shows more detail on the content a kind can take. Not needed before `make` |
 | `check` | Scores a page or README for generated-looking design and fixes the safe problems |
 
 ## What it saves
 
-We gave Claude Haiku one brief twice: a website, a dashboard from a CSV and a README.
+The same briefs, given to the same models with and without Goldbeater. Whole sessions, thousand tokens:
 
-| | With Goldbeater | Alone |
-|---|---|---|
-| Content the model wrote | about 600 tokens | about 7,200 tokens |
-| Time | 28 seconds | 76 seconds |
-| Slop check, site | 100 | 58 |
+| Model | Brief | Without | With |
+|---|---|---|---|
+| Claude Haiku | Wine bar, 3 runs each | 134 | 80 |
+| Claude Haiku | Running event, 3 runs each | 320 | 81 |
+| Claude Sonnet | Wine bar, 1 run each | 119 | 77 |
+| Codex gpt-6-luna | Wine bar, 1 run each | 46 | 29 |
+| Gemini Helium | Wine bar, 1 run each | 201 | 58 |
 
-This is one run, with tokens estimated at four characters each. Reading the brief and the tool's instructions costs tokens in both cases, so the saving on a whole session is smaller. The slop check is our own; an outside checker, Unslop, was less kind to both. [All results](results/README.md) are in this repository.
+On Haiku the wine bar cost 0.46 cents instead of 1.35. These are few runs on one day. Some runs without Goldbeater also checked their pages in a browser, which adds tokens. [Method, all rows and failures](results/session.md).
 
-## Six looks
+## Eight looks
 
-`porcelain`, `oxblood`, `signal`, `lagoon`, `alloy` and `press`. Each sets the colour, type, page structure and artwork. The artwork is seeded by the brand name, so two brands on one look still get different pictures. Any lead colour works: text is corrected until it is readable.
+`porcelain`, `oxblood`, `signal`, `lagoon`, `alloy`, `press`, `orchard` and `velvet`. Each sets the colour, type, page structure, artwork, motion and sound. The brand name picks the artwork and one of two opening layouts, so two brands on one look still differ. Any lead colour works: text is corrected until it is readable.
+
+Six looks open with a 3D scene. It loads after the page is showing, and the still artwork stays if 3D is blocked, the device is weak or the visitor prefers less motion. Sound is off until the visitor turns it on.
+
+## Languages
+
+Send `lang`, such as `fr` or `ar`. The page's own labels are built in for French, Spanish, German, Portuguese, Italian, Arabic, Hebrew, Japanese, Chinese (simplified and traditional) and Hindi, and right-to-left pages are mirrored. For other languages, send the labels too. No native speaker has checked the translations yet.
 
 ## One file holds the brand
 
@@ -71,7 +79,7 @@ This is one run, with tokens estimated at four characters each. Reading the brie
 
 ```sh
 node cli.mjs brand --name "Second Shutter" --what "camera repair shop"
-node cli.mjs slots site
+node cli.mjs slots site    # what to put in content.json
 node cli.mjs make site content.json
 node cli.mjs check index.html --fix
 ```
@@ -80,11 +88,11 @@ node cli.mjs check index.html --fix
 
 ## Safe by default
 
-It will not replace a file it did not make, or one you have edited, unless you allow it. It then keeps the old copy in `.goldbeater/backup`. The server makes no network calls. The pages it makes load typefaces, and Matter.js for the game, from jsDelivr.
+It will not replace a file it did not make, or one you have edited, unless you allow it. It then keeps the old copy in `.goldbeater/backup`. The server makes no network calls. The pages it makes load typefaces, Matter.js for the game and three.js for 3D scenes from jsDelivr.
 
 ## Known limits
 
-Each kind has a fixed set of sections. For a layout it does not offer, write your own page and use `art` and `check`. Forms, payments and logins are not included. Apps keep data in one browser. Dates in a CSV must look like 2026-05-31.
+Each kind has a fixed set of sections. For a layout it does not offer, write your own page and use `art` and `check`. Forms, payments and logins are not included. Apps keep data in one browser. Tested in Chrome only: not yet in Safari, Firefox or with a screen reader.
 
 ## Credits
 

@@ -91,7 +91,7 @@ The runs without Goldbeater come from the benchmark on `gb/evals`. They had a sm
 - Antigravity cannot hide the user's own plugins, so compare its rows only with each other.
 - Tokens are the client's own figures. Facts are the benchmark's rules. The first 56 runs were checked in a browser. The rest were checked from the file text, which gave the same count on all 56.
 - "Before" is the code at `14c3c73` for Haiku, luna and Gemini, and `main` at `3112709` for Sonnet and astra.
-- **The new design was measured with new server instructions that are not in this branch**, because `server.mjs` belongs to another task. The old text still says "Order: brand, slots, make". The figures hold only once it is replaced.
+- The server instructions measured are the ones now in `server.mjs`.
 - The luna and astra rows after the change, and the astra row before it, had the extra line about browsers. The luna row before it did not.
 - The tool and skill text measured is the text committed. The code behind it was trimmed after the runs, and those trims were tested but not measured with a model.
 

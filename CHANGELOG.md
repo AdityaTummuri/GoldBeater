@@ -3,6 +3,13 @@
 ## 0.2.0, not released
 
 ### New
+- `make` takes the brand and every file in one call. On the models measured, a whole session takes about 40 to 60% fewer tokens than before (`results/session.md`).
+- Two looks: `orchard`, with overprinted fruit, and `velvet`, with brushed velvet and brass.
+- Languages: built-in labels in 11 languages, right-to-left pages, and local dates and numbers.
+- 3D opening scenes for six looks, light effects for the other two, transitions in each look's own style, and optional sound that is off by default.
+- Two opening layouts for each look, and more kinds of question, visit and footer sections.
+- The studio edits every word by hand, has a phone view and undo, and shows previews in a sealed frame.
+- Every sample brand has its own records, figures and document.
 - The game is rebuilt: a poster start screen, blocks and ground of its own in each look, combos, pause, optional sound, and play without Matter.js.
 - Each look has its own page structure for sites, apps and documents.
 - Sites have a phone menu. Dashboards have a lead number, small trend lines and a data table that works without scripts.
@@ -20,6 +27,8 @@
 - The server keeps running after bad messages.
 
 ### Changed
+- Pages no longer wait for the font server before they appear.
+- The skill opens by name only. The tool text now says what a model needs.
 - Raw HTML in README text is shown as text.
 - A button with nowhere to lead is left out, and the reply says so.
 
