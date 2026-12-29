@@ -85,3 +85,10 @@ test('dashboard: one or two values still make a trend, the trend fills its colum
   const [one, two, line] = svg(t([[null, 5, null], [3, null, 4], [1, 2, 3]])); assert.equal(one.match(/h0/g).length, 1); assert.equal(two.match(/h0/g).length, 2); assert.equal(line.match(/h0/g).length, 1); for (const s of [one, two, line]) assert.doesNotMatch(s, /NaN|Infinity/); assert.equal(svg(t([[null, null], [7, 7]])).length, 1);
   for (const look of looks) { const h = board(read(['A', 'B']), look), c = css(h); assert.match(c, /\.b ul\{flex:1;[^}]*align-content:space-between[^}]*padding-bottom:calc\(46px \+ var\(--foot,46px\)\)/); assert.match(h, /setProperty\('--foot',B\+'px'\)/); assert.match(c, /\.t \.tr\{width:32%\}/); }
 });
+test('dashboard: one style of decimals within a column, and no figure is rounded further than it was', () => {
+  const rows = [[183000, 'A'], [138930, 'B'], [4315, 'C']].map(([v, n]) => `2026-01-01,${v},${n}`).join('\n'), d = fromCsv({ csv: 'a.csv', date: 'date', value: 'sales', group: 'area', unit: '$' }, `date,sales,area\n${rows}`); assert.deepEqual(d.table.rows.map((r) => r[1]), ['$183.0k', '$138.9k', '$4,315']);
+  const list = (V, unit) => [...board({ breakdown: { title: 'x', unit, items: V.map((value, i) => ({ name: 'n' + i, value })) } }).matchAll(/<\/span><b>([^<]*)<\/b><i/g)].map((m) => m[1]); assert.deepEqual(list([12.46, 3, 2.75], ''), ['12.46', '3.00', '2.75']); assert.deepEqual(list([5, 3], ''), ['5', '3']); assert.deepEqual(list([1250000, 12500000], ''), ['1.25M', '12.50M']);
+});
+test('fades between the artwork and its ground carry fine grain, on screen only', () => {
+  for (const look of looks) { assert.match(css(board({}, look)), /\.ha::after\{[^}]*feTurbulence/); const c = css(paper(TWO, look)); assert.match(c, /\.ca::after\{[^}]*feTurbulence/); assert.doesNotMatch(c.split('@media print')[1], /feTurbulence/); }
+});
