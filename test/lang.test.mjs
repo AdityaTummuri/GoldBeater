@@ -133,7 +133,7 @@ const linked = (h) => { const ids = [...h.matchAll(/ id="([^"]*)"/g)].map((m) =>
 test('a site says its own words in the language of the page', () => {
   for (const lang of W.SPOKEN) {
     const p = own({ lang }); p.make('site', FULL); const h = p.file('index.html'), w = W.translated('site', lang), t = seen(h).replace(/&#(\d+);/g, (_, n) => String.fromCharCode(n)); linked(h);
-    for (const k of Object.keys(SITE)) if (!['main', 'footer', 'sound'].includes(k)) assert.ok(t.includes(w[k]) || k === 'offer' || k === 'about', `${lang} ${k}`); assert.doesNotMatch(t, /What you get|How it works|Opening hours|Questions?(?=Visit)|Visit\b/, lang); assert.doesNotMatch(h, /aria-label="(?:Main|Footer)"|[\ue010\ue011]/, lang);
+    for (const k of Object.keys(SITE)) if (!['main', 'footer'].includes(k)) assert.ok(t.includes(w[k]) || k === 'offer' || k === 'about', `${lang} ${k}`); assert.doesNotMatch(t, /What you get|How it works|Opening hours|Questions?(?=Visit)|Visit\b/, lang); assert.doesNotMatch(h, /aria-label="(?:Main|Footer)"|[\ue010\ue011]/, lang);
   }
 });
 test('a site in a language we have no words for marks ours as English, and takes them from the content safely', () => {
