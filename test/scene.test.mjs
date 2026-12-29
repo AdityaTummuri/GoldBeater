@@ -59,13 +59,13 @@ test('three.js is pinned, and the hashes are those of the files', (t) => {
 });
 
 // A small stand-in for the browser, enough to run the shared part and watch what it asks for.
-function world({ calm = false, saveData = false, cores = 8, three = 'ok', gl = true, scenes = 1, pics = scenes + 1, drew = true } = {}) {
+function world({ calm = false, saveData = false, cores = 8, three = 'ok', gl = true, scenes = 1, pics = scenes + 1, drew = true, compile = () => Promise.resolve() } = {}) {
   const log = [], win = {}, on = (t) => { const m = {}; t.addEventListener = (n, f) => (m[n] ||= []).push(f); t.fire = (n, e = {}) => (m[n] || []).forEach((f) => f({ preventDefault() {}, ...e })); return t; };
   let io; const frames = [];
   const canvas = (kind, extra) => on({ kind, dataset: kind === 's' ? { s: JSON.stringify({ id: 'x', c: [], seed: 1 }) } : { fx: 'silk', ...(drew ? { ready: '' } : {}) }, style: {}, isConnected: true, clientWidth: 100, clientHeight: 50, getBoundingClientRect: () => ({ top: 0, left: 0, width: 100, height: 50 }), matches: () => true, removeAttribute() {}, dispatchEvent: (e) => log.push(`${extra} ${e.detail ? 'on' : 'off'}`),
     getContext() { log.push('context'); return gl ? { getExtension: () => ({ loseContext: () => log.push('freed') }) } : null; }, cloneNode() { const n = canvas(kind, extra); n.previousElementSibling = this.previousElementSibling; return n; }, replaceWith(n) { list[list.indexOf(this)] = n; this.isConnected = false; } });
   const list = []; for (let i = 0; i < pics; i++) { const p = canvas('fx', 'pic' + i); list.push(p); if (i < scenes) { const c = canvas('s'); c.previousElementSibling = p; list.push(c); } }
-  const T = { WebGLRenderer: class { constructor() { this.shadowMap = {}; this.debug = {}; } setPixelRatio() {} setSize() {} render() {} dispose() {} async compileAsync() {} }, Color: class {} };
+  const T = { WebGLRenderer: class { constructor() { this.shadowMap = {}; this.debug = {}; } setPixelRatio() {} setSize() {} render() {} dispose() {} compileAsync() { return compile(); } }, Color: class {} };
   const doc = on({ readyState: 'complete', hidden: false, head: { append() {} }, createElement: () => ({}), querySelectorAll: (q) => list.filter((c) => c.isConnected && q.includes(`data-${c.kind}`)) });
   on(win); const ctx = { ...win, document: doc, matchMedia: () => on({ matches: calm }), navigator: { connection: { saveData }, hardwareConcurrency: cores }, getComputedStyle: () => ({ getPropertyValue: () => '', direction: 'ltr' }), devicePixelRatio: 1, innerHeight: 900, performance, console: { warn: () => log.push('warned') }, setTimeout: () => 0, CustomEvent: class { constructor(n, o) { Object.assign(this, o); } }, WebGL2RenderingContext: class {}, requestIdleCallback: (f) => f(), requestAnimationFrame: (f) => frames.push(f),
     IntersectionObserver: class { constructor(f) { io = f; } observe() {} unobserve() {} }, ResizeObserver: class { observe() {} unobserve() {} }, grab: () => { log.push('fetch'); return three === 'ok' ? Promise.resolve(T) : Promise.reject(new Error('blocked')); } };
@@ -108,3 +108,7 @@ test('hopeless frame times end the scene', async () => { const w = world(); awai
 
 test('the hand-over listener sits inside the engine, where add and drop live', () => { const s = scene(resolve({ look: 'oxblood' }), 1).js; assert.match(s, /forEach\(add\);addEventListener\('gb-art',.*drop\(c\)\}\)\}\n/); });
 test('noise drawn around the bowl meets itself, so no cut shows in the rings', () => { const { js } = scene(resolve({ look: 'porcelain' }), 1); assert.match(js, /float nw\(/); assert.doesNotMatch(js, /ns\(vec2\([^)]*\b(?:an|atan)\b/); });
+test('leaving while the shaders still compile frees nothing until they are done', async () => {
+  let done; const w = world({ compile: () => new Promise((r) => { done = r; }) }); await w.see(0, 1); w.win.fire('pagehide'); await w.settle();
+  assert.ok(!w.log.includes('freed')); done(); await w.settle(); assert.ok(w.log.includes('freed'));
+});
