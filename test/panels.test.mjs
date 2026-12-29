@@ -71,3 +71,7 @@ test('document: a contents list only past two printed pages, and on the front pa
   const h = paper(S(4, 'One line.'), 'press'), [front, main] = h.split('<main>'); assert.match(front, /<nav aria-labelledby="contents">[\s\S]*href="#s4"[\s\S]*<\/nav><p class="by"><span>Mara<\/span><span>May 2027</); assert.doesNotMatch(main, /<nav/); assert.match(css(h), /"a s" auto "a n" minmax\(0,1fr\) "a y" auto/);
   assert.doesNotMatch(paper(S(1, 'x'), 'press'), /<nav/);
 });
+test('document: a blank first heading keeps its place, wide tables say they scroll, bare key figures sit on the margin', () => {
+  const table = { columns: ['', 'Small', 'Large'], rows: [['Cup', '$4', '$6']] }, h = paper({ sections: [{ title: 'S', table }] }); assert.match(h, /<th scope="col"><\/th><th scope="col" class="n">Small<\/th><th scope="col" class="n">Large</); assert.doesNotMatch(paper({ sections: [{ table: { columns: ['', ''], rows: [['a', 'b']] } }] }), /<thead/);
+  for (const look of looks) { const c = css(paper(TWO, look)), phone = c.split('@media(max-width:760px)')[1]; assert.match(c, /background-attachment:local,local,scroll,scroll/); assert.match(c.split('@media print')[1], /\.sc\{background:none\}/); assert.match(phone, /tbody th\{min-width:5em;max-width:9em/); assert.ok(phone.includes(`padding-inline:${/oxblood|signal|lagoon/.test(look) ? 24 : 0}px!important`), look); assert.doesNotMatch(c, /section \.sc\{background/); }
+});
