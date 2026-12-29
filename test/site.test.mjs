@@ -95,3 +95,6 @@ test('the phone menu works without script, and motion never hides words', () => 
     assert.equal(check(html, 'html').found.filter((x) => x.sev).length, 0, look);
   }
 });
+test('no brand colour turns a page into something our own checker faults', () => {
+  for (const look of looks) for (const color of COLORS) assert.deepEqual(check(build(look, SAMPLES[look].site, { color }), 'html').found.filter((x) => x.sev).map((x) => x.id), [], `${look} ${color}`);
+});
