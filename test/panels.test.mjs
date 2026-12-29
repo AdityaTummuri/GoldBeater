@@ -4,6 +4,7 @@ import vm from 'node:vm';
 import { app, chip, late, tone } from '../lib/app.mjs';
 import { LOOKS, resolve } from '../lib/looks.mjs';
 import { contrast, rgb } from '../lib/color.mjs';
+import { dashboard, fromCsv } from '../lib/dashboard.mjs';
 
 const looks = Object.keys(LOOKS), ODD = ['', '#ffff00', '#000000', '#ffffff', '#cf1020', '#7a1fa2'], css = (h) => h.match(/<style>([\s\S]*?)<\/style>/)[1], vars = (h, n) => h.match(new RegExp(`--${n}:(#[0-9a-f]{6})`))[1];
 const page = (c, look = 'alloy', color = '') => app(resolve({ look, color }), { name: 'Test' }, c);
@@ -44,4 +45,16 @@ test('app: the artwork strip has its own place in the title row, so words never 
     const h = page(bills([['A', 'Sent', 1, '']]), look, color), c = css(h); assert.match(h, /<h1>[^]*?<\/h1><dl id="figs"><\/dl><div class="sp"><canvas[^>]*><\/canvas><\/div><\/div>/); assert.match(c, /\.sp\{position:relative;flex:1 0 96px;[^}]*min-height:72px;max-height:96px/); assert.match(c, /@media\(max-width:1080px\)\{\.top\{flex-wrap:wrap\}\.sp\{order:1\}#figs\{order:2;flex:1 0 100%\}/);
     assert.doesNotMatch(c, /\.top\{padding-block/); assert.equal(/mask:linear/.test(c), look !== 'press'); if (look === 'press') { assert.equal(vars(h, 'picked'), vars(h, 'paper')); assert.match(c, /tr\.on>:first-child\{box-shadow:inset 4px 0 var\(--field\)\}\[dir=rtl\][^}]*inset -4px/); }
   }
+});
+
+const file = (names, days = 3) => 'date,sales,area\n' + Array.from({ length: days }, (_, d) => names.map((n, i) => `2026-0${d + 1}-01,${100 - i * 10 + d},${n}`).join('\n')).join('\n'), read = (names, c = {}, l) => fromCsv({ csv: 'a.csv', date: 'date', value: 'sales', group: 'area', ...c }, file(names), l), board = (c, look = 'alloy', color = '') => dashboard(resolve({ look, color }), { name: 'Test' }, { title: 'T', ...c });
+test('dashboard: the chart draws four groups, adds up the rest, and never loses one the title names', () => {
+  assert.deepEqual(read(['North', 'Harbour', 'Online', 'Valley']).series.lines.map((l) => l.name), ['Total', 'North', 'Harbour', 'Online', 'Valley']);
+  const six = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], d = read(six); assert.deepEqual(d.series.lines.map((l) => l.name), ['Total', 'Mon', 'Tue', 'Wed', '3 others']);
+  for (let i = 0; i < 3; i++) assert.equal(d.series.lines.slice(1).reduce((s, l) => s + l.values[i], 0), d.series.lines[0].values[i]);
+  assert.deepEqual(read(six, { title: 'SAT was quiet' }).series.lines.map((l) => l.name), ['Total', 'Mon', 'Tue', 'Sat', '3 others']); assert.deepEqual(read(['A+', 'B', 'C', 'D', '2.0 (x', 'F'], { title: 'Why 2.0 (x fell' }).series.lines.map((l) => l.name)[3], '2.0 (x');
+  assert.ok(!read(six, { title: 'Saturated' }).series.lines.some((l) => l.name === 'Sat')); assert.equal(read(six, {}, { lang: 'fr', loc: 'fr-u-ca-gregory-nu-latn' }).series.lines.length, 5);
+});
+test('dashboard: group lines read on the plot and the fill stays behind them', () => {
+  for (const look of looks) for (const color of ODD) { const h = board(read(['A', 'B', 'C', 'D']), look, color); for (let i = 1; i < 6; i++) assert.ok(contrast(vars(h, `series-${i}`), vars(h, 'bg')) >= 4.45, `${look} ${color} ${i}`); assert.match(h, /opacity="\.06"/); }
 });
