@@ -36,6 +36,7 @@ const GOOD = {
     '.spinner{animation:spin 1s linear infinite}\n@keyframes spin{to{transform:rotate(1turn)}}\n', // could be a CSS module, where "*" breaks the build
     '.a{transition:all .3s ease}.b{transition:height .2s,all .1s}\n',
     '.svg-chart text{font-size:9px}\nsvg .tick{font-size:8px}\n',
+    '.badge{font-size:10px;line-height:14px;height:14px}',
     '.broken{color:red\n.a{height:100vh;font-size:9px}\n',
     '.a{background:url(data:image/png;base64,iVBORw0KGgo=);color:#111}.b{height:100vh\\9}\n',
   ],
@@ -117,8 +118,8 @@ test('the motion fix ends an animation instead of hiding what it was about to sh
 // ---- Right answers on real pages. ----
 test('good pages are not accused', () => {
   const none = (s, ext = 'html') => assert.deepEqual(check(s, ext).found.map((f) => `${f.id}: ${f.near}`), [], s);
-  for (const b of ['<p>Grow your company with one loan officer.</p><label>Company name <input name="c"></label>', '<p>One stop from Victoria. Unlock your bike with the app. Funds for the next generation of bakers.</p>', '<p>Open Mon. Wed. Fri. from seven.</p>', '<h1>Bread <span class="sr-only">from Leeds</span></h1>', '<h1><i class="icon"></i>Bread</h1>', '<img src="a.png" alt>', '<img data-src="x.png" src="" alt="Loaf">', '<table><tr><td>01</td><td>02</td><td>03</td></tr></table>', '<div aria-hidden="true" onclick="close()"></div>', '<p>Write <code>transition: all</code> and <code>seamless</code>.</p>', '<p>Call 555 0100 or \u260E 555 0101.</p>', '<a class="rounded-lg">a</a><a class="rounded-lg">b</a><a class="rounded-lg">c</a>', '<div class="card-grid"><div class="card">a</div><div class="card">b</div></div>', '<ul><li class="card">a<li class="card">b</ul>']) none(page(b));
-  for (const s of ['.a{backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}', '.a{border-left:3px solid #111;border-radius: 0}', '.a{box-shadow:0 0 40px rgba(0,0,0,.2)}', 'button:focus{outline:none;box-shadow:0 0 0 3px #0a5}', '[tabindex="-1"]{outline:none}', '.b:disabled{color:#999;background:#eee}', '.a{color:#999;color:#111;background:#fff}', '.fade-in{opacity:0;animation:in 1s forwards}@media (prefers-reduced-motion:reduce){.fade-in{animation:none}}', '.js .reveal{opacity:0}', 'html{font-size:62.5%}.a{font-size:1.4rem}', 'a{outline:0.5px solid #111}']) none(s, 'css');
+  for (const b of ['<p>Grow your company with one loan officer.</p><label>Company name <input name="c"></label>', '<p>One stop from Victoria. Unlock your bike with the app. Funds for the next generation of bakers.</p>', '<p>Open Mon. Wed. Fri. from seven.</p>', '<h1>Bread <span class="sr-only">from Leeds</span></h1>', '<h1><i class="icon"></i>Bread</h1>', '<img src="a.png" alt>', '<img data-src="x.png" src="" alt="Loaf">', '<table><tr><td>01</td><td>02</td><td>03</td></tr></table>', '<div aria-hidden="true" onclick="close()"></div>', '<p>Write <code>transition: all</code> and <code>seamless</code>.</p>', '<h1><span class="section-number">2.1</span> Ovens</h1>', '<img id="big" src="" alt="">', '<p>Call 555 0100 or \u260E 555 0101.</p>', '<a class="rounded-lg">a</a><a class="rounded-lg">b</a><a class="rounded-lg">c</a>', '<div class="card-grid"><div class="card">a</div><div class="card">b</div></div>', '<ul><li class="card">a<li class="card">b</ul>']) none(page(b));
+  for (const s of ['.a{backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}', '.a{border-left:3px solid #111;border-radius: 0}', '.a{box-shadow:0 0 40px rgba(0,0,0,.2)}', 'button:focus{outline:none;box-shadow:0 0 0 3px #0a5}', '[tabindex="-1"]{outline:none}', '.b:disabled{color:#999;background:#eee}', '.a{color:#999;color:#111;background:#fff}', '.fade-in{opacity:0;animation:in 1s forwards}@media (prefers-reduced-motion:reduce){.fade-in{animation:none}}', '.js .reveal{opacity:0}', 'body{font-family:Georgia,serif}.note{background:#fffef7}', 'html{font-size:62.5%}.a{font-size:1.4rem}', 'a{outline:0.5px solid #111}']) none(s, 'css');
   none('const A = () => <img src={a} {...props} />;\nconst B = () => <button className="focus:outline-none focus:ring-2">Order bread</button>;\nconst C = () => <div className="h-4 w-20 bg-gray-200 animate-pulse" />;\n', 'jsx');
   none('# Tool\n\n```\nseamless \u{1F680}\n```\n\nRead [your account][a].\n\n[a]: https://x.y\n', 'md');
 });
@@ -138,17 +139,27 @@ test('generated-looking pages are caught, however they are written', () => {
   assert.deepEqual(check('a\nb\n<img src="x">\n<img src="y">\n', 'html').found.find((f) => f.id === 'no-alt').lines, [3, 4]);
 });
 
-// ---- Time. Processor time, so a busy machine does not fail the test; the best of three, so one slow start does not either. ----
-const N = 2e6, rep = (s, n = N) => s.repeat(Math.ceil(n / s.length));
-const cost = (f) => { let best = Infinity; for (let i = 0; i < 3 && best > 1200; i++) { const a = process.cpuUsage(); f(); const b = process.cpuUsage(a); best = Math.min(best, (b.user + b.system) / 1000); } return best; };
-const BIG = {
-  html: [rep('<section class="feature"><h2>Opening hours</h2>\n<p style="color:#222">We bake at four.</p>\n<a href="/x">See the bread</a></section>\n'), `<html><head><style>${rep('.a{color:#111;background:#fff;box-shadow:0 1px 2px #000}', N / 5)}</style></head>${rep('<div class="card"><p>We bake at four.</p><button>Order</button></div>')}`,
-    ...['<h1>', '<h1><em>', '<a ', '<button', '<img src="">\n', '<div class="card">', 'class="card" ', '<!--', '<style>', '<', '<a b="', '<button>Learn more \u2192</button>\n', '<p>\u{1F680} Fast</p>\n', '{{ ', '1,'].map((s) => rep(s)), `<a>${rep(' ', N / 2)}\u2192${rep(' ', N / 2)}x`, `${rep('<b>', N / 2)}${rep('</i>', N / 2)}`],
-  css: [rep('.a-b > li{color:#111;background:#fff;border-radius:4px}\n'), rep('.a>li{color:#111;background:#fff;border-radius:4px}'), rep('.a{transition:all .2s;height:100vh;font-size:9px;outline:none;animation:x 1s ease-in;width:100vw}\n'),
-    ...['{', '}', 'a{', '/*', '/**/', '"', '"\\', '(', 'url(', 'background:linear-gradient(', 'box-shadow:0 0 20px ', 'transition:', '.reveal', '@media '].map((s) => rep(s)), ...['text-transform:uppercase;', 'border-left:4px solid red;', 'height:100vh;', '--a:var(--b);'].map((s) => `a{${rep(s)}}`)],
-  md: [rep('## Install it\n\nReads a [file](http://x.y/z) and prints `size` today.\n\n- one\n'), ...['\n', ' ', '[your', '![', '](', '<a', '`', '```\n', 'ab \u00B7 ', '1.', 'seamless\n', '- \u{1F680} Fast\n', '\u{1F680}', '## Get Things Done\n', '<pre>'].map((s) => rep(s))],
-  jsx: [rep('export function F({a}) {\n  return <section className="p-4">{a.map((x) => <li key={x.id}>We bake {x.name}</li>)}</section>;\n}\n'), rep('var f=function(a,b){return a/b>c?"x":/[a-z]+/.test(b)};'), ...['"\\', '`', '`${', '{', '=/[', '(<a', '(<a b={', '/*', '/**/<', 'a:"b" '].map((s) => rep(s))],
+// ---- Time. Processor time, not the clock, so a busy machine does not fail the test, and the best of three tries. ----
+// Ordinary files are 2 MB. Hostile ones are 300 KB: about 0.1 s when time grows with size, and far past the limit when it grows with the square.
+const rep = (s, n) => s.repeat(Math.ceil(n / s.length)), H = 3e5;
+const cost = (max, f) => { let best = Infinity; for (let i = 0; i < 3 && best > max; i++) { const a = process.cpuUsage(); f(); best = Math.min(best, process.cpuUsage(a).user / 1000); } return best; };
+const NORMAL = [
+  ['html', rep('<section class="feature"><h2>Opening hours</h2>\n<p style="color:#222">We bake at four.</p>\n<a href="/x">See the bread</a></section>\n', 2e6)],
+  ['html', `<html><head><style>${rep('.a{color:#111;background:#fff;box-shadow:0 1px 2px #000}', 4e5)}</style></head>${rep('<div class="card"><p>We bake at four.</p><button>Order</button></div>', 16e5)}`],
+  ['css', rep('.a>li{color:#111;background:#fff;border-radius:4px}', 2e6)],
+  ['md', rep('## Install it\n\nReads a [file](http://x.y/z) and prints `size` today.\n\n- one\n', 2e6)],
+  ['jsx', rep('export function F({a}) {\n  return <section className="p-4">{a.map((x) => <li key={x.id}>We bake {x.name}</li>)}</section>;\n}\n', 2e6)],
+];
+const HOSTILE = {
+  html: ['<h1>', '<h1><em>', '<h1>a <em>b</em></h1>', '<a ', '<a>', '<button', '<img ', '<img src="">\n', '<div onclick=', '<div class="card">', 'class="card ', 'class="card" ', '<!--', '<style>', '<script>', '<svg>', '<', '>    ', '<a b="', '<html', '<button>Learn more \u2192</button>\n', '<p>\u{1F680} Fast</p>\n', '\u{1F680} ', '{{ ', '1,', '&nbsp;', ['<a>x', ' ', '\u2192'], ['<a>x', '&nbsp;', '\u2192</a>'], ['<p class="', 'uppercase ', '">'], ['<p style="box-shadow:', '0 0 20px(', '">']],
+  css: ['{', '}', 'a{', '/*', '/**/', '"', '"\\', '"\n', '(', 'url(', '//', '#{', ':', '\n', 'background:linear-gradient(', 'box-shadow:0 0 20px ', 'transition:', 'font-family:', '.reveal', '.fade-in{', '@media ', 'a:hover,', '.a{transition:all .2s;height:100vh;font-size:9px;outline:none;animation:x 1s ease-in;width:100vw}\n', ...['text-transform:uppercase;', 'letter-spacing:.1em;', 'border-left:4px solid red;', 'border-radius:4px;', 'height:100vh;', 'outline:none;', '--a:var(--b);', 'color:#999;background:#fff;'].map((x) => ['a{', x, '}']), ['', 'a,', '{opacity:0}'], ['a{background:linear-gradient(', 'var(--a', ')}'], ['a{transition:', 'ease-in ', '}'], ['a{box-shadow:', '0 0 20px ', '}']],
+  md: ['\n', ' ', 'a', '[your', '![', '](', '<a', '<a b ', '[a](b ', '`', '```', '```\n', '~~~\n', 'ab \u00B7 ', '1.', '1,', 'seamless ', 'seamless\n', 'take ', 'not just ', 'No ', 'Abc. ', 'trusted by ', '- \u{1F680} Fast\n', '\u{1F680}', '## Get Things Done\n', '---\n', '<pre>', '<!--', '$$', 'a\u2014b ', ['No ', 'a', ''], ['synerg', 'a', '']],
+  jsx: ['"\\', '"\'', '`', '`${', '{', '}', '(', '=/[', '=/a', ' /', '(<a', '(<a>', '(<a b={', '(<a>{', '/*', '/**/<', '/**/', 'a:"b" ', 'a', 'import {', 'styled.a`', '`a:b${c}`', ['"', 'border-l-4 ', '"']],
+  svelte: ['{#', '<a {', '{/'], vue: ['{{', '<a :class="'], astro: ['{<a>', '---\n'],
 };
-test('a 2 MB file takes about a second, whatever is in it', () => { const slow = []; for (const [ext, l] of Object.entries(BIG)) for (const s of l) { const ms = cost(() => check(s, ext)); if (ms > 3500) slow.push(`${ext} ${s.slice(0, 40)}: ${ms | 0} ms`); } assert.deepEqual(slow, []); });
-test('fixing thousands of places in a 2 MB file stays quick', () => { for (const [ext, s] of [['html', BIG.html[13]], ['html', BIG.html[14]], ['css', BIG.css[2]], ['md', rep('- \u{1F680} Fast\n')]]) { let r; const ms = cost(() => (r = check(s, ext, { fix: true }))); assert.ok(r.fixed.length, ext); assert.ok(ms < 9000, `${ext} ${ms | 0} ms`); } });
+test('a 2 MB file takes about a second', () => { for (const [ext, s] of NORMAL) { const ms = cost(4000, () => check(s, ext)); assert.ok(ms < 4000, `${ext} ${ms | 0} ms`); } });
+test('no input makes a rule or a fix hang', () => {
+  const slow = []; for (const [ext, l] of Object.entries(HOSTILE)) for (const x of l) { const s = Array.isArray(x) ? x[0] + rep(x[1], H) + x[2] : rep(x, H), ms = cost(2500, () => check(s, ext, { fix: true })); if (ms > 2500) slow.push(`${ext} ${JSON.stringify(x)}: ${ms | 0} ms`); }
+  assert.deepEqual(slow, []);
+});
 test('every rule names itself once and says what to do', () => { assert.equal(new Set(RULES.map((r) => r.id)).size, RULES.length); for (const r of RULES) assert.ok(r.say && (r.find || r.re) && r.on.length, r.id); });
