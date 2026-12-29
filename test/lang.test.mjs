@@ -163,3 +163,9 @@ test('command line: help writes nothing, and --lang needs a value', () => {
   for (const a of [['brand', '--help'], ['brand', '-h'], ['make', 'site', '--help'], ['--help']]) assert.match(run(...a), /^goldbeater brand --name[\s\S]*--lang/); assert.deepEqual(fs.readdirSync(dir), []);
   assert.match(run('brand', '--name', 'A', '--lang'), /failed: .*--lang needs a value/); assert.deepEqual(fs.readdirSync(dir), []); assert.doesNotMatch(run('brand', '--name', 'A', '--lang', 'fr'), /failed/); assert.match(fs.readFileSync(path.join(dir, 'DESIGN.md'), 'utf8'), /lang: "?fr/);
 });
+test('a short name in Japanese or Chinese and a short price stay on one line', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gb-')); call('make', { dir, brand: { name: '月見製パン', what: 'パン屋', look: 'press', lang: 'ja' }, site: { hero: { title: '毎朝、石窯で焼き上げるパン' }, list: { title: 'お品書き', items: [{ name: '食パン', price: '480円' }] } } });
+  const size = +/<h2 style="--s:min\(([\d.]+)vw/.exec(fs.readFileSync(path.join(dir, 'index.html'), 'utf8').split('class="end')[1])[1]; assert.ok(size * 14.4 * 5 < 1330, `five characters at ${size}vw are wider than the page`);
+  call('make', { dir, brand: { name: 'مقهى الياسمين', look: 'signal', lang: 'ar' }, site: { hero: { title: 'قهوة محمصة كل صباح' }, list: { title: 'القائمة', items: [{ name: 'قهوة عربية', price: '2.50 JOD' }, { name: 'فلات وايت', price: '3.25 JOD' }] } } });
+  const h = fs.readFileSync(path.join(dir, 'index.html'), 'utf8'); assert.match(h, /3\.25\u00a0JOD/); fs.rmSync(dir, { recursive: true });
+});
