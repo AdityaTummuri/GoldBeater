@@ -3,7 +3,7 @@ Copyright (c) 2026 Aditya. MIT licence, see LICENSE.
 
 Included
 - lib/glyphs.json: letter outlines from Bodoni Moda, Big Shoulders, Red Hat Display, Schibsted Grotesk,
-  Libre Franklin and Gloock. SIL Open Font License 1.1, see lib/glyphs.LICENSE.txt.
+  Libre Franklin, Gloock, Paytone One and Ysabeau. SIL Open Font License 1.1, see lib/glyphs.LICENSE.txt.
 
 Loaded by the pages it makes, from cdn.jsdelivr.net
 - Typefaces from Fontsource, SIL Open Font License 1.1.
