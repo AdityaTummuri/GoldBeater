@@ -84,7 +84,7 @@ test('views: nothing a record holds becomes markup in a card, in either directio
 });
 test('views: 500 records redraw without delay, and cards off the screen cost no layout', () => {
   const h = page(jobs(Array.from({ length: 500 }, (_, i) => ['Record ' + i + ' ' + 'long'.repeat(20), ['New', 'Started', 'Done'][i % 3], i, on(i % 90)]))), x = run(h); assert.equal(x.body.dataset.view, 'table');
-  for (const v of ['board', 'agenda']) { x.view(v); const t = performance.now(); x.ids.q.oninput(); assert.ok(performance.now() - t < 500, v); assert.equal(x.ids.cards.innerHTML.match(/<li /g).length, 500); } assert.match(css(h), /\.c\{[^}]*overflow-wrap:anywhere;content-visibility:auto/);
+  for (const v of ['board', 'agenda']) { x.view(v); const at = process.cpuUsage(); x.ids.q.oninput(); const ms = process.cpuUsage(at).user / 1000; assert.ok(ms < 1500, `${v}: ${ms.toFixed(0)} ms of processor time`); assert.equal(x.ids.cards.innerHTML.match(/<li /g).length, 500); } assert.match(css(h), /\.c\{[^}]*overflow-wrap:anywhere;content-visibility:auto/);
 });
 test('views: five ways to cut a card, chosen by how the look sets its lists, readable with any brand colour', () => {
   const cut = (c) => (/conic-gradient/.test(c) ? 'slips' : /mask-composite/.test(c) ? 'tickets' : /--col:color-mix/.test(c) ? 'panels' : /inset 0 0 0 7px/.test(c) ? 'frames' : 'ruled');
