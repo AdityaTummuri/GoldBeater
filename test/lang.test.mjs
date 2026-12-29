@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { LOOKS, resolve } from '../lib/looks.mjs';
 import { shell } from '../lib/page.mjs';
 import { call } from '../lib/tools.mjs';
@@ -13,6 +14,7 @@ import * as A from '../lib/app.mjs';
 import * as D from '../lib/doc.mjs';
 import * as B from '../lib/dashboard.mjs';
 import * as R from '../lib/readme.mjs';
+import { BRANDS, buildBrand } from './langs.mjs';
 
 const page = (look, o = {}) => shell(resolve({ look }), { title: 'T', css: '', body: '', ...o });
 const FONTS = JSON.parse(fs.readFileSync(new URL('../lib/fonts.json', import.meta.url)));
@@ -113,4 +115,12 @@ test('figures stand level in headings, and orchard covers keep their own paper',
 test('Japanese amounts stay short, and a figure column is never pushed off a phone by the text beside it', () => {
   assert.equal(W.local(2441900, '円', 'ja', true), '244.2万円'); assert.equal(W.local(0.034, '%', 'ar-u-nu-latn').match(/[\u200e\u200f\u061c]/), null);
   const p = own({ lang: 'ja' }); p.make('doc', { title: 'x', sections: [{ title: 'a', table: { columns: ['項目', '会社', '金額'], rows: [['電気', '株式会社ひかり電設', '1,840,000円']] } }] }); assert.match(p.file('document.html'), /<td class="w">株式会社ひかり電設/);
+});
+test('the built studio carries the font rules too', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gb-lang-')); execFileSync(process.execPath, [new URL('../studio/build.mjs', import.meta.url).pathname, dir]);
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(dir, 'lib/fonts.json'))), FONTS); assert.ok(fs.existsSync(path.join(dir, 'lib/words.js')));
+});
+test('the French, Arabic and Japanese sample brands build whole and clean in every look', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gb-lang-')); for (const look of Object.keys(LOOKS)) for (const lang of Object.keys(BRANDS)) for (const r of buildBrand(root, lang, look).slice(1)) { assert.match(r, /Check 100\/100|game\.html.*Check 96\/100/, `${lang} ${look} ${r.slice(0, 200)}`); assert.doesNotMatch(r, /Not used|Improve/, `${lang} ${look}`); }
+  for (const f of ['index', 'app', 'document', 'dashboard', 'game']) assert.match(fs.readFileSync(path.join(root, 'ar-press', f + '.html'), 'utf8'), /<html lang="ar" dir="rtl">/, f);
 });
