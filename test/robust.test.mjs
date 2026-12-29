@@ -87,7 +87,7 @@ test('front matter written by other people is read with care', () => {
   const dir = tmp(); call('brand', { dir, name: 'Typo', look: 'press' }); put(dir, 'DESIGN.md', read(dir, 'DESIGN.md').replace('look: press', 'look: pres')); call('brand', { dir, name: 'Typo', look: 'signal' }); assert.match(read(dir, 'DESIGN.md'), /^look: signal$/m);
 });
 test('csv paths and encodings', () => {
-  const dir = tmp(), away = tmp(), go = (csv) => call('make', { dir, kind: 'dashboard', content: { csv, value: 'v', date: 'date' } }), rows = 'date,Größe,v\n2026-01-01,Süd,5\n2026-02-01,Süd,7\n';
+  const dir = tmp(), away = tmp(), go = (csv) => call('make', { dir, kind: 'dashboard', content: { csv, value: 'v', date: 'date' } }), rows = 'date,Größe,v\n2026-01-01,Süd,5\n2026-02-01,Süd,7\n2026-02-01,Köln,4\n';
   fs.mkdirSync(path.join(dir, 'folder.csv')); fails(() => go('folder.csv'), /is a folder/); fails(() => go('no.csv'), /Cannot find no.csv/); fails(() => go('x'.repeat(5000)), /\.\.\./); fails(() => go('a\0'), /csv must be|Cannot find/); fails(() => go('book.xlsx'), /Save it as CSV/); put(dir, 'bin.csv', Buffer.from([1, 0, 2, 0, 0])); fails(() => go('bin.csv'), /not a text file/); fails(() => go('date,v\n1,2'), /name of a file/); assert.ok(!fs.existsSync(path.join(dir, 'DESIGN.md')));
   put(dir, 'l.csv', Buffer.from(rows, 'latin1')); go('l.csv'); assert.match(read(dir, 'dashboard.html'), /Süd/); put(dir, 'w.csv', Buffer.from('\uFEFF' + rows, 'utf16le')); go('w.csv'); assert.match(read(dir, 'dashboard.html'), /Süd/);
   put(away, 'a.csv', rows); assert.match(go(path.join(away, 'a.csv')), /Confirm[\s\S]*outside this project/); if (process.platform !== 'win32') fails(() => go('/dev/zero'), /not an ordinary file/);

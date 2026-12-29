@@ -1,6 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import vm from 'node:vm';
+import { call } from '../lib/tools.mjs';
 import { fromCsv, parseCsv, dashboard, fmt } from '../lib/dashboard.mjs';
 import { LOOKS, resolve, workLook } from '../lib/looks.mjs';
 import { contrast, hex } from '../lib/color.mjs';
@@ -164,4 +168,17 @@ test('the chart has a real table that works without JavaScript, and the page has
   const h = page({ series: { title: 'S', unit: '$', labels: ['Jan', 'Feb'], lines: [{ name: 'x', values: [12345, null] }] } }), t = words(h); assert.match(t, /<details[^>]* open/); assert.match(t, /<th scope="row">Jan<\/th><td class="n">\$12,345<\/td>/); assert.match(t, /<th scope="row">Feb<\/th><td class="n">No data<\/td>/); assert.match(t, /id="chart"[^>]* hidden/);
   assert.match(h, /@media print/); assert.match(draw(h).svg, /<svg[^>]*viewBox="0 0 800 400"/);
   for (const look of Object.keys(LOOKS)) assert.doesNotMatch(page({}, look), /--([\w-]+):var\(--\1\)/, 'a colour that names itself is no colour');
+});
+
+test('amounts in different currencies are never added together', () => {
+  for (const t of ['date,amount\n2026-01-05,$10\n2026-02-05,€20\n', 'date,amount\n2026-01-05,USD 10\n2026-02-05,EUR 20\n', 'date,amount,Currency\n2026-01-05,10,usd\n2026-02-05,20,eur\n']) assert.throws(() => from(t, { value: 'amount' }), /USD and EUR.*one file for each/);
+  assert.deepEqual(total(from('date,amount,currency\n2026-01-05,$10,usd\n2026-02-05,20 USD,USD\n', { value: 'amount' })), [10, 20]);
+});
+test('one group spelled in two ways is one group', () => {
+  const d = from('date,plan,amount\n2026-01-05,Team,10\n2026-01-06,team ,5\n2026-02-05,TEAM,5\n2026-02-05,Solo,3\n', { group: 'plan', value: 'amount' }); assert.deepEqual(d.breakdown.items, [{ name: 'Team', value: 20 }, { name: 'Solo', value: 3 }]);
+});
+test('the reply says when refunds are in the totals', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gb-')); fs.writeFileSync(path.join(dir, 's.csv'), 'date,status,amount\n2026-01-05,Paid,10\n2026-02-05,Refunded,20\n2026-02-06,Paid,20\n');
+  assert.match(call('make', { dir, kind: 'dashboard', content: { csv: 's.csv', unit: '$' } }), /Confirm[\s\S]*still include 1 Refunded \(\$20\)/);
+  assert.match(call('slots', { kind: 'dashboard' }), /rows cannot be filtered/);
 });
