@@ -49,7 +49,7 @@ test('the seed decides the scene', () => {
   const l = resolve({ look: 'lagoon' }); assert.equal(scene(l, 2.5).html, scene(l, '2.50').html); assert.notEqual(scene(l, 2.5).html, scene(l, 2.6).html); assert.equal(scene(l, 2.5).js, scene(l, 9).js);
 });
 
-test('the curtain is never shown smaller than its cloth', () => assert.match(scene(resolve({ look: 'oxblood' }), 1).js, /wide: ?0?\.84[\s\S]*Math\.max\(o\.v\.wide ?\|\| ?0/));
+test('the curtain is never shown smaller than its cloth', () => { const { js } = scene(resolve({ look: 'oxblood' }), 1); assert.match(js, /cam, wide: 0\.84/); assert.match(js, /cam\.zoom = Math\.max\(o\.v\.wide \|\| 0/); });
 test('a black brand still shows folds', () => { const c = data(scene(resolve({ look: 'oxblood', color: '#000000' }), 1).html).c; assert.notEqual(c[1], '#000000'); });
 
 test('three.js is pinned, and the hashes are those of the files', (t) => {
