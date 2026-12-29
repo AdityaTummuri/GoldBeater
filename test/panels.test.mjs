@@ -40,7 +40,7 @@ test('app: columns take their width from what they hold, and a title may run to 
   for (const look of looks) { const h = page({ item: 'issue', fields: ['Issue', 'Version', 'Opened'], rows: [['Copy a note with its page number', '2.0', '2026-12-09']] }, look), c = css(h); assert.doesNotMatch(c, /\.(?:k0|sb)\{[^}]*(?:width:\d+%|max-width:0)/); assert.match(c, /\.two\{[^}]*-webkit-line-clamp:2[^}]*white-space:normal/); assert.match(run(h).list.innerHTML, /<span class="two">Copy a note with its page number<\/span><\/button>/); }
 });
 test('app: the table panel ends under its last row, and the filled tab starts at the margin', () => {
-  for (const look of looks) { const c = css(page(bills([['A', 'Sent', 1, '']]), look)); assert.match(c, /\.li\{align-self:start;max-height:100%/); assert.match(c, /\.ly\{[^}]*grid-template:minmax\(0,1fr\)\//); assert.match(c, /#side\{[^}]*margin-inline-start:-3px;padding:3px/); assert.match(c, /#side\{order:2;[^}]*margin-inline:-20px;padding-inline:20px/); assert.match(c.split('@media print')[1], /\.li\{overflow:visible;max-height:none/); }
+  for (const look of looks) { const c = css(page(bills([['A', 'Sent', 1, '']]), look)); assert.match(c, /\.li\{align-self:start;max-height:100%/); assert.match(c, /\.ly\{[^}]*grid-template:minmax\(0,1fr\)\//); assert.match(c, /#side\{[^}]*margin-inline-start:-3px;padding:3px/); assert.match(c, /#side\{order:2;flex:1 0 100%\}/); assert.match(c.split('@media print')[1], /\.li\{overflow:visible;max-height:none/); }
 });
 test('app: the artwork strip has its own place in the title row, so words never sit on it, and press marks its row with a bar', () => {
   for (const look of looks) for (const color of ODD) {

@@ -84,7 +84,7 @@ test('views: nothing a record holds becomes markup in a card, in either directio
 });
 test('views: 500 records redraw without delay, and cards off the screen cost no layout', () => {
   const h = page(jobs(Array.from({ length: 500 }, (_, i) => ['Record ' + i + ' ' + 'long'.repeat(20), ['New', 'Started', 'Done'][i % 3], i, on(i % 90)]))), x = run(h); assert.equal(x.body.dataset.view, 'table');
-  for (const v of ['board', 'agenda']) { x.view(v); const at = process.cpuUsage(); x.ids.q.oninput(); const ms = process.cpuUsage(at).user / 1000; assert.ok(ms < 1500, `${v}: ${ms.toFixed(0)} ms of processor time`); assert.equal(x.ids.cards.innerHTML.match(/<li /g).length, 500); } assert.match(css(h), /\.c\{[^}]*overflow-wrap:anywhere;content-visibility:auto/);
+  for (const v of ['board', 'agenda']) { x.view(v); const at = process.cpuUsage(); x.ids.q.oninput(); const ms = process.cpuUsage(at).user / 1000; assert.ok(ms < 1500, `${v}: ${ms.toFixed(0)} ms of processor time`); assert.equal(x.ids.cards.innerHTML.match(/<li /g).length, 500); assert.equal(x.ids.cards.dataset.many, true); } assert.match(css(h), /\.c\{[^}]*overflow-wrap:anywhere/);
 });
 test('views: five ways to cut a card, chosen by how the look sets its lists, readable with any brand colour', () => {
   const cut = (c) => (/conic-gradient/.test(c) ? 'slips' : /mask-composite/.test(c) ? 'tickets' : /--col:color-mix/.test(c) ? 'panels' : /inset 0 0 0 7px/.test(c) ? 'frames' : 'ruled');
@@ -129,4 +129,20 @@ test('a unit that is not a currency never goes on a money field', () => {
   for (const unit of ['case', 'lab cases', 'per visit', 'PCS', '']) assert.equal(cost(unit), '$1,420', unit);
   assert.equal(cost('lab cases', '£1,420'), '£1,420');
   for (const [unit, want] of [['£', '£1,420'], ['US$', 'US$1,420'], ['CHF', 'CHF 1,420'], ['kr', 'kr 1,420'], ['euros', '€1,420'], ['pounds', '£1,420']]) assert.equal(cost(unit), want, unit);
+});
+test('toolbar: tabs and controls wrap, so nothing can lie over its neighbour or be cut at the edge', () => {
+  for (const k of looks) for (const lang of ['', 'de', 'ar']) {
+    const h = page(CONTENT[k].app, k, '', lang), c = css(h); assert.match(h, /<div class="tools"><label class="so">[\s\S]*?<\/label><div id="views"/);
+    assert.match(c, /\.bar\{[^}]*flex-wrap:wrap/); assert.match(c, /#side\{[^}]*flex-wrap:wrap;[^}]*min-width:0/); assert.doesNotMatch(c, /#side\{[^}]*(overflow-x|width:calc)/);
+    assert.match(c, /#side button\{[^}]*max-width:100%;[^}]*overflow-wrap:anywhere/); assert.match(c, /\.tools\{[^}]*flex-wrap:wrap;[^}]*margin-inline-start:auto/); assert.match(c, /\.so select\{[^}]*max-width:min\(/); assert.match(c, /#views button\{[^}]*overflow-wrap:anywhere/);
+  }
+});
+test('cards: painting is put off only past 100 records, so ordinary lists draw in full', () => {
+  const some = (n) => jobs(Array.from({ length: n }, (_, i) => ['R' + i, 'New', 1, ''])), x = run(page(some(100))); assert.equal(x.ids.cards.dataset.many, false);
+  x.view('board'); x.ids.add.onclick(); assert.equal(x.ids.cards.dataset.many, true, 'the 101st record'); const c = css(page(some(1)));
+  assert.match(c, /:where\(#cards\[data-many=true\]\) \.c\{content-visibility:auto\}/); assert.equal(c.match(/content-visibility:auto/g).length, 1); assert.match(c.split('@media print')[1], /\.c\{content-visibility:visible/);
+});
+test('cards: a detail that is only a number is shown with its field name', () => {
+  const x = run(page({ fields: ['Guest', 'Table', S('New', 'Done')], rows: [['Ann', '5', 'New'], ['Bob', 'by the door', 'New']] }));
+  assert.match(x.ids.cards.innerHTML, /<span class="two">Table 5<\/span>/); assert.match(x.ids.cards.innerHTML, /<span class="two">by the door<\/span>/);
 });
