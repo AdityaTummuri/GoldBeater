@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [samples, languages, photos, backdrops, motion, studio, porcelain, oxblood, signal, lagoon, alloy, velvet]
+        part: [samples, composed, languages, photos, backdrops, motion, studio, porcelain, oxblood, signal, lagoon, alloy, velvet]
     env:
       PART: ${{ matrix.part }}
     steps:
@@ -39,6 +39,7 @@ jobs:
           case $PART in
             samples) node test/samples.mjs "$T"; photograph
               python3 tools/text-over-art.py "$T"/*/{index,app,dashboard,document}.html | tee shots/contrast.txt; if grep -v " OK$" shots/contrast.txt; then exit 1; fi ;;
+            composed) node tools/compose.mjs "$T" 24 | tee shots/designs.txt; photograph ;;
             languages) node test/langs.mjs "$T"; rm -rf "$T"/{tables,odd-*,art-2}; rm -f "$T"/*.html; photograph ;;
             photos) python3 tools/photos.py "$T"; photograph
               python3 tools/text-over-art.py "$T"/*/index.html | tee shots/contrast.txt; if grep -v " OK$" shots/contrast.txt; then exit 1; fi ;;
