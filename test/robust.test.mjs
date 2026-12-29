@@ -246,3 +246,7 @@ test('kind all refuses content instead of dropping it', () => {
   const dir = tmp(), content = { site: { hero: { title: 'New words' } } }; fails(() => call('make', { dir, kind: 'all', content }), /takes no content.*once for each kind/);
   call('make', { dir, kind: 'site', content: { hero: { title: 'Old words' } } }); fails(() => call('make', { dir, kind: 'all', content }), /takes no content/); fails(() => call('make', { dir, kind: 'all', set: { 'hero.title': 'x' } }), /takes no content/); assert.match(read(dir, 'index.html'), /Old words/); assert.match(call('make', { dir, kind: 'all' }), /index\.html/);
 });
+test('code inside text keeps its tags, spacing and quotes', () => {
+  const code = '```html\n<div>\n    <b class="x">it\'s...</b>\n</div>\n```', out = clean({ text: `Say "hi" to <b>all</b>:\n\n${code}\n\nand \`a  "b" <i>\` too` }).text;
+  assert.ok(out.includes(code), out); assert.match(out, /Say “hi” to all:/); assert.ok(out.includes('`a  "b" <i>`'), out);
+});
