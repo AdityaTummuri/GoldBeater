@@ -41,10 +41,12 @@ function dress(l) {
   const st = document.documentElement.style, v = { bg: l.bg, ink: l.ink, mut: l.mut, soft: l.soft, line: l.line, field: l.field, on: l.onField, link: l.link, r: Math.min(l.radius, 12) + 'px', display: l.display.stack, body: l.body.stack, dw: l.weight, dt: l.track, dl: Math.max(l.lh, 1), ds: l.scale, panel: l.dark ? l.soft : '#ffffff', pink: l.dark ? l.ink : '#111111' };
   for (const k in v) st.setProperty('--' + k, v[k]);
   st.colorScheme = l.dark ? 'dark' : 'light'; document.querySelector('meta[name=theme-color]').content = l.bg;
-  for (const b of $('looks').children) b.setAttribute('aria-pressed', b.dataset.l === l.id);
+  for (const b of $('looks').children) b.setAttribute('aria-pressed', b.dataset.l === l.id); level();
 }
 const lead = (b) => b.color || (b.look === 'signal' ? resolve(b).bg : resolve(b).field);
-function heading(name) { $('title').replaceChildren(...(name ? [name] : ['One sentence in,', make('br'), 'a whole brand out'])); $('title').className = (name || '').length > 16 ? 'long' : ''; }
+function heading(name) { $('title').replaceChildren(...(name ? [name] : ['One sentence in,', make('br'), 'a whole brand out'])); $('title').className = (name || '').length > 16 ? 'long' : ''; level(); }
+// The line keeps to two rows in every typeface, however wide its letters are.
+function level() { const t = $('title'), two = !!t.querySelector('br'); t.style.removeProperty('--k'); t.style.whiteSpace = two ? 'nowrap' : ''; const k = t.clientWidth / t.scrollWidth; if (two && k < 1) t.style.setProperty('--k', (k * 0.99).toFixed(3)); }
 
 const tok = (s) => Math.round(s.length / 4), num = (n) => n.toLocaleString('en'), usable = () => (own && !own.bad ? own : null);
 function facts() {
@@ -180,6 +182,7 @@ $('dlg').onclose = () => { clearTimeout(later); tip(''); editing = false; $('df'
 
 // ---- start ----
 const NONE = `This page is not open inside Claude, so there is nobody here to write the words. Everything else works: ${['six', 'seven', 'eight', 'nine', 'ten'][L.length - 6] || L.length} sample brands, any colour, new artwork, your own CSV, and every word is yours to edit.`;
+document.fonts?.addEventListener('loadingdone', level); addEventListener('resize', level);
 for (const [, v] of views) { watch.observe(v); sized.observe(v); }
 try { const s = JSON.parse(store.get(KEY)); if (s?.brand?.name && s.site && isLook(s.brand.look)) S = normal(s); } catch {}
 try { S ??= sample('signal'); show(true); } catch { S = sample('signal'); show(true); }

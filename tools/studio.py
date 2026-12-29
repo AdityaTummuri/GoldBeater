@@ -86,7 +86,7 @@ with sync_playwright() as p:
     # controls
     g.click('#back'); g.wait_for_timeout(300); ok('Farshore' in g.inner_text('#who'),'back to samples',g.inner_text('#who')); g.click('#undo'); g.wait_for_timeout(300); ok('Lantern' in g.inner_text('#who'),'undo brings the brand back'); g.click('#back')
     for k in g.evaluate("[...document.querySelectorAll('#looks button')].map(b=>b.dataset.l)"):
-        g.click(f'[data-l={k}]'); g.wait_for_timeout(250); ok(g.evaluate("k=>document.querySelector(`[data-l=${k}]`).getAttribute('aria-pressed')=='true'",k),'look '+k)
+        g.click(f'[data-l={k}]'); g.wait_for_timeout(250); ok(g.evaluate("k=>document.querySelector(`[data-l=${k}]`).getAttribute('aria-pressed')=='true'",k),'look '+k); g.wait_for_timeout(500); ok(g.evaluate("(()=>{const t=document.getElementById('title');return t.scrollWidth<=t.clientWidth&&Math.round(t.offsetHeight/parseFloat(getComputedStyle(t).lineHeight))===2})()"),'headline keeps to two rows: '+k)
         for c in ('#ffff00','#000000','#ffffff','#7a1fa2','#8899aa','#00a86b'):
             g.evaluate("c=>{const e=document.getElementById('color');e.value=c;e.dispatchEvent(new Event('input',{bubbles:true}))}",c); g.wait_for_timeout(330)
             r=g.evaluate("""()=>{const L=c=>{const m=c.match(/[\\d.]+/g).map(Number).slice(0,3).map(v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*m[0]+.7152*m[1]+.0722*m[2]},R=(a,b)=>{a=L(a);b=L(b);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)};const bg=getComputedStyle(document.body).backgroundColor,o={};
