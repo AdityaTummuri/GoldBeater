@@ -5,6 +5,7 @@
 ### New
 - `make` takes the brand and every file in one call. On the models measured, a whole session takes about 40 to 60% fewer tokens than before (`results/session.md`).
 - Two looks: `orchard`, with overprinted fruit, and `velvet`, with brushed velvet and brass.
+- A website can name a live backdrop (`storm`, `stars`, `embers`, `waves`) and draw a count as that many marks. The reply says a site already has motion and sound.
 - Languages: built-in labels in 11 languages, right-to-left pages, and local dates and numbers.
 - 3D opening scenes for six looks, light effects for the other two, transitions in each look's own style, and optional sound that is off by default.
 - Two opening layouts for each look, and more kinds of question, visit and footer sections.
