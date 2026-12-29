@@ -71,3 +71,6 @@ test('bars keep one step, and the room beside them holds a sentence from the dat
 test('the hint in the search field reads on its own ground', () => {
   for (const look of looks) for (const c of ODD) { const h = page({ table: { columns: ['a'], rows: L(9).map((x) => [x]) } }, look, c); assert.match(css(h), /\.q input::placeholder\{color:var\(--hint\);opacity:1\}/); assert.ok(contrast(color(h, 'hint'), color(h, 'soft')) >= 4.5, `${look} ${c}`); }
 });
+test('on the front page the labels of both columns hang from the same rule', () => {
+  const c = css(page({ kpis: [{ label: 'a', value: 1 }, { label: 'b', value: 2 }] })); assert.match(c, /\.st div:first-child,\.front \.so div,\.front \.y \.b\{border-top:3px solid var\(--ink\)\}\.front \.so div,\.front \.y \.b\{padding-top:14px\}/); assert.match(c, /\.st div,\.st div\+div\{[^}]*padding:14px 0 18px\}/);
+});
