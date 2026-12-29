@@ -5,6 +5,7 @@ import { app, chip, late, tone } from '../lib/app.mjs';
 import { LOOKS, resolve } from '../lib/looks.mjs';
 import { contrast, rgb } from '../lib/color.mjs';
 import { dashboard, fromCsv } from '../lib/dashboard.mjs';
+import { doc } from '../lib/doc.mjs';
 
 const looks = Object.keys(LOOKS), ODD = ['', '#ffff00', '#000000', '#ffffff', '#cf1020', '#7a1fa2'], css = (h) => h.match(/<style>([\s\S]*?)<\/style>/)[1], vars = (h, n) => h.match(new RegExp(`--${n}:(#[0-9a-f]{6})`))[1];
 const page = (c, look = 'alloy', color = '') => app(resolve({ look, color }), { name: 'Test' }, c);
@@ -57,4 +58,10 @@ test('dashboard: the chart draws four groups, adds up the rest, and never loses 
 });
 test('dashboard: group lines read on the plot and the fill stays behind them', () => {
   for (const look of looks) for (const color of ODD) { const h = board(read(['A', 'B', 'C', 'D']), look, color); for (let i = 1; i < 6; i++) assert.ok(contrast(vars(h, `series-${i}`), vars(h, 'bg')) >= 4.45, `${look} ${color} ${i}`); assert.match(h, /opacity="\.06"/); }
+});
+const paper = (c, look = 'alloy', color = '') => doc(resolve({ look, color }), { name: 'Test' }, { title: 'T', ...c }), TWO = { sections: [{ title: 'One', text: 'a' }, { text: 'no title' }] };
+test('document: oxblood text lines up with the title, and signal text starts on the first line of its heading', () => {
+  const c = css(paper(TWO, 'oxblood')); assert.match(c, /main>\*\{max-width:780px\}/); assert.doesNotMatch(c, /main>\*\{[^}]*margin-inline:auto/);
+  const s = css(paper(TWO, 'signal')); assert.match(s, /main>section,main>nav\{[^}]*align-items:first baseline/); assert.doesNotMatch(s, /main h2\{[^}]*grid-column:1\/-1/);
+  for (const look of looks) { const x = css(paper(TWO, look)); assert.match(x, /main>section>div,main>nav>ol\{grid-column:2\}/); assert.match(x.split('@media(max-width:760px)')[1], /grid-column:1!important/); }
 });
