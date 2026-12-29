@@ -39,3 +39,9 @@ test('app: columns take their width from what they hold, and a title may run to 
 test('app: the table panel ends under its last row, and the filled tab starts at the margin', () => {
   for (const look of looks) { const c = css(page(bills([['A', 'Sent', 1, '']]), look)); assert.match(c, /\.li\{align-self:start;max-height:100%/); assert.match(c, /\.ly\{[^}]*grid-template:minmax\(0,1fr\)\//); assert.match(c, /#side\{[^}]*margin-inline-start:-3px;padding:3px/); assert.match(c, /#side\{order:2;[^}]*margin-inline:-20px;padding-inline:20px/); assert.match(c.split('@media print')[1], /\.li\{overflow:visible;max-height:none/); }
 });
+test('app: the artwork strip has its own place in the title row, so words never sit on it, and press marks its row with a bar', () => {
+  for (const look of looks) for (const color of ODD) {
+    const h = page(bills([['A', 'Sent', 1, '']]), look, color), c = css(h); assert.match(h, /<h1>[^]*?<\/h1><dl id="figs"><\/dl><div class="sp"><canvas[^>]*><\/canvas><\/div><\/div>/); assert.match(c, /\.sp\{position:relative;flex:1 0 96px;[^}]*min-height:72px;max-height:96px/); assert.match(c, /@media\(max-width:1080px\)\{\.top\{flex-wrap:wrap\}\.sp\{order:1\}#figs\{order:2;flex:1 0 100%\}/);
+    assert.doesNotMatch(c, /\.top\{padding-block/); assert.equal(/mask:linear/.test(c), look !== 'press'); if (look === 'press') { assert.equal(vars(h, 'picked'), vars(h, 'paper')); assert.match(c, /tr\.on>:first-child\{box-shadow:inset 4px 0 var\(--field\)\}\[dir=rtl\][^}]*inset -4px/); }
+  }
+});
