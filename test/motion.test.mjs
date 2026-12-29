@@ -85,3 +85,4 @@ test('sound: a real button with a name and a state, hidden until script can work
   const g = motion({ id: 'alloy' }, 1, { kind: 'game' }); assert.equal(g.html + g.js, ''); assert.equal(motion({ id: 'alloy' }, 1, { sound: false }).html, '');
   assert.match(sound({ id: 'alloy' }, 1, { bed: false }).js, /"bed":\[\]/);
 });
+test('sections that slide or turn into place never make a phone scroll sideways', () => { for (const id of Object.keys(LOOKS)) assert.match(motion(resolve({ look: id }), 1, { kind: 'site' }).css, /main\{overflow-x:clip\}/, id); });

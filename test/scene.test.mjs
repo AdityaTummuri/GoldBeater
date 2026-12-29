@@ -107,3 +107,4 @@ test('the scene is freed on pagehide, starts again from the back button, and is 
 test('hopeless frame times end the scene', async () => { const w = world(); await w.see(0, 1); for (let t = 0, i = 0; i < 20; i++) w.tick((t += 150) + 1e6); assert.deepEqual(w.on(), []); assert.ok(w.log.includes('pic0 on')); });
 
 test('the hand-over listener sits inside the engine, where add and drop live', () => { const s = scene(resolve({ look: 'oxblood' }), 1).js; assert.match(s, /forEach\(add\);addEventListener\('gb-art',.*drop\(c\)\}\)\}\n/); });
+test('noise drawn around the bowl meets itself, so no cut shows in the rings', () => { const { js } = scene(resolve({ look: 'porcelain' }), 1); assert.match(js, /float nw\(/); assert.doesNotMatch(js, /ns\(vec2\([^)]*\b(?:an|atan)\b/); });
