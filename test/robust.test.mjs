@@ -242,3 +242,7 @@ test('the command line checks every file and explains mistakes', () => {
   r = run('brand', '--name', 'X', '--look', 'lagon'); assert.equal(r.status, 1); assert.match(r.stderr, /no look called "lagon".*lagoon/); r = run('brand', '--name', 'X', '--color', 'red'); assert.match(r.stderr, /Cannot read the colour/); assert.match(run('brand', '--name').stderr, /--name needs a value/); assert.ok(!fs.existsSync(path.join(dir, 'DESIGN.md')));
   assert.match(run('make', 'site', 'none.json').stderr, /Cannot find none.json/); assert.match(run('make', 'site', '.').stderr, /is a folder/); assert.match(run('make', 'site', 'e.json').stderr, /is empty/); assert.match(run('make', 'site', 'x.json').stderr, /content is not valid JSON near/); assert.match(run('make').stderr, /kind must be/); assert.equal(run('make', '--overwrite', 'site', 'c.json').status, 0); assert.equal(run('nope').status, 1); assert.equal(run().status, 0);
 });
+test('kind all refuses content instead of dropping it', () => {
+  const dir = tmp(), content = { site: { hero: { title: 'New words' } } }; fails(() => call('make', { dir, kind: 'all', content }), /takes no content.*once for each kind/);
+  call('make', { dir, kind: 'site', content: { hero: { title: 'Old words' } } }); fails(() => call('make', { dir, kind: 'all', content }), /takes no content/); fails(() => call('make', { dir, kind: 'all', set: { 'hero.title': 'x' } }), /takes no content/); assert.match(read(dir, 'index.html'), /Old words/); assert.match(call('make', { dir, kind: 'all' }), /index\.html/);
+});
