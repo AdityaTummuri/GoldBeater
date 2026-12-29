@@ -1,6 +1,7 @@
 ---
 name: goldbeater
 description: Makes finished, matching websites, landing pages, apps, dashboards, printable documents, GitHub READMEs, games and animated backgrounds, and removes the generated look from existing files. Use when the user asks to build, design, restyle, brand or de-slop any of these.
+disable-model-invocation: true
 ---
 
 The goldbeater tools do the design. You supply words and facts.
