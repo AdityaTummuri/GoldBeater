@@ -103,7 +103,7 @@ test('invented claims and quotes are always raised, never scored', () => {
   const dir = tmp(), t = call('make', { dir, kind: 'site', content: { hero: { title: 'Plan the week', text: 'Used by 40,000+ teams.', cta: 'Plan a week' }, features: [{ title: 'a', text: 'b' }] } }); assert.match(t, /Confirm with the user/); assert.doesNotMatch(t, /Improve/);
   assert.equal(check('<div class="card">a</div><figure class="card">b</figure><figure class="card">c</figure>', 'html').found.some((f) => f.id === 'nested-cards'), false);
 });
-test('says when a look is only a default', () => { assert.match(call('brand', { dir: tmp(), name: 'X', what: 'a violin maker' }), /only a default/); assert.doesNotMatch(call('brand', { dir: tmp(), name: 'X', what: 'a wine bar' }), /only a default/); });
+test('a brand with no look named gets a design of its own, and is told how to get another', () => { for (const what of ['a violin maker', 'a wine bar']) { const r = call('brand', { dir: tmp(), name: 'X', what }); assert.match(r, /its own design \(no\. \d+\)/); assert.match(r, /look "new"/); assert.doesNotMatch(r, /only a default/); } });
 test('picks a fitting look', () => { for (const [w, l] of [['a wine bar', 'oxblood'], ['invoice software', 'alloy'], ['kayak travel', 'lagoon'], ['cycling event', 'signal'], ['skincare clinic', 'porcelain'], ['open source library', 'press']]) assert.equal(pickLook(w), l, w); });
 test('MCP server speaks the protocol', async () => {
   const p = spawn('node', [new URL('../server.mjs', import.meta.url).pathname]); let out = ''; p.stdout.on('data', (d) => (out += d)); const dir = tmp();

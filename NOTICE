@@ -10,6 +10,9 @@ Loaded by the pages it makes, from cdn.jsdelivr.net
 - Matter.js 0.20.0, MIT, in games only.
 - Three.js 0.185.1, MIT, in pages with a 3D scene only.
 
+Adapted
+- lib/compose/oklch.mjs: the OKLab conversion matrices by Björn Ottosson, public domain and MIT.
+
 Formats followed
 - DESIGN.md, google-labs-code/design.md, Apache-2.0. The format only; no code is included.
 - Design Tokens Format Module 2025.10, W3C Design Tokens Community Group.
@@ -20,3 +23,11 @@ Ideas that informed the slop checker and the craft rules. All rules, wording and
 - jakubkrehel/skills, MIT
 - emilkowalski/skills, MIT
 - anthropics/skills (frontend-design), Apache-2.0
+
+Ideas that informed the composed designs (lib/compose, docs/ENGINE.md). No code or text from them is included.
+- Nutlope/hallmark, MIT: a structural fingerprint that keeps one page unlike the last.
+- Leonxlnx/taste-skill, MIT: a seeded deal that can be replayed.
+- Laith0003/ux-skill, MIT: a brief read as a few continuous qualities.
+- alchaincyf/huashu-design, MIT: directions that differ in structure, and form taken from the content.
+- radix-ui/colors, MIT, and material-foundation/material-color-utilities, Apache-2.0: colour roles built from one seed colour.
+- wheresryan22/anatomy, MIT: proving a drawing by measuring it.
