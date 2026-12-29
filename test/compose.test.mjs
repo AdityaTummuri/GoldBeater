@@ -31,7 +31,7 @@ test('many seeds, every brief: nothing unreadable, nothing missing, nothing that
     for (const [n, g] of Object.entries(D.look.S)) { assert.ok(contrast(g.ink, g.bg) >= 4.5 && contrast(g.mut, g.bg) >= 4.5 && contrast(g.on, g.field) >= 4.5 && contrast(g.link, g.bg) >= 4.5, `${n} ${seed}`); assert.ok(contrast(g.field, g.bg) >= 3, `${n} field ${seed}`); }
     assert.ok(contrast(D.look.S.plain.ink, D.look.S.plain.bg) >= 7, `body text ${seed}`);
     assert.doesNotMatch(words(html), /NaN|undefined|Infinity|\[object|\bnull\b/, `${s.brand.name} ${seed}`); assert.match(html, /<h1 style="--s:clamp\(\d+px,[\d.]+vw,\d+px\);--p:clamp/);
-    assert.ok(html.includes(`>${s.site.hero.title.replace(/'/g, '&#39;')}</h1>`)); assert.equal((html.match(/<h1/g) || []).length, 1);
+    assert.ok(html.includes(`>${s.site.hero.title.replace(/'/g, '&#39;')}</span></h1>`)); assert.equal((html.match(/<h1/g) || []).length, 1);
   }
 });
 
