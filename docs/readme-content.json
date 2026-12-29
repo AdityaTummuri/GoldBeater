@@ -17,11 +17,11 @@
    },
    {
     "title": "App",
-    "text": "a records app with search, filters, sorting, totals, undo and CSV export. It saves in the visitor's browser."
+    "text": "a records app with search, filters, sorting, totals, undo and CSV export. Records with a status also show as a board, and dated ones as an agenda. It saves in the visitor's browser."
    },
    {
     "title": "Dashboard",
-    "text": "from finished numbers, or straight from a CSV. The tool does the sums, shows missing months as gaps and refuses to guess at unclear dates or mixed currencies."
+    "text": "from finished numbers, or straight from a CSV, in one of three page layouts. The tool does the sums, shows missing months as gaps and refuses to guess at mixed currencies, or at unclear dates when no language settles them."
    },
    {
     "title": "Document",
@@ -62,7 +62,7 @@
  "sections": [
   {
    "title": "What it saves",
-   "text": "The same briefs, given to the same models with and without Goldbeater. Whole sessions, thousand tokens:\n\n| Model | Brief | Without | With |\n|---|---|---|---|\n| Claude Haiku | Wine bar, 3 runs each | 134 | 80 |\n| Claude Haiku | Running event, 3 runs each | 320 | 81 |\n| Claude Sonnet | Wine bar, 1 run each | 119 | 77 |\n| Codex gpt-6-luna | Wine bar, 1 run each | 46 | 29 |\n| Gemini Helium | Wine bar, 1 run each | 201 | 58 |\n\nOn Haiku the wine bar cost 0.46 cents instead of 1.35. These are few runs on one day. Some runs without Goldbeater also checked their pages in a browser, which adds tokens. [Method, all rows and failures](results/session.md)."
+   "text": "The same briefs, given to the same models with and without Goldbeater, measured at commit `1891cdc` (the code has changed since). These are the five briefs that give many facts. Whole session, thousand tokens, average per run:\n\n| Model | Runs without and with | Without | With |\n|---|---|---|---|\n| Claude Haiku 5.5 | 15 each | 281 | 50 |\n| Claude Sonnet 5.6 | 5 each | 313 | 47 |\n| Claude Opus 5.6 | 5 each | 753 | 112 |\n| Claude Fable 5.2 | 5 each | 404 | 45 |\n| Gemini 4 Hydrogen | 5 each | 397 | 62 |\n| Gemini Helium | 5 each | 323 | 63 |\n\nWhat went less well:\n\n- On two open briefs, with few facts and full freedom, Sonnet set Goldbeater's page aside and wrote its own, saving almost nothing (362 against 354). Haiku and Gemini still used 70 to 78% fewer tokens there. Opus and Fable have no finished open-brief runs with Goldbeater.\n- Goldbeater pages lost facts. Over all briefs, 11 of 1,316 facts were missing and 10 claims contradicted the brief. Hand-written pages from the same models missed none of 1,328 and had 2 wrong claims. They did invent more: 51 claims against 1. This is our own check.\n- 2 of the 5 Opus runs and 2 of the 5 Gemini Hydrogen runs without Goldbeater opened a browser, which adds tokens. Later runs were told not to.\n- GPT models were not run with Goldbeater.\n- Nobody has judged which pages look better. A [blind test](results/blind-test.html) is ready and not yet filled in.\n\n[All figures and missing runs](results/haiku/results.md)."
   },
   {
    "title": "Eight looks",
@@ -82,7 +82,7 @@
   },
   {
    "title": "Safe by default",
-   "text": "It will not replace a file it did not make, or one you have edited, unless you allow it. It then keeps the old copy in `.goldbeater/backup`. The server makes no network calls. The pages it makes load typefaces, Matter.js for the game and three.js for 3D scenes from jsDelivr."
+   "text": "It will not replace a file it did not make, or one you have edited, unless you allow it. It then keeps the old copy in `.goldbeater/backup`, and so does `check --fix` before it rewrites a file. The server makes no network calls. The pages it makes load typefaces, Matter.js for the game and three.js for 3D scenes from jsDelivr."
   },
   {
    "title": "Known limits",

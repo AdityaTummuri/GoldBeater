@@ -1,6 +1,6 @@
 # Status
 
-29 December 2026, version 0.2.0 in progress, not released.
+30 December 2026, version 0.2.0 in progress, not released.
 
 ## What it is
 The model sends words and facts. Goldbeater renders the finished files, all in one matching brand.
@@ -20,8 +20,14 @@ The model sends words and facts. Goldbeater renders the finished files, all in o
 - 3D scenes, transitions and optional sound
 - Slop checker for HTML, CSS, JSX, Vue, Svelte, Astro and Markdown
 - Studio page: one sentence in, six matching outputs, every word editable
+- Board and agenda views in apps, three dashboard page layouts
+
+## Measured
+- Token use with and without Goldbeater, at commit 1891cdc: `results/haiku/results.md`. On set briefs a whole session used 80 to 89% fewer tokens.
+- Bad news from the same runs: on the two open briefs Sonnet wrote its own page over Goldbeater's and saved almost nothing; Goldbeater pages lost or contradicted some facts; some Opus and Fable runs are missing; GPT models were not run with Goldbeater.
 
 ## Not checked
+- The newest dashboard, app, document, website and game changes: nobody has looked at them on screen
 - Safari, Firefox, real phones, screen readers, Windows
 - How fast the 3D scenes run on a real graphics card or phone
 - The sounds: measured, but nobody has listened to them
@@ -29,5 +35,7 @@ The model sends words and facts. Goldbeater renders the finished files, all in o
 - The studio's writing with the real Claude connection
 
 ## Not done
-- Blind comparison with people
-- Benchmark runs with browsers blocked, on every model
+- Blind comparison with people: `results/blind-test.html` is built, nobody has filled it in
+- Missing benchmark runs: Opus and Fable on the open briefs, GPT with Goldbeater, small models through a free API
+- Rerunning the runs without Goldbeater that opened a browser
+- Screenshots in the README
