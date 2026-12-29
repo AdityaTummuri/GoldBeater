@@ -13,6 +13,7 @@
     "skills",
     "agents",
     ".claude-plugin",
+    "!.claude-plugin/icon.png",
     ".mcp.json",
     "cli.mjs",
     "server.mjs",

@@ -73,7 +73,7 @@ Send `lang`, such as `fr` or `ar`. The page's own labels are built in for French
 
 ## One file holds the brand
 
-`DESIGN.md` follows the open [design.md format](https://github.com/google-labs-code/design.md), so other agents can read it. Change `look`, `color` or `art` at the top, make `all`, and every output follows. If a project already has a `DESIGN.md`, Goldbeater keeps it and uses its main colour. Set `logo` to a picture in the project and it takes the place of the name at the top of every page.
+`DESIGN.md` follows the open [design.md format](https://github.com/google-labs-code/design.md), so other agents can read it. Change `look`, `color` or `art` at the top, call `brand`, and the file's colours and every output follow. If a project already has a `DESIGN.md`, Goldbeater keeps it and uses its main colour. Set `logo` to a picture in the project and it takes the place of the name at the top of every page except the game.
 
 ## Without an agent
 
