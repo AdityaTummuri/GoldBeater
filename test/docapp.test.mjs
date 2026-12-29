@@ -47,7 +47,7 @@ test('doc text: numbered lists, headings and links', () => {
 });
 test('doc tables: rows keyed by heading, gaps in number columns, dates left alone, totals marked', () => {
   const h = main(page({ sections: [{ title: 'S', table: { columns: ['Item', 'Cost', 'When'], rows: [{ Cost: '$1,200', Item: 'Board', When: '12 May' }, ['Cable', 'n/a', '3 Jun'], ['Labour', '(50)', '4 Jul', 'extra'], ['Total', '$1,150', '']] } }] }));
-  assert.match(h, /<th scope="row">Board<\/th><td class="n">\$1,200<\/td><td class="s">12 May<\/td>/); assert.match(h, /<tr class="tot"><th scope="row">Total/); assert.match(h, />extra</);
+  assert.match(h, /<th scope="row"[^>]*>Board<\/th><td class="n"[^>]*><span>\$1,200<\/span><\/td><td class="s"[^>]*><span>12\u00a0May<\/span><\/td>/); assert.match(h, /<tr[^>]* class="tot"><th scope="row"[^>]*>Total/); assert.match(h, />extra</);
 });
 test('doc and app: wrong types do not throw or print as objects', () => {
   const junk = [null, undefined, 3, 'x', true, [], {}, [null], [3], ['x'], [[]], [{}], { items: [null, 'x'] }];
