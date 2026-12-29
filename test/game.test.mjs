@@ -110,3 +110,28 @@ test('many rounds leave nothing behind', () => {
 test('the library is pinned and checked, and the page does not wait for it', () => {
   const html = page({}); assert.match(html, /<script async src="https:\/\/cdn\.jsdelivr\.net\/npm\/matter-js@0\.20\.0\/build\/matter\.min\.js" integrity="sha384-[\w+/]{64}" crossorigin="anonymous">/);
 });
+
+// The look's own block drawing, taken out of the page, with a pen that writes down what it was told.
+const draw = (html, word, i = 0, pal = 0) => {
+  let D, S; vm.runInNewContext(script(html).replace(/^\(function play[\s\S]*?\n\}\)\(/, 'got(').replace(/\ntry\{[\s\S]*$/, ''), { got: (d, s) => { D = d; S = s; } });
+  const done = [], pen = new Proxy({}, { get: (t, k) => (k in t ? t[k] : /Gradient$/.test(k) ? () => ({ addColorStop() {} }) : (...a) => done.push([k, ...a.map((v) => (typeof v === 'number' ? Math.round(v) : v)), ...(k === 'stroke' ? [t.lineWidth, t.strokeStyle] : [])])), set: (t, k, v) => { t[k] = v; return true; } });
+  S.block(pen, 160, 46, D.pal[pal], i, word, D.title); return { D, done, text: JSON.stringify(done) };
+};
+test('a title that names plates draws plates, and a piece that says bowl stays a bowl', () => {
+  const of = (title, word) => draw(page({ title, words: [word] }, { look: 'porcelain' }), word).text;
+  assert.equal(of('Stack the plates', 'Cobalt'), of('Stack the pieces', 'Dinner plate')); assert.equal(of('Stack the plates', 'Deep bowl'), of('Stack the pieces', 'Deep bowl')); assert.notEqual(of('Stack the plates', 'Cobalt'), of('Stack the pieces', 'Cobalt'));
+});
+test('the sentences call the pieces what the title calls them, in English only', () => {
+  const h = page({ title: 'Stack the plates' }), D = data(h); assert.match(h, /<p>Drop each plate on the one below\./); assert.match(h, /aria-label="Drop the plate"/); assert.equal(D.say.tower, 'Tower of {n} plates.'); assert.equal(D.say.tower1, 'Tower of 1 plate.');
+  for (const [title, one] of [['Stack your boxes', 'box'], ['Stack the glasses!', 'glass'], ['Stack the leaves', 'block'], ['Stack the odds and ends', 'block'], ['Build it', 'block']]) assert.equal(data(page({ title })).say.board, `Drop the ${one}`, title);
+  assert.equal(data(page({ title: 'Stack the plates', ui: { board: 'Let go' } })).say.board, 'Let go');
+  assert.doesNotMatch(game({ ...resolve({ look: 'alloy' }), lang: 'fr', loc: 'fr' }, { name: 'T' }, { title: 'Stack the plates' }), /plate on the one/);
+});
+test('a stone as dark as the ground gets an edge', () => {
+  const h = page({ words: ['Dry bag'] }, { look: 'lagoon' }), D = data(h), dark = D.pal.findIndex((c) => contrast(c.f, resolve({ look: 'lagoon' }).heroBg) < 3); assert.ok(dark >= 0);
+  assert.ok(draw(h, 'Dry bag', 0, dark).done.some((d) => d[0] === 'stroke' && d[1] === 2 && d[2] === D.pal[dark].t));
+  const light = D.pal.findIndex((c) => !c.edge); assert.ok(!draw(h, 'Dry bag', 0, light).done.some((d) => d[0] === 'stroke' && d[1] === 2));
+});
+test('a framed picture leaves room around its lettering', () => {
+  for (const [look, h] of [['velvet', 54], ['alloy', 46]]) { const p = open(page({ words: ['The gods'] }, { look })); assert.equal(p.G.shape(0).h, h, look); }
+});

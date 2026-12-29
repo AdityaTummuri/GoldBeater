@@ -62,7 +62,7 @@ test('dashboard: group lines read on the plot and the fill stays behind them', (
 });
 const paper = (c, look = 'alloy', color = '') => doc(resolve({ look, color }), { name: 'Test' }, { title: 'T', ...c }), TWO = { sections: [{ title: 'One', text: 'a' }, { text: 'no title' }] };
 test('document: oxblood text lines up with the title, and signal text starts on the first line of its heading', () => {
-  const c = css(paper(TWO, 'oxblood')); assert.match(c, /main>\*\{max-width:780px\}/); assert.doesNotMatch(c, /main>\*\{[^}]*margin-inline:auto/);
+  const c = css(paper(TWO, 'oxblood')); assert.match(c, /main>section,main>nav\{[^}]*repeat\(2,/, 'the text takes the right half, not a column with nothing beside it'); assert.doesNotMatch(c, /main>\*\{[^}]*margin-inline:auto/);
   const s = css(paper(TWO, 'signal')); assert.match(s, /main>section,main>nav\{[^}]*align-items:first baseline/); assert.doesNotMatch(s, /main h2\{[^}]*grid-column:1\/-1/);
   for (const look of looks) { const x = css(paper(TWO, look)); assert.match(x, /main>section>div,main>nav>ol\{grid-column:2\}/); assert.match(x.split('@media(max-width:760px)')[1], /grid-column:1!important/); }
 });
