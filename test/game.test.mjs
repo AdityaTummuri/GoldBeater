@@ -81,7 +81,7 @@ test('a key pressed twice at the end does not throw the result away', () => {
 });
 
 test('keys: space drops, a focused button keeps its own space, escape pauses, browser shortcuts pass', () => {
-  const p = open(page({})); p.start(); const s = p.key(' ', p.id('g')); assert.ok(s.stopped); assert.equal(p.G.off, null);
+  const p = open(page({})); assert.equal(p.id('g').tabIndex, -1); p.start(); assert.equal(p.id('g').tabIndex, 0); const s = p.key(' ', p.id('g')); assert.ok(s.stopped); assert.equal(p.G.off, null);
   const q = open(page({})); q.start(); assert.ok(!q.key(' ', q.id('snd')).stopped); assert.notEqual(q.G.off, null); assert.ok(!q.key(' ', q.id('g'), { ctrlKey: true }).stopped); q.key(' ', q.id('g'), { repeat: true }); assert.notEqual(q.G.off, null);
   q.key('Escape'); assert.equal(q.G.phase, 'pause'); assert.equal(q.id('go').textContent, 'Carry on'); q.key('Escape'); assert.equal(q.G.phase, 'play');
 });
