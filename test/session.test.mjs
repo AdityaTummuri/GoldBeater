@@ -55,3 +55,13 @@ test('nothing to make says what can be made, and writes nothing', () => { const 
 test('the tool text shows every kind, every look and no more than its budget', () => {
   const m = TOOLS.find((t) => t.name === 'make').inputSchema; for (const k of KINDS) assert.ok(m.properties[k], k); for (const l of Object.keys(LOOKS)) assert.match(m.properties.brand.description, new RegExp(`\\b${l} \\(`)); assert.deepEqual(m.required, ['dir']); assert.ok(TOOLS.length <= 4); assert.ok(JSON.stringify(TOOLS).length / 4 < 900);
 });
+test('every part named in the tool text has a slot', () => {
+  const dir = tmp(), L = [{ title: 'T', text: 'x' }], t = call('make', { dir, brand,
+    site: { hero: { title: 'T', text: 'x', cta: 'Go', cta2: { label: 'More', url: '/more' } }, product: { title: 'P', rows: [{ name: 'a', text: 'b', status: 'c', value: 'd' }] }, facts: [{ value: '1', label: 'a' }], features: { title: 'F', items: L }, steps: { title: 'S', items: L }, list: { title: 'L', items: [{ name: 'a', text: 'b', price: '$1' }] }, plans: { title: 'P', items: [{ name: 'a', price: '$1', per: 'month', text: 'b', points: ['c'], cta: 'Buy', best: true }] }, quote: { text: 'q', by: 'b' }, faq: [{ q: 'q', a: 'a' }], visit: { address: 'a', hours: [['Mon', '9-5']], phone: '555 0148', email: 'a@b.co' }, close: { title: 'c', text: 't', cta: 'Go' }, footer: 'f' },
+    doc: { title: 'T', subtitle: 's', author: 'a', date: 'd', summary: 's', points: [{ value: '1', label: 'a' }], sections: [{ title: 'S', text: '- x', table: { columns: ['a'], rows: [['1']] }, chart: { title: 'c', unit: '$', items: [{ name: 'a', value: 1 }] }, note: 'n' }], next: [{ what: 'w', who: 'o', when: 'n' }], footer: 'f' },
+    app: { title: 'T', item: 'job', unit: '$', fields: [{ name: 'Name', type: 'text' }, { name: 'State', type: 'status', options: ['Open'] }], rows: [['a', 'Open']] },
+    dashboard: { title: 'T', note: 'n', kpis: [{ label: 'a', value: '1', change: '+1%', good: 'up' }], series: { title: 's', unit: '$', labels: ['Jan', 'Feb'], lines: [{ name: 'a', values: [1, 2] }] }, breakdown: { title: 'b', unit: '$', items: [{ name: 'a', value: 1 }] }, table: { columns: ['a'], rows: [['1']] }, source: 's' },
+    readme: { tagline: 't', intro: 'i', install: 'npm i x', requires: 'Node 22', usage: { text: 't', lang: 'js', code: 'x()' }, features: L, commands: [['a', 'b']], options: [['a', 'b', 'c']], sections: L, license: 'MIT' },
+    game: { title: 'T', words: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'] }, art: {} });
+  assert.doesNotMatch(t, /Not shown|not made/); for (const f of ['index.html', 'document.html', 'app.html', 'dashboard.html', 'README.md', 'game.html', 'artwork.js']) assert.ok(t.includes(f) && has(dir, f), f);
+});
