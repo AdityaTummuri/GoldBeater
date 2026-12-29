@@ -16,7 +16,7 @@ function run(html) {
   const ids = {}, el = (x = {}) => ({ dataset: {}, style: {}, classList: { toggle() {} }, innerHTML: '', textContent: '', value: '', className: '', contains: () => false, addEventListener() {}, setAttribute() {}, removeAttribute() {}, focus() {}, querySelector: () => el(), querySelectorAll: () => [], ...x });
   const heads = [...html.matchAll(/<th role="columnheader" scope="col" data-i="(\d+)" class="([^"]*)"/g)].map(([, i, className]) => el({ dataset: { i }, className }));
   const document = { getElementById: (i) => (ids[i] ??= el()), body: el(), documentElement: { lang: 'en', dir: '' }, querySelector: (s) => heads.find((h) => s === `#head th[data-i="${h.dataset.i}"]`) || null, querySelectorAll: (s) => (s === '#head th' ? heads : []) };
-  vm.runInNewContext(html.match(/<script>\n([\s\S]*?)\n<\/script>/)[1].replace(/\n\{const FX=[\s\S]*$/, ''), { document, localStorage: { getItem: () => null, setItem() {} }, matchMedia: () => ({ matches: false }), addEventListener() {}, innerWidth: 1440, Event: class {}, dispatchEvent() {} });
+  vm.runInNewContext(html.match(/<script>\n([\s\S]*?)\n<\/script>/)[1].replace(/\n\{const FX=[\s\S]*$/, ''), { document, localStorage: { getItem: (k) => (k.endsWith('-view') ? 'table' : null), setItem() {} }, matchMedia: () => ({ matches: false }), addEventListener() {}, innerWidth: 1440, Event: class {}, dispatchEvent() {} });
   return ids;
 }
 const bills = (rows) => ({ title: 'Invoices', item: 'invoice', fields: [{ name: 'Client' }, { name: 'Status', type: 'status', options: ['Draft', 'Sent', 'Overdue', 'Paid'] }, { name: 'Amount', type: 'money' }, { name: 'Due', type: 'date' }], rows });
@@ -44,8 +44,8 @@ test('app: the table panel ends under its last row, and the filled tab starts at
 });
 test('app: the artwork strip has its own place in the title row, so words never sit on it, and press marks its row with a bar', () => {
   for (const look of looks) for (const color of ODD) {
-    const h = page(bills([['A', 'Sent', 1, '']]), look, color), c = css(h); assert.match(h, /<h1>[^]*?<\/h1><dl id="figs"><\/dl><div class="sp"><canvas[^>]*><\/canvas><\/div><\/div>/); assert.match(c, /\.sp\{position:relative;flex:1 0 96px;[^}]*min-height:72px;max-height:96px/); assert.match(c, /@media\(max-width:1080px\)\{\.top\{flex-wrap:wrap\}\.sp\{order:1\}#figs\{order:2;flex:1 0 100%\}/);
-    assert.doesNotMatch(c, /\.top\{padding-block/); assert.equal(/mask:linear/.test(c), look !== 'press'); if (look === 'press') { assert.equal(vars(h, 'picked'), vars(h, 'paper')); assert.match(c, /tr\.on>:first-child\{box-shadow:inset 4px 0 var\(--field\)\}\[dir=rtl\][^}]*inset -4px/); }
+    const h = page(bills([['A', 'Sent', 1, '']]), look, color), c = css(h); assert.match(h, /<h1>[^]*?<\/h1><dl id="figs"><\/dl><div class="sp"><canvas[^>]*><\/canvas><\/div><\/div>/); assert.match(c, /\.sp\{position:relative;flex:1 0 96px;[^}]*min-height:72px;max-height:96px/); assert.match(c, /@media\(max-width:1080px\)\{\.top\{flex-wrap:wrap\}\.sp\{order:-1;flex:1 0 100%;[^}]*\}#figs\{flex:1 0 100%\}/);
+    assert.doesNotMatch(c, /\.top\{padding-block/); assert.equal(/mask:linear/.test(c), look !== 'press'); assert.doesNotMatch(c.replace(/@media\(min-width:1081px\)\{\.sp\{[^]*?\}\}/, ''), /\.sp\{[^}]*mask:/); if (look === 'press') { assert.equal(vars(h, 'picked'), vars(h, 'paper')); assert.match(c, /tr\.on>:first-child\{box-shadow:inset 4px 0 var\(--field\)\}\[dir=rtl\][^}]*inset -4px/); }
   }
 });
 
