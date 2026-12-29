@@ -47,6 +47,7 @@ test('folders that cannot be used are explained', { skip: root && 'running as ro
   const ro = tmp(); fs.chmodSync(ro, 0o555); try { fails(() => call('make', { dir: ro, kind: 'site', content: site }), /no permission.*Nothing was written/); fails(() => call('brand', { dir: ro, name: 'x' }), /no permission/); fails(() => call('make', { dir: path.join(ro, 'new'), kind: 'readme', content: { tagline: 'a' } }), /no permission/); assert.deepEqual(fs.readdirSync(ro), []); } finally { fs.chmodSync(ro, 0o755); }
   const half = tmp(); call('brand', { dir: half, name: 'x' }); fs.mkdirSync(path.join(half, 'assets')); fs.chmodSync(path.join(half, 'assets'), 0o555); const was = tree(half); try { fails(() => call('make', { dir: half, kind: 'readme', content: { tagline: 'a' } }), /Cannot write in .*assets/); assert.deepEqual(tree(half), was); } finally { fs.chmodSync(path.join(half, 'assets'), 0o755); }
   const f = path.join(tmp(), 'a.css'); fs.writeFileSync(f, 'a{transition:all .3s}'); fs.chmodSync(f, 0o444); fails(() => call('check', { path: f, fix: true }), /Cannot write.*Nothing was changed/); fs.chmodSync(f, 0o000); fails(() => call('check', { path: f }), /Cannot read/);
+  const s = tmp(); call('make', { dir: s, kind: 'site', content: site, brand: 'Just a name' }); assert.equal(readBrand(s).name, 'Just a name');
   const t = tmp(); fs.mkdirSync(path.join(t, 'index.html')); fails(() => call('make', { dir: t, kind: 'site', content: site, overwrite: true }), /index.html is a folder/); const u = tmp(); put(u, 'assets', 'x'); fails(() => call('make', { dir: u, kind: 'readme', content: { tagline: 'a' } }), /assets is a file/); const v = tmp(); put(v, '.goldbeater', 'x'); fails(() => call('make', { dir: v, kind: 'site', content: site }), /\.goldbeater is a file/); const w = tmp(); fs.mkdirSync(path.join(w, 'DESIGN.md')); fails(() => call('make', { dir: w, kind: 'site', content: site }), /DESIGN.md is a folder/);
 });
 test('a home folder path means the home folder', () => {
@@ -98,6 +99,7 @@ test('a different document does not wipe out the last one', () => {
 
 // ---- shapes ----
 test('good content passes through unchanged', () => {
+  for (const f of ['shape', 'text', 'design', 'readme']) assert.doesNotMatch(fs.readFileSync(new URL(`../lib/${f}.mjs`, import.meta.url), 'utf8'), /from 'node:|files\.mjs/, `${f} must run in the studio too`);
   for (const [k, s] of Object.entries(SAMPLES)) for (const [kind, c] of [['site', s.site], ['readme', s.readme || {}], ...Object.entries(EXTRA[k])]) { const r = shape(kind, c); assert.deepEqual(r.content, c, `${k} ${kind}`); assert.deepEqual([r.notes, r.unused], [[], []]); }
 });
 const SHAPES = [
@@ -118,7 +120,7 @@ test('the shapes small models send are drawn, not lost', () => {
   for (const w of ['```sh\nbrew install tide\ngo install tide\n```', '```sh\ntide run\n```', '| `tide run` | Runs it |', '| `--warn` | `none` | Seconds |', '| `--x` | `false` | Off |', '- One binary', '- **Slack:** One message', 'No heading here', '## Later\n\n- a\n- b']) assert.ok(t.includes(w), w);
 });
 test('words that fit nowhere are named, and gaps in the numbers stay gaps', () => {
-  const dir = tmp(), r = call('make', { dir, kind: 'site', content: { ...site, gallery: [{ src: 'a.jpg' }], visit: { address: 'x', map: 'https://m' }, list: [{ name: 'a', tags: ['V'] }, { name: 'b', tags: ['V'] }], features: [{ title: 'a', text: 'b' }] } }); assert.match(r, /Not used, because no slot takes them: visit.map, list.items.tags, gallery\./); assert.ok(r.length < 400);
+  const dir = tmp(), r = call('make', { dir, kind: 'site', content: { ...site, gallery: [{ src: 'a.jpg' }], visit: { address: 'x', map: 'https://m' }, list: [{ name: 'a', tags: ['V'] }, { name: 'b', tags: ['V'] }], features: [{ title: 'a', text: 'b' }] } }); assert.match(r, /Not used, because no slot takes them: visit.map, list.items.tags, gallery\./); assert.ok(r.length < 400); assert.doesNotMatch(call('make', { dir, kind: 'site', set: { 'hero.title': 'y' } }), /Not used/); assert.match(call('make', { dir, kind: 'site', set: { 'hero.image': 'a.jpg' } }), /Not used, because no slot takes them: hero.image\./);
   assert.doesNotMatch(call('make', { dir: tmp(), kind: 'site', content: { ...site, features: [{ title: 'a', text: 'b' }] } }), /Not used|No url/); assert.match(call('make', { dir: tmp(), kind: 'site', content: { hero: { title: 'x', cta: 'Book a table', cta2: { label: 'Menu', url: 'menu.pdf' } } } }), /No url yet for "Book a table"\./);
   assert.deepEqual(shape('dashboard', { title: 'x', series: { labels: ['a', 'b', 'c'], lines: [{ name: 'n', values: [1, null, '3k'] }] } }).content.series.lines[0].values, [1, null, '3k']); assert.equal(num('3k'), 3000);
   assert.match(shape('dashboard', { title: 'x', breakdown: { EU: 1, US: null } }).notes.join(), /"US" has no value/); assert.deepEqual(shape('game', { words: Array(50).fill('x') }).notes, ['words: only the first 40 are used.']);
