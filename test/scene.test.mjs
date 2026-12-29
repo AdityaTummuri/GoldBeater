@@ -4,19 +4,25 @@ import vm from 'node:vm';
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { LOOKS, resolve } from '../lib/looks.mjs';
-import { runtime } from '../lib/art.mjs';
-import { scene, stage, SCENES, THREE } from '../lib/scene.mjs';
+import { canvas, runtime } from '../lib/art.mjs';
+import { scene as lay, stage, SCENES, THREE } from '../lib/scene.mjs';
 
-const plain = ['press', 'orchard'], looks = Object.keys(LOOKS).filter((id) => !plain.includes(id)), data = (html) => JSON.parse(html.match(/data-s="([^"]*)"/)[1].replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&'));
+const scene = (l, seed) => lay(l, seed, ''), plain = ['press', 'orchard'], looks = Object.keys(LOOKS).filter((id) => !plain.includes(id)), data = (html) => JSON.parse(html.match(/data-s="([^"]*)"/)[1].replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&'));
 
 test('six looks have a scene of their own, and its script parses', () => {
   assert.equal(new Set(looks.map((id) => data(scene(resolve({ look: id }), 1).html).id)).size, 6);
   for (const id of looks) { const { js } = scene(resolve({ look: id }), 3.4); new vm.Script(js); assert.ok(!/<\/script/i.test(js) && !/^\s*\/\/| \/\/ /m.test(js), id); }
 });
 
-test('press and orchard keep their picture and never name three.js', () => {
-  for (const id of plain) { const l = resolve({ look: id }); assert.deepEqual(scene(l, 1), { html: '', css: '', js: runtime([l.art]) }); }
+test('press and orchard move their picture without three.js, and stand still for reduced motion', () => {
+  for (const id of plain) {
+    const l = resolve({ look: id }), art = canvas(l, 1), s = lay(l, 1, art); assert.equal(s.js, runtime([l.art])); assert.ok(s.html.includes(art)); assert.ok(!/three/.test(s.html + s.css));
+    assert.ok(s.css.indexOf('no-preference') < s.css.indexOf('animation:')); assert.equal(s.css.split('{').length, s.css.split('}').length); assert.ok(!s.css.includes('.art'), 'motion.mjs animates .art');
+    assert.equal(s.html.includes('gb-sun'), id === 'orchard');
+  }
 });
+
+test('the scene is laid straight after its still picture', () => { const l = resolve({ look: 'alloy' }), art = canvas(l, 1); assert.ok(lay(l, 1, art).html.startsWith(art + '<canvas class="art gb3"')); });
 
 // Three.js builds geometry without a screen, so every scene can be put together and moved here. Only the drawing needs a browser.
 test('every scene builds at any seed and shape, with no broken numbers', async (t) => {

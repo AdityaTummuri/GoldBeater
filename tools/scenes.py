@@ -1,5 +1,6 @@
 """Build real sites with their 3D scene laid over the hero, then look at them.
-python3 tools/scenes.py OUT [frames|speed|manners|studio] [--looks a,b] [--colour '#hex,#hex'] [--sizes 1440x900,820x1100,390x844] [--times 1,9] [--scroll 300]
+python3 tools/scenes.py OUT [frames|speed|manners|studio] [--looks a,b] [--colour '#hex,#hex'] [--sizes 1440x900,820x1100,390x844] [--times 1,9] [--scroll 300] [--second]
+  --second shows each look's other hero layout
   frames   pictures over time, and one contact sheet for each size. Time is faked, so a slow software renderer shows the same frames.
   speed    real time: until the scene shows, frame rate, long tasks, download size. Only means something on a real graphics card.
   manners  fallbacks, lost context, scrolling, removal; counts live WebGL contexts.
@@ -8,16 +9,17 @@ First: npm install --prefix tools ; pip install playwright pillow numpy ; playwr
 import argparse, json, os, re, subprocess
 from common import sync_playwright, browser, page, HERE
 ROOT = os.path.dirname(HERE)
-LOOKS = 'porcelain oxblood signal lagoon alloy velvet'.split()
+SCENES = 'porcelain oxblood signal lagoon alloy velvet'.split()
+LOOKS = SCENES + ['press', 'orchard']
 BUILD = r"""
 import fs from 'node:fs'; import path from 'node:path'; import { pathToFileURL } from 'node:url';
-const [root, out, looks, colour] = JSON.parse(process.env.JOB), lib = (f) => import(pathToFileURL(path.join(root, 'lib', f)));
-const { SAMPLES } = await lib('samples.mjs'), { brand, make } = await lib('make.mjs'), { resolve } = await lib('looks.mjs'), { runtime } = await lib('art.mjs'), F = await lib('scene.mjs');
+const [root, out, looks, colour, second] = JSON.parse(process.env.JOB), lib = (f) => import(pathToFileURL(path.join(root, 'lib', f)));
+const { SAMPLES } = await lib('samples.mjs'), { brand, make } = await lib('make.mjs'), { resolve } = await lib('looks.mjs'), { runtime, seedOf } = await lib('art.mjs'), F = await lib('scene.mjs');
 for (const look of looks) {
-  const s = SAMPLES[look], dir = path.join(out, look), b = { ...s.brand, look, ...(colour ? { color: colour } : {}) }, f = path.join(dir, 'index.html');
-  fs.mkdirSync(dir, { recursive: true }); brand({ dir, ...b, overwrite: true }); make({ dir, kind: 'site', content: s.site, overwrite: true }); let html = fs.readFileSync(f, 'utf8'); if (html.includes('data-s=')) continue; // the site already has its scene
+  const s = SAMPLES[look], dir = path.join(out, look), b = { ...s.brand, look, ...(colour ? { color: colour } : {}), art: (seedOf(s.brand.name) + 1) % 2 === +second ? 1 : 2 }, f = path.join(dir, 'index.html');
+  fs.mkdirSync(dir, { recursive: true }); brand({ dir, ...b, overwrite: true }); make({ dir, kind: 'site', content: s.site, overwrite: true }); let html = fs.readFileSync(f, 'utf8'); if (/data-s=|gb-depth/.test(html)) continue; // the site already has its scene
   const l = resolve(b), old = runtime([l.art]); if (!html.includes(old)) throw new Error('site script not found'); let S;
-  html = html.replace(/<canvas class="art [^>]*data-seed="([^"]+)"[^>]*><\/canvas>/, (m, seed) => { S = F.scene(l, seed); return m + S.html; });
+  html = html.replace(/<canvas class="art [^>]*data-seed="([^"]+)"[^>]*><\/canvas>/, (m, seed) => { S = F.scene(l, seed, m); return S.html; });
   fs.writeFileSync(f, html.replace(old, () => S.js).replace('</style>', () => S.css + '\n</style>'));
 }"""
 # Software renderers are refused by the scenes on purpose, and small machines too. Pictures need neither rule.
@@ -27,8 +29,8 @@ CLOCK = """{const r=requestAnimationFrame.bind(window);let t=0,last=-1;window.__
 COUNT = """{const g=HTMLCanvasElement.prototype.getContext,all=[];window.__live=()=>all.filter(x=>!x.isContextLost()).length;window.__peak=0;window.__all=all;HTMLCanvasElement.prototype.getContext=function(t,a){const x=g.call(this,t,a);if(x&&/webgl/.test(t)&&!all.includes(x)){all.push(x);__peak=Math.max(__peak,__live())}return x}}"""
 STATE = """()=>({live:__live(),peak:__peak,scenes:[...document.querySelectorAll('canvas[data-s]')].map(c=>c.dataset.on===''),pictures:[...document.querySelectorAll('canvas[data-fx]')].map(c=>c.style.display=='none'?'under the scene':'ready'in c.dataset?'shown':'blank')})"""
 
-def build(out, looks, colour=''):
-    subprocess.run(['node', '--input-type=module', '-e', BUILD], check=True, env={**os.environ, 'JOB': json.dumps([ROOT, os.path.abspath(out), looks, colour])})
+def build(out, looks, colour='', second=False):
+    subprocess.run(['node', '--input-type=module', '-e', BUILD], check=True, env={**os.environ, 'JOB': json.dumps([ROOT, os.path.abspath(out), looks, colour, second])})
     return [os.path.join(os.path.abspath(out), k, 'index.html') for k in looks]
 
 def opened(b, f, w=1440, h=900, calm=False, scripts=(FORCE,), route=None, **k):
@@ -53,22 +55,22 @@ def sheet(files, name, cols=4, w=640):
 
 def frames(b, a):
     for colour in a.colour.split(','):
-        tag = colour.strip('#') or 'own'; files = build(f'{a.out}/pages-{tag}', a.looks, colour)
+        tag = colour.strip('#') or 'own'; files = build(f'{a.out}/pages-{tag}', a.looks, colour, a.second)
         for size in a.sizes.split(','):
             w, h = map(int, size.split('x')); shots = []
             for f in files:
                 look = f.split(os.sep)[-2]; g = opened(b, f, w, h, scripts=(FORCE, CLOCK))
                 if a.scroll: g.evaluate(f"scrollTo({{top:{a.scroll},behavior:'instant'}})")
-                ok = shown(g)
+                ok = look not in SCENES or shown(g)
                 g.add_style_tag(content='.art.gb3[data-on]{transition:none!important}.gb3{animation:none!important}')
                 for i, t in enumerate(float(x) for x in a.times.split(',')):
-                    if ok: g.evaluate(f'__until={round(t / 0.06)}'); g.wait_for_function('__frames>=__until', timeout=240000); g.wait_for_timeout(120)
+                    if ok and look in SCENES: g.evaluate(f'__until={round(t / 0.06)}'); g.wait_for_function('__frames>=__until', timeout=240000); g.wait_for_timeout(120)
                     n = f'{a.out}/{look}-{tag}-{w}-{i}.png'; g.screenshot(path=n); shots.append(n)
-                print(look, tag, w, 'scene shown' if ok else 'NO SCENE', g.said[:3]); g.context.close()
+                print(look, tag, w, 'ok' if ok else 'NO SCENE', g.said[:3]); g.context.close()
             sheet(shots, f'{a.out}/sheet-{tag}-{w}.png', cols=len(a.times.split(',')) * (2 if w > 600 else 4))
 
 def speed(b, a):
-    for f in build(f'{a.out}/pages-speed', a.looks):
+    for f in build(f'{a.out}/pages-speed', [k for k in a.looks if k in SCENES]):
         for w, h, dpr in ((1440, 900, 2), (390, 844, 3)):
             g = opened(b, f, w, h, scripts=(FORCE, "new PerformanceObserver(l=>(window.__long=(window.__long||[]).concat(l.getEntries().map(e=>Math.round(e.duration))))).observe({type:'longtask',buffered:true})"), device_scale_factor=dpr); ok = shown(g)
             r = g.evaluate("""async()=>{const at=performance.now(),d=[];let l=at;await new Promise(done=>{const f=t=>{d.push(t-l);l=t;t-at<5000?requestAnimationFrame(f):done()};requestAnimationFrame(f)});d.shift();d.sort((a,b)=>a-b);const c=document.querySelector('canvas[data-s]'),x=document.createElement('canvas').getContext('webgl2'),e=x&&x.getExtension('WEBGL_debug_renderer_info');
@@ -76,7 +78,7 @@ return{until_scene_ms:Math.round(at),first_paint_ms:Math.round(performance.getEn
             print(f.split(os.sep)[-2], w, json.dumps(r) if ok else 'NO SCENE', g.said[:2]); g.context.close()
 
 def manners(b, a):
-    for f in build(f'{a.out}/pages-manners', a.looks):
+    for f in build(f'{a.out}/pages-manners', [k for k in a.looks if k in SCENES]):
         look = f.split(os.sep)[-2]
         def run(name, act, scripts=(FORCE, COUNT), **k):
             hits = []; g = opened(b, f, scripts=scripts, **k); g.on('request', lambda r: hits.append(r.url) if 'three@' in r.url else None); r = act(g); bad = [x for x in g.said if x.startswith('ERROR') or 'Too many active' in x]
@@ -103,7 +105,7 @@ def studio(b, a):
     files = build(f'{a.out}/pages-studio', LOOKS); src = open(os.path.join(ROOT, 'studio', 'frame.html'), encoding='utf-8').read(); rule = 'https://cdn.jsdelivr.net/npm/matter-js@0.20.0/'; three = 'https://cdn.jsdelivr.net/npm/three@0.185.1/build/'
     for name, text in (('allowed', src if three in src else src.replace(rule, rule + ' ' + three)), ('blocked', src.replace(' ' + three, ''))):
         with open(f'{a.out}/frame-{name}.html', 'w', encoding='utf-8') as o: o.write(text)
-        with open(f'{a.out}/six-{name}.html', 'w', encoding='utf-8') as o: o.write('<!DOCTYPE html><title>six</title><style>body{margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}iframe{width:100%;height:440px;border:0}</style><script>const P=' + json.dumps([open(f, encoding='utf-8').read() for f in files]).replace('</', '<\\/') + f""",show=k=>{{document.body.replaceChildren();for(let i=0;i<6;i++){{const f=document.createElement('iframe');f.sandbox='allow-scripts allow-popups';f.onload=null;f.html=P[(i+k)%6];f.src='frame-{name}.html';document.body.append(f)}}}};addEventListener('message',e=>{{if(e.data.frame=='ready')for(const f of document.querySelectorAll('iframe'))if(f.contentWindow==e.source)e.source.postMessage({{html:f.html}},'*')}})</script><body>""")
+        with open(f'{a.out}/six-{name}.html', 'w', encoding='utf-8') as o: o.write('<!DOCTYPE html><title>six</title><style>body{margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}iframe{width:100%;height:440px;border:0}</style><script>const P=' + json.dumps([open(f, encoding='utf-8').read() for f in files]).replace('</', '<\\/') + f""",show=k=>{{document.body.replaceChildren();for(let i=0;i<6;i++){{const f=document.createElement('iframe');f.sandbox='allow-scripts allow-popups';f.onload=null;f.html=P[(i+k)%8];f.src='frame-{name}.html';document.body.append(f)}}}};addEventListener('message',e=>{{if(e.data.frame=='ready')for(const f of document.querySelectorAll('iframe'))if(f.contentWindow==e.source)e.source.postMessage({{html:f.html}},'*')}})</script><body>""")
         g = opened(b, os.path.abspath(f'{a.out}/six-{name}.html'), 1440, 900, scripts=(FORCE, COUNT))
         for k in range(9): g.evaluate(f'show({k})'); g.wait_for_timeout(12000 if k in (0, 8) else 2500)
         seen = [x.evaluate("()=>[__live(),__peak,document.querySelectorAll('canvas[data-on]').length]") for x in g.frames[1:]]; g.screenshot(path=f'{a.out}/six-{name}.png')
@@ -111,6 +113,6 @@ def studio(b, a):
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument('out'); p.add_argument('what', nargs='?', default='frames', choices=['frames', 'speed', 'manners', 'studio'])
-    p.add_argument('--looks', default=','.join(LOOKS)); p.add_argument('--colour', default=''); p.add_argument('--sizes', default='1440x900,820x1100,390x844'); p.add_argument('--times', default='1,9'); p.add_argument('--scroll', type=int, default=0)
+    p.add_argument('--looks', default=','.join(LOOKS)); p.add_argument('--colour', default=''); p.add_argument('--sizes', default='1440x900,820x1100,390x844'); p.add_argument('--times', default='1,9'); p.add_argument('--scroll', type=int, default=0); p.add_argument('--second', action='store_true')
     a = p.parse_args(); a.looks = a.looks.split(','); os.makedirs(a.out, exist_ok=True)
     with sync_playwright() as play: b = browser(play); print('browser', b.version); {'frames': frames, 'speed': speed, 'manners': manners, 'studio': studio}[a.what](b, a); b.close()
