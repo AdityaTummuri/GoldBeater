@@ -10,6 +10,7 @@ Call `make` once, with `brand` and every file the user wants in that one call. `
 
 - Use only facts the user gave you or that are in the project. Leave a part out rather than invent it. No made-up quotes, customers or numbers. If you must draft example prices or rows, say so when you finish.
 - Write for the reader: a headline with a point of view, short plain sentences, every price, time and rule you were given.
+- A site already has live art, motion and sound. When the subject suits one, name a `backdrop`; give a count worth seeing `"tally":true`.
 - Never write HTML or CSS for these kinds, and never read the made files back. They are finished.
 - For numbers in a CSV, send the file name and columns. Never add up by hand.
 - To change words later, send `make` only the values in `set`. To change the design, call `brand` with a new `look`, `color` or `art`.
