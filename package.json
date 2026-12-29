@@ -21,7 +21,7 @@
     "NOTICE"
   ],
   "scripts": {
-    "test": "node --test test/all.test.mjs",
+    "test": "node --test test/*.test.mjs",
     "samples": "node test/samples.mjs samples",
     "studio": "node studio/build.mjs studio-dist"
   },

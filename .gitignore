@@ -1,4 +1,4 @@
-node_modules/
+node_modules
 .goldbeater/backup/
 studio-dist/
 samples/
