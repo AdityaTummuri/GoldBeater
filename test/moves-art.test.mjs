@@ -36,3 +36,22 @@ test('every new move, on several briefs and brand colours, gives a readable page
     assert.deepEqual([...tells(html)].filter((id) => !before.has(id)), [], `${m.id} ${seed}`);
   }
 });
+
+test('drawn artwork hears the brand: its letters, and the things its trade plainly names', () => {
+  const draw = (id, seed, words) => art.find((m) => m.id === id).draw(rng(seed, 'art0'), C, words), used = (svg) => [...svg.matchAll(/<text [^>]*>([^<]*)<\/text>/g)].map((m) => m[1]);
+  for (const seed of seeds.slice(0, 40)) {
+    const own = draw('letters', seed, { name: 'Kiln & Co' }); assert.equal(own, draw('letters', seed, { name: 'Kiln & Co' })); assert.notEqual(own, draw('letters', seed, { name: 'Mabry' }));
+    assert.equal(used(own).length, 3); for (const t of used(own)) assert.ok('KilnCo'.includes(t), t);
+    const bad = draw('letters', seed, { name: '<img src=x onerror=1>"\'' }); assert.doesNotMatch(bad, /<img/); for (const t of used(bad)) assert.match(t, /^[a-z0-9]$/);
+    const fronds = draw('sunprint', seed, {}); assert.equal(draw('sunprint', seed, { what: 'an accountancy that keeps the books' }), fronds);
+    const prints = ['a bakery', 'natural wine', 'bikes and repairs', 'boats for hire', 'a dentist', 'a second-hand bookshop', 'clocks mended', 'a florist'].map((what) => {
+      const svg = draw('sunprint', seed, { what }); assert.equal(svg, draw('sunprint', seed, { what })); assert.notEqual(svg, fronds, what); assert.ok(svg.length < 40000);
+      assert.doesNotMatch(svg, /NaN|undefined| id=/); for (const [, v] of svg.matchAll(/(?:fill|stroke)="([^"]*)"/g)) assert.match(v, /^(#[0-9a-f]{6}|none)$/);
+      return svg.replace(/<g transform="[^"]*" fill="[^"]*"/g, '');
+    });
+    assert.equal(new Set(prints).size, prints.length, 'each trade has its own thing');
+  }
+  // the page hands the artwork those words
+  const { html } = composed({ name: 'Zed', what: 'a bakery', design: 5, moves: 'art=letters hero=split' }, { hero: { title: 'Open' } });
+  assert.match(html, /<text [^>]*>[Zed]<\/text>/);
+});

@@ -34,7 +34,7 @@ test('new moves keep text safe in any colour and language, with nothing but a he
   for (const id of HEROES) {
     for (const color of ['#ffff00', '#000000', '#ffffff', '#7a1fa2', '#8899aa', '#00a86b']) for (const seed of seeds(6, 5)) assert.deepEqual(faults(page('hero', id, { ...s.brand, color }, s.site, seed).design), [], `${id} ${color}`);
     for (const lang of ['ar', 'he', 'ja', 'zh', 'ko', 'hi', 'th', 'de', 'fr', 'es', 'ru']) { const { html, design: D } = page('hero', id, s.brand, s.site, 41, lang); assert.equal(D.picks.hero.id, id); assert.doesNotMatch(words(html), /NaN|undefined/); }
-    const only = page('hero', id, { name: 'Kiln' }, { hero: { title: 'Rindfleischetikettierungsüberwachung für 1.299,00 €' } }, 7); assert.equal(only.design.picks.hero.id, id); assert.match(only.html, /1\.299,00 €<\/(?:bdi><\/)?h1>/); assert.doesNotMatch(words(only.html), /class="sub"|undefined/);
+    const only = page('hero', id, { name: 'Kiln' }, { hero: { title: 'Rindfleischetikettierungsüberwachung für 1.299,00 €' } }, 7); assert.equal(only.design.picks.hero.id, id); assert.match(only.html, /1\.299,00 €<\/(?:bdi><\/)?span><\/h1>/); assert.doesNotMatch(words(only.html), /class="sub"|undefined/);
     for (const seed of seeds(8, 3)) { const html = words(page('hero', id, { ...s.brand, name: s.brand.name + bad }, soil(s.site), seed).html); assert.ok(!html.includes('<img src=x') && !html.includes('<script>alert'), `${id} ${seed}`); }
   }
 });

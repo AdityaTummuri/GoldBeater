@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { SAMPLES } from '../lib/samples.mjs';
-import { design } from '../lib/compose/index.mjs';
+import { MOVES, design } from '../lib/compose/index.mjs';
 import { composed, outline } from '../lib/compose/site.mjs';
 import { toLch } from '../lib/compose/oklch.mjs';
 
@@ -67,5 +67,16 @@ test('a page that is only a first screen still fills the window', () => {
   for (const seed of seeds(20)) {
     assert.match(css(page({ name: 'Kiln', what: 'pottery' }, { hero: { title: 'Pots fired on Thursdays' } }, seed).html), /footer\{flex:1 0 auto\}/);
     assert.doesNotMatch(css(page(SAMPLES.alloy.brand, SAMPLES.alloy.site, seed).html), /footer\{flex:1 0 auto\}/);
+  }
+});
+
+test('every heading style, closing call and composition measures the column its own words stand in', () => {
+  for (const [axis, pre] of [['head', 'hd'], ['close', 'e'], ['comp', 'c']]) for (const m of MOVES[axis]) {
+    const sheet = css(page(hard.brand, hard.site, 1).html) + '\n' + (m.css || '');
+    assert.ok(sheet.split('}').some((r) => /container-type:inline-size/.test(r) && new RegExp(`\\.${pre}-${m.id}(?![\\w-])`).test(r)) || (axis === 'comp' && /^(q-|v-)/.test(m.id)), `${axis}/${m.id}`);
+  }
+  for (const [axis, pre, ids] of [['nav', 'n', ['band', 'ruled']], ['foot', 'z', ['halves', 'block', 'sign']]]) for (const id of ids) {
+    const m = MOVES[axis].find((x) => x.id === id);
+    assert.match(m.css, new RegExp(`\\.${pre}-${id} [^{}]*\\.f\\{[^}]*cqi/var\\(--w\\)`), `${axis}/${id} sizes the name to its column`);
   }
 });
