@@ -52,3 +52,8 @@ test('the command line help names every kind make takes', () => {
   const help = execFileSync(process.execPath, [fileURLToPath(new URL('../cli.mjs', import.meta.url)), 'help'], { encoding: 'utf8' });
   for (const line of ['slots', 'make']) for (const kind of ['site', 'app', 'dashboard', 'doc', 'readme', 'game', 'art']) assert.match(help, new RegExp(`goldbeater ${line} [a-z|]*\\b${kind}\\b`), `${line} ${kind}`);
 });
+test('check with fix keeps a byte-for-byte copy of the file it rewrites', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gb-fix-')), f = path.join(dir, 'a.css'), was = 'a{height:100vh}\n'; fs.writeFileSync(f, was);
+  const said = call('check', { path: f, fix: true }), b = path.join(dir, '.goldbeater/backup');
+  assert.match(said, /old file is in \.goldbeater\/backup/); assert.notEqual(fs.readFileSync(f, 'utf8'), was); assert.equal(fs.readFileSync(path.join(b, fs.readdirSync(b)[0]), 'utf8'), was);
+});
