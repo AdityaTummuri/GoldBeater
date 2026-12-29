@@ -5,6 +5,14 @@ import os from 'node:os';
 import path from 'node:path';
 import { LOOKS, resolve } from '../lib/looks.mjs';
 import { shell } from '../lib/page.mjs';
+import { call } from '../lib/tools.mjs';
+import { check } from '../lib/check.mjs';
+import { num } from '../lib/text.mjs';
+import * as W from '../lib/words.mjs';
+import * as A from '../lib/app.mjs';
+import * as D from '../lib/doc.mjs';
+import * as B from '../lib/dashboard.mjs';
+import * as R from '../lib/readme.mjs';
 
 const page = (look, o = {}) => shell(resolve({ look }), { title: 'T', css: '', body: '', ...o });
 const FONTS = JSON.parse(fs.readFileSync(new URL('../lib/fonts.json', import.meta.url)));
@@ -35,3 +43,74 @@ test('a font that is not in the list still loads', () => {
 });
 
 test('data files in lib stay small enough to publish', () => { for (const f of fs.readdirSync(new URL('../lib/', import.meta.url))) assert.ok(fs.statSync(new URL(`../lib/${f}`, import.meta.url)).size < 256 * 1024, f); });
+
+// ---- languages ----
+const own = (o = {}) => { const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gb-lang-')); call('brand', { dir, name: 'Test', look: 'press', ...o }); return { dir, make: (kind, content) => call('make', { dir, kind, content }), file: (f) => fs.readFileSync(path.join(dir, f), 'utf8') }; };
+const seen = (h) => h.replace(/<(script|style)[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, '');
+const CSV = (head, a, b) => `${head}\n` + Array.from({ length: 6 }, (_, i) => `2026-0${i + 1}-05,${a},${1000 + i * 100}\n2026-0${i + 1}-09,${b},${500 + i * 10}\n`).join('');
+
+test('a language is read from a code or a name, and nothing else is', () => {
+  for (const [a, b] of [['fr', 'fr'], ['French', 'fr'], ['pt-BR', 'pt-BR'], ['zh-Hant', 'zh-Hant'], ['Arabic', 'ar'], ['JA', 'ja']]) assert.equal(W.langOf(a), b);
+  for (const x of ['Klingon', 'xx', '"><script>', '', null, {}, 7]) assert.equal(W.langOf(x), '');
+  assert.throws(() => own({ lang: '"><script>alert(1)</script>' }), /not a language I know/);
+  const p = own(), r = p.make('doc', { lang: '"><script>alert(1)</script>', title: 'Plan', sections: [{ title: 'a', text: 'b' }] }); assert.match(r, /not a language/i); assert.match(p.file('document.html'), /<html lang="en">/); assert.doesNotMatch(p.file('document.html'), /alert\(1\)/);
+});
+test('one language covers every output of a brand, and the content can override it', () => {
+  const p = own({ lang: 'French' }); assert.match(p.file('DESIGN.md'), /lang: "?fr/);
+  p.make('app', { title: 'Commandes', fields: [{ name: 'Client', type: 'text' }], rows: [['A']] }); p.make('doc', { title: 'Plan', summary: 'Bonjour.', sections: [{ title: 'a', text: 'b' }] });
+  assert.match(p.file('app.html'), /<html lang="fr">/); assert.match(seen(p.file('app.html')), /Ajouter/); assert.match(seen(p.file('document.html')), /En bref/);
+  p.make('doc', { lang: 'de', title: 'Plan', summary: 'Guten Tag.', sections: [{ title: 'a', text: 'b' }] }); assert.match(p.file('document.html'), /<html lang="de">/); assert.doesNotMatch(seen(p.file('document.html')), /En bref|In short/);
+});
+test('a clear script sets the language and says so; a shared one is asked for, not guessed', () => {
+  for (const [t, l] of [['مرحبا بكم في المقهى', 'ar'], ['ברוכים הבאים לבית הקפה', 'he'], ['パンを焼いています', 'ja'], ['빵을 굽습니다 매일 아침', 'ko'], ['Καλημέρα σας', 'el'], ['สวัสดีครับ', 'th']]) assert.equal(W.spot(t), l);
+  assert.equal(W.spot('Свежий'), 'und-Cyrl'); assert.equal(W.spot('Pain frais tous les jours'), ''); assert.equal(W.spot('The Tokyo 東京 bakery opens at nine'), '');
+  const p = own(), r = p.make('doc', { title: 'パン工房のご案内', sections: [{ title: '営業時間', text: '毎日九時に開きます。' }] }); assert.match(r, /Japanese/); assert.match(p.file('document.html'), /<html lang="ja">/);
+});
+test('right-to-left pages: direction, isolated numbers and names, charts left to right', () => {
+  const p = own({ lang: 'ar' }); p.make('doc', { title: 'خطة', summary: 'ارتفعت +7.8% مع Yasmin Roasters على +962 6 460 7100.', sections: [{ title: 'أ', text: 'ب' }] }); const h = p.file('document.html');
+  assert.match(h, /<html lang="ar" dir="rtl">/); assert.match(h, /<bdi dir="ltr">(?:\+|&#43;)7\.8%<\/bdi>/); assert.match(h, /<bdi dir="ltr">Yasmin Roasters<\/bdi>/); assert.match(h, /<bdi dir="ltr">(?:\+|&#43;)962\u00a06\u00a0460\u00a07100<\/bdi>/);
+  assert.equal(W.mark('<img onerror=1>', true).includes('<img'), false); for (const l of ['he', 'fa', 'ur']) assert.equal(W.tongue(resolve({ look: 'press' }), l).rtl, true);
+  fs.writeFileSync(path.join(p.dir, 's.csv'), CSV('التاريخ,الفرع,المبيعات', 'عبدون', 'العبدلي')); p.make('dashboard', { csv: 's.csv', unit: 'JOD' }); const d = p.file('dashboard.html'); assert.match(d, /<bdi dir="ltr">(?:\+|&#43;)\d[\d.]*%<\/bdi>/); assert.doesNotMatch(d, /[\u200e\u200f\u061c]/);
+});
+test('every built-in translation has every word, and no gap the English does not fill', () => {
+  for (const [kind, en] of [['app', A.WORDS], ['doc', D.WORDS], ['dashboard', B.WORDS], ['readme', R.WORDS]]) for (const lang of W.SPOKEN) {
+    const { W: w, miss } = W.voice(kind, en, W.tongue(resolve({ look: 'press' }), lang)); assert.deepEqual(miss, [], `${lang} ${kind}`);
+    for (const k of Object.keys(en)) { assert.ok(w[k], `${lang} ${kind}.${k}`); const gaps = (s) => s.match(/\{\d?\}/g) || []; for (const g of gaps(w[k])) assert.ok(k === 'count' || gaps(en[k]).includes(g), `${lang} ${kind}.${k} ${g}`); }
+  }
+});
+test('a language without translations takes words from the content, and marks the rest as English', () => {
+  const p = own({ lang: 'sv' }), r = p.make('app', { title: 'Order', words: { add: 'Lägg till <b>' }, fields: [{ name: 'Kund', type: 'text' }], rows: [['Åsa']] }), h = p.file('app.html');
+  assert.match(h, /<html lang="sv">/); assert.match(h, /Lägg till/); assert.doesNotMatch(h, /till <b>/); assert.match(h, /lang="en"/); assert.match(r, /words/);
+});
+test('a CSV dashboard speaks the language of the page', () => {
+  for (const [lang, head, want] of [['fr', 'Date,Boutique,Ventes', /Ventes, juin 2026 : \+[\d,]+\s%/], ['de', 'Datum,Filiale,Umsatz', /Umsatz, Juni 2026: \+[\d,]+\s%/], ['ja', '日付,店舗,売上', /2026年6月/], ['es', 'Fecha,Tienda,Ventas', /jun 2026/], ['ar', 'التاريخ,الفرع,المبيعات', /يونيو 2026/], ['hi', 'तारीख,शाखा,बिक्री', /जून 2026/]]) {
+    const p = own({ lang }); fs.writeFileSync(path.join(p.dir, 's.csv'), CSV(head, 'Nord', 'Sud')); p.make('dashboard', { csv: 's.csv', unit: '€' }); const t = seen(p.file('dashboard.html')).replace(/&#(\d+);/g, (_, n) => String.fromCharCode(n)); assert.match(t, want, lang); assert.doesNotMatch(t, /\b(?:rose|fell|average|Showing|Source: s|Lowest|Highest)\b/, lang);
+  }
+});
+test('a total row and refunds in another language are not counted as sales', () => {
+  const l = W.tongue(resolve({ look: 'press' }), 'fr'), d = B.fromCsv({ csv: 's.csv' }, 'Date,Boutique,Ventes,Statut\n2026-01-05,A,100,Payé\n2026-01-06,B,50,Remboursé\n2026-02-05,A,120,Payé\nTotal général,,270,\n', l);
+  assert.equal(d.series.lines[0].values.reduce((a, b) => a + b, 0), 270); assert.match(d.caveat, /Remboursé/);
+});
+test('numbers are read in the digits and short forms of other languages', () => { for (const [s, n] of [['١٢٣', 123], ['१२३', 123], ['１２３', 123], ['2万', 20000], ['3億', 3e8]]) assert.equal(num(s), n); });
+test('a name the drawn letters cannot spell is set as real text, whole, in the banner and the icon', () => {
+  for (const [name, lang] of [['مقهى الياسمين', 'ar'], ['月見製パン', 'ja'], ['Кофейня', 'ru'], ['बेकरी', 'hi']]) { const p = own({ name, lang }); p.make('readme', { tagline: 'x' }); const s = p.file('assets/banner-light.svg'), text = [...s.matchAll(/<text[^>]*>([^<]*)/g)].map((m) => m[1]).join(' '); assert.ok(text.includes(name), name); p.make('app', { title: 'x', fields: [{ name: 'a' }], rows: [['b']] }); assert.ok(decodeURIComponent(p.file('app.html').match(/rel="icon" href="([^"]+)"/)[1]).includes(`>${[...name][0]}`), name); }
+  const p = own({ name: 'Élodie Lefèvre', lang: 'fr' }); p.make('readme', { tagline: 'x' }); assert.doesNotMatch(p.file('assets/banner-light.svg'), /<text/);
+});
+test('joined and tall scripts get no tight spacing, no capitals and room between lines', () => {
+  for (const lang of ['ar', 'hi', 'ja', 'th']) for (const look of ['signal', 'press', 'orchard', 'velvet']) { const p = own({ lang, look }); p.make('doc', { title: 'x', sections: [{ title: 'a', text: 'b' }] }); const css = p.file('document.html').match(/<style>([\s\S]*?)<\/style>/)[1]; assert.doesNotMatch(css, /letter-spacing:-|text-transform:uppercase/, `${lang} ${look}`); }
+});
+test('when the words are not English and nothing chose a look, the reply asks for one', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gb-lang-')), r = call('brand', { dir, name: '月見製パン', what: '京都の小さなパン屋' }); assert.match(r, /look/); assert.match(r, /porcelain[\s\S]*signal[\s\S]*velvet/); assert.match(r, /[Cc]hoose|[Cc]all brand/);
+});
+test('the checker keeps English habits to English text', () => {
+  const de = '## Unsere Öffnungszeiten\n\nDie Bäckerei ist für Sie da und wir backen mit Holz.\n\n## Frische Brote\n\nDas Brot ist von heute.\n\n## Unsere Backstube\n\nDer Teig ruht nicht lange.\n', ru = 'Хлеб — это просто. Мука — наша, вода — наша, соль — морская. Печь — дровяная, пекарь — один, утро — раннее.\n';
+  for (const t of [de, ru]) assert.deepEqual(check(t, 'md').found.map((f) => f.id), []);
+  assert.deepEqual(check('Rouge. Blanc. Rosé fin. Rouge. Blanc. Vert.', 'copy', { lang: 'fr' }).found, []); assert.ok(check('Fast. Simple. Secure.', 'copy').found.length); assert.ok(check('<html lang="en"><p>Seamless bread.</p></html>', 'html').found.some((f) => f.id === 'buzzword'));
+});
+test('figures stand level in headings, and orchard covers keep their own paper', () => {
+  for (const look of ['velvet', 'orchard']) { const p = own({ look }); p.make('doc', { title: 'Plan', points: [{ value: '34', label: 'a' }], sections: [{ title: 'a', text: 'b' }] }); const h = p.file('document.html'); assert.match(h, /h1,h2,h3\{[^}]*lining-nums/); assert.match(h, /\.pt dd\{[^}]*lining-nums/); if (look === 'orchard') assert.match(h, new RegExp(`--cover:${LOOKS.orchard.bg}`, 'i')); }
+});
+test('Japanese amounts stay short, and a figure column is never pushed off a phone by the text beside it', () => {
+  assert.equal(W.local(2441900, '円', 'ja', true), '244.2万円'); assert.equal(W.local(0.034, '%', 'ar-u-nu-latn').match(/[\u200e\u200f\u061c]/), null);
+  const p = own({ lang: 'ja' }); p.make('doc', { title: 'x', sections: [{ title: 'a', table: { columns: ['項目', '会社', '金額'], rows: [['電気', '株式会社ひかり電設', '1,840,000円']] } }] }); assert.match(p.file('document.html'), /<td class="w">株式会社ひかり電設/);
+});
