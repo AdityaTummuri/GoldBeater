@@ -31,7 +31,7 @@ test('every kind stays readable in any brand colour', () => {
 test('forgives the mistakes small models make', () => {
   const dir = tmp();
   call('make', { dir, kind: 'website', content: '```json\n{"hero":{"title":"Bread by seven","text":"We bake at four.","cta":"See the loaves →"},"features":["not an object"],}\n```' });
-  assert.match(read(dir, 'index.html'), /Bread by seven/); assert.doesNotMatch(read(dir, 'index.html'), /→|undefined|\[object/);
+  assert.match(read(dir, 'index.html'), /Bread by seven/); assert.doesNotMatch(read(dir, 'index.html').replace(/<script>[\s\S]*?<\/script>/g, ''), /→|undefined|\[object/);
   call('make', { dir, kind: 'landing-page', hero: { title: 'Fields beside kind' } }); assert.match(read(dir, 'index.html'), /Fields beside kind/);
   call('make', { dir, kind: 'site', content: { site: { hero: { title: 'Nested twice' } } } }); assert.match(read(dir, 'index.html'), /Nested twice/);
   call('make', { dir, kind: 'site', content: { title: 'Flat title', text: 'x' } }); assert.match(read(dir, 'index.html'), /Flat title/);

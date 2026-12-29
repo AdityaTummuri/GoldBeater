@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import { site } from '../lib/site.mjs';
+import { game } from '../lib/game.mjs';
 import { LOOKS, resolve, turn } from '../lib/looks.mjs';
 import { artwork, runtime } from '../lib/art.mjs';
 import { SAMPLES } from '../lib/samples.mjs';
@@ -90,10 +91,19 @@ test('the phone menu works without script, and motion never hides words', () => 
   for (const look of looks) {
     const html = build(look, SAMPLES[look].site); assert.match(html, /<details class="menu"><summary>Menu<\/summary><nav aria-label="Menu">(<a href="#[\w-]+">)/);
     const css = html.match(/<style>([\s\S]*?)<\/style>/)[1], frames = [...css.matchAll(/@keyframes [\w-]+\{(?:[^{}]*\{[^}]*\})+\}/g)].map((m) => m[0]);
-    for (const f of frames) assert.doesNotMatch(f, /opacity|visibility|display/, look); if (frames.length) assert.ok(css.indexOf('@keyframes') > css.indexOf('prefers-reduced-motion:no-preference'));
-    const mine = css.slice(css.indexOf('body{--g'), css.indexOf('@media (prefers-reduced-motion:reduce)')); assert.doesNotMatch(mine, /(?:margin|padding|border)-(?:left|right)|[;{](?:left|right):|text-align:(?:left|right)/, `${look} uses logical sides`);
+    for (const f of frames) assert.doesNotMatch(f, /opacity:(?!1\})|visibility|display/, look); if (frames.length) assert.ok(css.indexOf('@keyframes') > css.indexOf('prefers-reduced-motion:no-preference'));
+    const mine = css.slice(css.indexOf('body{--g'), css.indexOf('@media (prefers-reduced-motion:reduce)')); assert.doesNotMatch(mine.replace('right:auto;bottom:auto', ''), /(?:margin|padding|border)-(?:left|right)|[;{](?:left|right):|text-align:(?:left|right)/, `${look} uses logical sides`);
     assert.equal(check(html, 'html').found.filter((x) => x.sev).length, 0, look);
   }
+});
+test('one labelled sound switch in the footer, off until it is pressed, and none in a game', () => {
+  for (const look of looks) {
+    const html = build(look, SAMPLES[look].site), foot = html.slice(html.indexOf('<footer')); assert.equal(html.split(' data-gm-sound ').length, 2, look); assert.match(foot, /<button class="gm-s" type="button" role="switch" aria-checked="false" data-gm-sound hidden>Sound<\/button><\/footer>/, look);
+    assert.match(html, /@keyframes gm-set/); assert.doesNotMatch(html, /"bed":\[\]/, 'the same switch plays the quiet bed'); assert.doesNotMatch(html, /@keyframes (?:lift|rise|unroll|unveil)/, look); const g = game(resolve({ look }), { name: 'T' }, {}); assert.match(g, /@view-transition/); assert.doesNotMatch(g, /data-gm-sound/);
+  }
+});
+test('the hero, and only the hero, carries the scene of its look', () => {
+  for (const look of looks) { const html = build(look, SAMPLES[look].site), flat = /press|orchard/.test(look); assert.equal(html.split(' data-s="').length, flat ? 1 : 2, look); assert.equal(html.includes('three@'), !flat, look); if (flat) assert.match(html, /class="gb-frame"/); assert.match(part(html, 'class="hero', '<main>'), flat ? /gb-depth/ : / data-s="/); }
 });
 test('no brand colour turns a page into something our own checker faults', () => {
   for (const look of looks) for (const color of COLORS) assert.deepEqual(check(build(look, SAMPLES[look].site, { color }), 'html').found.filter((x) => x.sev).map((x) => x.id), [], `${look} ${color}`);

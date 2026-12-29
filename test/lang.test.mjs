@@ -14,6 +14,8 @@ import * as A from '../lib/app.mjs';
 import * as D from '../lib/doc.mjs';
 import * as B from '../lib/dashboard.mjs';
 import * as R from '../lib/readme.mjs';
+import { site, WORDS as SITE } from '../lib/site.mjs';
+import { game, SAY } from '../lib/game.mjs';
 import { BRANDS, buildBrand } from './langs.mjs';
 
 const page = (look, o = {}) => shell(resolve({ look }), { title: 'T', css: '', body: '', ...o });
@@ -75,9 +77,9 @@ test('right-to-left pages: direction, isolated numbers and names, charts left to
   fs.writeFileSync(path.join(p.dir, 's.csv'), CSV('التاريخ,الفرع,المبيعات', 'عبدون', 'العبدلي')); p.make('dashboard', { csv: 's.csv', unit: 'JOD' }); const d = p.file('dashboard.html'); assert.match(d, /<bdi dir="ltr">(?:\+|&#43;)\d[\d.]*%<\/bdi>/); assert.doesNotMatch(d, /[\u200e\u200f\u061c]/);
 });
 test('every built-in translation has every word, and no gap the English does not fill', () => {
-  for (const [kind, en] of [['app', A.WORDS], ['doc', D.WORDS], ['dashboard', B.WORDS], ['readme', R.WORDS]]) for (const lang of W.SPOKEN) {
+  for (const [kind, en] of [['app', A.WORDS], ['doc', D.WORDS], ['dashboard', B.WORDS], ['readme', R.WORDS], ['site', SITE], ['game', SAY]]) for (const lang of W.SPOKEN) {
     const { W: w, miss } = W.voice(kind, en, W.tongue(resolve({ look: 'press' }), lang)); assert.deepEqual(miss, [], `${lang} ${kind}`);
-    for (const k of Object.keys(en)) { assert.ok(w[k], `${lang} ${kind}.${k}`); const gaps = (s) => s.match(/\{\d?\}/g) || []; for (const g of gaps(w[k])) assert.ok(k === 'count' || gaps(en[k]).includes(g), `${lang} ${kind}.${k} ${g}`); }
+    for (const k of Object.keys(en)) { assert.ok(w[k], `${lang} ${kind}.${k}`); const gaps = (s) => s.match(/\{[\dn]?\}/g) || []; for (const g of gaps(w[k])) assert.ok(k === 'count' || gaps(en[k]).includes(g), `${lang} ${kind}.${k} ${g}`); }
   }
 });
 test('a language without translations takes words from the content, and marks the rest as English', () => {
@@ -123,4 +125,41 @@ test('the built studio carries the font rules too', () => {
 test('the French, Arabic and Japanese sample brands build whole and clean in every look', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gb-lang-')); for (const look of Object.keys(LOOKS)) for (const lang of Object.keys(BRANDS)) for (const r of buildBrand(root, lang, look).slice(1)) { assert.match(r, /Check 100\/100|game\.html.*Check 96\/100/, `${lang} ${look} ${r.slice(0, 200)}`); assert.doesNotMatch(r, /Not used|Improve/, `${lang} ${look}`); }
   for (const f of ['index', 'app', 'document', 'dashboard', 'game']) assert.match(fs.readFileSync(path.join(root, 'ar-press', f + '.html'), 'utf8'), /<html lang="ar" dir="rtl">/, f);
+});
+
+// ---- site, game and command line ----
+const FULL = { hero: { title: 'T' }, features: [{ title: 'A', text: 'b' }], steps: [{ title: 'c', text: 'd' }], list: [{ name: 'e', price: '1' }], plans: [{ name: 'f', price: '2' }], faq: [{ q: 'g', a: 'h' }], visit: { address: 'i', hours: [['j', 'k']] } };
+const linked = (h) => { const ids = [...h.matchAll(/ id="([^"]*)"/g)].map((m) => m[1]); assert.equal(new Set(ids).size, ids.length, 'each id once: ' + ids); for (const [, to] of h.matchAll(/href="#([^"]*)"/g)) assert.ok(ids.includes(to), 'nothing at #' + to); return ids; };
+test('a site says its own words in the language of the page', () => {
+  for (const lang of W.SPOKEN) {
+    const p = own({ lang }); p.make('site', FULL); const h = p.file('index.html'), w = W.translated('site', lang), t = seen(h).replace(/&#(\d+);/g, (_, n) => String.fromCharCode(n)); linked(h);
+    for (const k of Object.keys(SITE)) if (!['main', 'footer'].includes(k)) assert.ok(t.includes(w[k]) || k === 'offer' || k === 'about', `${lang} ${k}`); assert.doesNotMatch(t, /What you get|How it works|Opening hours|Questions?(?=Visit)|Visit\b/, lang); assert.doesNotMatch(h, /aria-label="(?:Main|Footer)"|[\ue010\ue011]/, lang);
+  }
+});
+test('a site in a language we have no words for marks ours as English, and takes them from the content safely', () => {
+  const p = own({ lang: 'sv' }), r = p.make('site', { ...FULL, words: { questions: 'Frågor <b>', footer: '"><script>' } }), h = p.file('index.html');
+  assert.match(r, /words: there is no Swedish/); assert.match(h, /<span lang="en" dir="ltr">Opening hours<\/span>/); assert.match(h, /<h2>Frågor/); assert.doesNotMatch(h, /[\ue010\ue011]|aria-label="[^"]*<span/); linked(h);
+  const bad = '"><img src=x>', raw = site(W.tongue(resolve({ look: 'press' }), 'sv'), { name: 'T' }, { ...FULL, words: Object.fromEntries(Object.keys(SITE).map((k) => [k, bad])) }); assert.doesNotMatch(raw, /<img/); assert.match(raw, /&lt;img/);
+});
+test('titles in any script make ids of their own, and never take one that is spoken for', () => {
+  for (const [lang, a, b] of [['ar', 'المشروبات', 'الحلويات'], ['ja', 'パン', '焼き菓子'], ['hi', 'मिठाई', 'चाय']]) { const p = own({ lang }); p.make('site', { hero: { title: 'x' }, list: [{ title: a, items: [{ name: 'e' }] }, { title: b, items: [{ name: 'f' }] }] }); const ids = linked(p.file('index.html')); assert.ok(ids.includes(a) && ids.includes(b), ids.join()); }
+  const p = own(); p.make('site', { ...FULL, hero: { title: 'x', cta: { label: 'See', url: '#list' } }, list: [{ title: 'Contact', items: [{ name: 'e' }] }, { title: 'Questions', items: [{ name: 'f' }] }] }); const ids = linked(p.file('index.html')); assert.ok(ids.includes('contact-2') && ids.includes('questions-2')); assert.match(p.file('index.html'), /href="#contact-2">See/);
+});
+test('a feature title set as a sentence ends in the full stop of its language', () => {
+  const look = Object.keys(LOOKS).find((x) => LOOKS[x].features === 'prose'); assert.ok(look);
+  for (const [lang, title, want] of [['ja', '天然酵母', '天然酵母。'], ['zh', '天然酵母', '天然酵母。'], ['fr', 'Beurre', 'Beurre.']]) { const p = own({ lang, look }); p.make('site', { hero: { title: 'x' }, features: [{ title, text: 'y' }] }); assert.ok(p.file('index.html').includes(`<h3>${want}</h3>`), lang); }
+});
+const dataOf = (h) => JSON.parse(/\n?\}\)\((\{"look".*?\}),\{block/.exec(h)[1]);
+test('a game speaks the language of the page, and its labels come apart from its blocks', () => {
+  for (const lang of W.SPOKEN) { const p = own({ lang, name: 'Taro' }); p.make('game', { words: ['A', 'B'] }); const h = p.file('game.html'), w = W.translated('game', lang), t = seen(h).replace(/&#(\d+);/g, (_, n) => String.fromCharCode(n)); for (const x of [w.start, w.pause, w.soundOff, w.title.replace('{}', 'Taro')]) assert.ok(t.includes(x), `${lang} ${x}`); assert.doesNotMatch(t, /Stack|Sound off|JavaScript is|Click, tap/, lang); const d = dataOf(h); assert.equal(d.say.points, w.points); assert.ok(d.at.startsWith(lang.split('-')[0])); }
+  const p = own({ lang: 'sv' }), r = p.make('game', { words: ['A', 'B'], ui: { start: 'Börja <b>', board: '"><script>' } }), h = p.file('game.html'); assert.match(r, /ui: there is no Swedish/); assert.match(h, />Börja/); assert.match(h, /<span lang="en" dir="ltr">Pause<\/span>/); assert.deepEqual(dataOf(h).words, ['A', 'B']);
+  const bad = '"></script><img src=x>', raw = game(W.tongue(resolve({ look: 'press' }), 'sv'), { name: bad }, { words: ['A'], ui: Object.fromEntries(Object.keys(SAY).map((k) => [k, bad])) }); assert.doesNotMatch(raw, /<img/); assert.equal(raw.split('</script>').length, 3);
+});
+test('capitals and scores on a game follow the page, not the reader’s computer', () => {
+  const p = own({ lang: 'tr', look: 'signal' }); p.make('game', { words: ['izmir'] }); const h = p.file('game.html'), d = dataOf(h); assert.match(h, /toLocaleUpperCase\(D\.at\)/); assert.equal('izmir'.toLocaleUpperCase(d.at), 'İZMİR'); assert.equal((1234).toLocaleString(d.at), '1.234'); const q = own(); q.make('game', { words: ['a'] }); assert.equal(dataOf(q.file('game.html')).at, 'en');
+});
+test('command line: help writes nothing, and --lang needs a value', () => {
+  const cli = new URL('../cli.mjs', import.meta.url).pathname, dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gb-lang-')), run = (...a) => { try { return execFileSync(process.execPath, [cli, ...a], { cwd: dir, encoding: 'utf8', stdio: 'pipe' }); } catch (e) { return 'failed: ' + e.stderr; } };
+  for (const a of [['brand', '--help'], ['brand', '-h'], ['make', 'site', '--help'], ['--help']]) assert.match(run(...a), /^goldbeater brand --name[\s\S]*--lang/); assert.deepEqual(fs.readdirSync(dir), []);
+  assert.match(run('brand', '--name', 'A', '--lang'), /failed: .*--lang needs a value/); assert.deepEqual(fs.readdirSync(dir), []); assert.doesNotMatch(run('brand', '--name', 'A', '--lang', 'fr'), /failed/); assert.match(fs.readFileSync(path.join(dir, 'DESIGN.md'), 'utf8'), /lang: "?fr/);
 });

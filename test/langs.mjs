@@ -1,5 +1,5 @@
 // Builds the French, Arabic and Japanese brands into a folder, to be looked at in a browser: node test/langs.mjs out
-// out/fr-press/app.html and so on in every look, odd-<colour>/ for difficult brand colours, tables/ for narrow screens, banners.html for lettering.
+// out/fr-press/app.html and so on in every look, art-2/ with the other first screen, odd-<colour>/ for difficult brand colours, tables/ for narrow screens, banners.html for lettering.
 import fs from 'node:fs';
 import path from 'node:path';
 import { LOOKS } from '../lib/looks.mjs';
@@ -36,13 +36,14 @@ export const BRANDS = {
 const TABLES = { 2: { columns: ['Item', 'Cost'], rows: [['Electrical work and the oven', '$18,400'], ['Total', '$29,550']] }, 3: { columns: ['Item', 'Company', 'Amount'], rows: [['Electrical work and oven', 'Girard & Sons', '$18,400'], ['Paint and floors', 'Atelier Amman', '$4,900'], ['Total', '', '$29,550']] }, 4: { columns: ['Item', 'Company', 'When', 'Amount'], rows: [['Electrical work', 'Girard & Sons', '12 May 2026', '$18,400'], ['Paint', 'Atelier Amman', '3 June 2026', '$4,900']] }, text: { columns: ['Risk', 'What we do about it', 'Who'], rows: [['The oven is late', 'Rent one for two weeks from the same supplier', 'Theo'], ['The lease slips', 'Keep the online orders in town until it is signed', 'Agnes']] } };
 const KINDS = ['site', 'app', 'doc', 'readme', 'game'], fresh = (dir) => { fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true }); return dir; };
 
-export function buildBrand(root, lang, look, color) {
+export function buildBrand(root, lang, look, color, art) {
   const b = BRANDS[lang], dir = fresh(path.resolve(root, `${lang}-${look}`)); fs.writeFileSync(path.join(dir, 's.csv'), b.csv);
-  return [call('brand', { dir, ...b.brand, look, ...(color && { color }) }), call('make', { dir, kind: 'dashboard', content: { csv: 's.csv', unit: b.unit } }), ...KINDS.map((kind) => call('make', { dir, kind, content: b[kind] }))];
+  return [call('brand', { dir, ...b.brand, look, ...(color && { color }), ...(art && { art }) }), call('make', { dir, kind: 'dashboard', content: { csv: 's.csv', unit: b.unit } }), ...KINDS.map((kind) => call('make', { dir, kind, content: b[kind] }))];
 }
 export function buildLangs(root) {
   const all = Object.keys(BRANDS), pics = [];
   for (const lang of all) for (const look of Object.keys(LOOKS)) { buildBrand(root, lang, look); const d = `${lang}-${look}`, icon = /rel="icon" href="([^"]+)"/.exec(fs.readFileSync(path.join(root, d, 'app.html'), 'utf8'))[1]; pics.push(`<figure><img src="${d}/assets/banner-light.svg" alt="${d}" width="100%"><img src="${icon}" alt="" width="64"><figcaption>${d}</figcaption></figure>`); }
+  for (const lang of all) for (const look of Object.keys(LOOKS)) buildBrand(path.join(root, 'art-2'), lang, look, '', '2');
   for (const c of ['ffff00', '000000', 'ffffff', '7a1fa2', '8899aa', '00a86b']) for (const lang of all) for (const look of ['porcelain', 'signal', 'velvet']) buildBrand(path.join(root, `odd-${c}`), lang, look, '#' + c);
   for (const look of Object.keys(LOOKS)) { const dir = fresh(path.resolve(root, 'tables', look)); call('brand', { dir, name: 'Test', look }); call('make', { dir, kind: 'doc', content: { title: 'Tables', sections: Object.entries(TABLES).map(([k, table]) => ({ title: `Table ${k}`, table })) } }); }
   fs.writeFileSync(path.join(root, 'banners.html'), `<!DOCTYPE html><meta charset="utf-8"><title>Banners</title><body style="margin:0;background:#888;display:grid;grid-template-columns:repeat(2,1fr);gap:8px">${pics.join('')}`);
