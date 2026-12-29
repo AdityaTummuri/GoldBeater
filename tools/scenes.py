@@ -64,9 +64,13 @@ def frames(b, a):
                 ok = look not in SCENES or shown(g)
                 g.add_style_tag(content='.art.gb3[data-on]{transition:none!important}.gb3{animation:none!important}')
                 for i, t in enumerate(float(x) for x in a.times.split(',')):
-                    if ok and look in SCENES: g.evaluate(f'__until={round(t / 0.06)}'); g.wait_for_function('__frames>=__until', timeout=240000); g.wait_for_timeout(120)
+                    if ok and look in SCENES:
+                        g.evaluate(f'__until={round(t / 0.06)}')
+                        try: g.wait_for_function("__frames>=__until||!document.querySelector('canvas[data-on]')", timeout=90000)
+                        except Exception: g.said.append('TIMED OUT ' + str(g.evaluate("[__frames,__until,document.hidden,document.querySelectorAll('canvas[data-on]').length]")))
+                        ok = bool(g.query_selector('canvas[data-on]')); g.wait_for_timeout(120)
                     n = f'{a.out}/{look}-{tag}-{w}-{i}.png'; g.screenshot(path=n); shots.append(n)
-                print(look, tag, w, 'ok' if ok else 'NO SCENE', g.said[:3]); g.context.close()
+                print(look, tag, w, 'ok' if ok else 'NO SCENE', [x for x in g.said if 'KHR_parallel' not in x][:4], flush=True); g.context.close()
             sheet(shots, f'{a.out}/sheet-{tag}-{w}.png', cols=len(a.times.split(',')) * (2 if w > 600 else 4))
 
 def speed(b, a):

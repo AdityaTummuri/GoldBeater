@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 HERE = os.path.dirname(os.path.abspath(__file__))
 NM = os.path.join(HERE, 'node_modules') + '/'
 CHROME = os.environ.get('CHROME') or shutil.which('google-chrome') or shutil.which('chromium') or next((p for p in ('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',) if os.path.exists(p)), None)
-ARGS = ['--use-gl=angle', '--ignore-gpu-blocklist', '--disable-background-networking'] + (['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] if os.environ.get('CI') or hasattr(os, 'geteuid') and os.geteuid() == 0 else [])
+ARGS = ['--use-gl=angle', '--ignore-gpu-blocklist', '--disable-background-networking'] + (['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-gpu-watchdog'] if os.environ.get('CI') or hasattr(os, 'geteuid') and os.geteuid() == 0 else [])
 
 def cdn(route):
     m = re.match(r'https://cdn\.jsdelivr\.net/npm/((?:@[^/]+/)?[^@/]+)(?:@[^/]+)?/(.*)', route.request.url)
