@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import { letter } from '../lib/page.mjs';
 import { LOOKS, pickLook, resolve } from '../lib/looks.mjs';
 import { site } from '../lib/site.mjs';
+import { game } from '../lib/game.mjs';
 import { svgArt } from '../lib/art.mjs';
 import { contrast, lum, on } from '../lib/color.mjs';
 
@@ -109,4 +110,12 @@ test('faults seen on screen stay fixed', () => {
   assert.match(rule(make('alloy', full), '.lead li .art'), /position:absolute/, 'a canvas in the flow makes the lead card taller each time it is measured');
   assert.match(rule(make('signal', { hero: full.hero, list: { title: 'Places', items: [{ title: 'A', price: '$1' }, { title: 'B', price: '$2' }] } }), '.l-stubs li'), /justify-content:flex-start/, 'ticket names start on one line');
   for (const art of [1, 2]) { const h = make('lagoon', { hero: full.hero }, 'Tally', { art }); if (h.includes('class="hero tower"')) assert.match(rule(h, '.tower .copy'), /order:3;align-self:auto/, 'on tablets the words start at the margin'); }
+});
+test('the game keeps one margin, and its result card stands over the tower', () => {
+  for (const l of ALL) {
+    const h = game(resolve({ look: l.id }), { name: 'Tally', look: l.id }, {}), split = /"split":true/.test(h), tall = h.slice(h.indexOf('@media(max-aspect-ratio:21/20)'));
+    assert.match(tall, /header\{inset-inline:0;padding:14px max\(20px,5vw\)/, `${l.id}: the name starts where the title starts`); assert.match(tall, /#start,#hud\{inset-inline:max\(20px,5vw\)\}/);
+    const card = /#end\{position:fixed;inset-inline:(\d+)% 0/.exec(h)[1], art = /@media\(min-aspect-ratio:21\/20\)\{#art\{inset-inline-start:(\d+)%/.exec(h)?.[1] || '50'; assert.equal(card, art, `${l.id}: card and picture share a centre`);
+    if (['press', 'signal'].includes(l.id)) assert.ok(split, `${l.id}: halftone and tape end on a hard edge`);
+  }
 });

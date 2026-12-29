@@ -61,7 +61,7 @@ test('lettering on every block reads at 4.5 to 1 in any brand colour, over its s
 test('plays without Matter.js: stacks, rewards the middle, ends after three misses and keeps the best', () => {
   const p = open(page({ words: ['Survey', 'Deposit', 'Paid', 'Tiles'] })); p.start(); p.play(6);
   assert.equal(p.G.n, 6); assert.equal(p.G.lives, 3); assert.ok(p.G.combo >= 4, `combo ${p.G.combo}`); assert.ok(p.G.points > 12, `points ${p.G.points}`); assert.equal(p.id('n').textContent, p.G.points);
-  p.lose(); assert.equal(p.G.phase, 'end'); assert.equal(p.G.lives, 0); assert.match(p.id('sum').textContent, /^\d+ points$/); assert.match(p.id('more').textContent, /^Tower of \d+ blocks\. Your best yet\./); assert.match(p.id('live').textContent, /points/);
+  p.lose(); assert.equal(p.G.phase, 'end'); assert.equal(p.G.lives, 0); assert.match(p.id('sum').textContent, /^Tower of \d+ blocks\.$/); assert.match(p.id('more').textContent, /^Your best yet\./); assert.doesNotMatch(p.id('more').textContent, /points/, 'the score stands beside the card'); assert.match(p.id('live').textContent, /points/);
   const [best, high] = Object.values(p.store)[0].split(',').map(Number); assert.equal(best, p.G.points); assert.ok(high > 200);
   p.run(900); assert.equal(p.doc.activeElement, p.id('go')); p.id('go').onclick(); assert.equal(p.G.phase, 'play'); assert.equal(p.G.n, 0); assert.equal(p.G.lives, 3); assert.match(p.id('best').textContent, new RegExp(`${best}$`));
 });
