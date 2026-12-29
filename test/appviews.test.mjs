@@ -109,3 +109,24 @@ test('the list ends cleanly: the total stays above the footer and rows fade out 
   for (const k of looks) { const c = css(page(CONTENT[k].app, k)); assert.match(c, /tfoot th,tfoot td\{position:sticky;bottom:0;[^}]*linear-gradient\(transparent,var\(--g\) 24px\)/, k); assert.match(c, /\.li::after\{[^}]*position:sticky;[^}]*bottom:0;[^}]*height:32px/); assert.doesNotMatch(c, /\.li\{[^}]*padding-bottom/); }
 });
 test('a field whose label has a link beside it lines up with its neighbour', () => { assert.match(css(page({}, 'oxblood')), /\.lb\{[^}]*min-height:24px/); assert.match(css(page({})), /\.lb a\{[^}]*min-height:24px/); });
+const lab = (options, rows, extra = {}) => ({ title: 'Lab work', item: 'lab case', fields: [{ name: 'Item' }, S(...options), { name: 'Due back', type: 'date' }, { name: 'Cost', type: 'money' }], rows, ...extra });
+const lates = (options, field = 'Due back') => { const c = lab(options, options.map((o) => [o, o, '2020-01-01', 1])); c.fields[2].name = field; const x = run(page(c)); x.view('table'); return [...x.ids.list.innerHTML.matchAll(/<tr[^>]*>[\s\S]*?<\/tr>/g)].filter((m) => m[0].includes('class="late"')).map((m) => m[0].match(/<span class="two">([^<]*)/)[1]).sort(); };
+
+test('a finished status is not late: the last one listed, or the one the due date is named after and those after it', () => {
+  assert.deepEqual(lates(['Sent', 'Back', 'Fitted', 'Late']), ['Late', 'Sent']);
+  assert.deepEqual(lates(['Sent', 'Late', 'Back', 'Fitted']), ['Late', 'Sent']);
+  assert.deepEqual(lates(['Envoyé', 'Essayage', 'Posé'], 'Échéance'), ['Envoyé', 'Essayage']);
+  const x = run(page(lab(['Sent', 'Back', 'Fitted', 'Late'], [['a', 'Fitted', '2020-01-01', 210], ['b', 'Back', '2020-01-01', 5], ['c', 'Late', '2020-01-01', 60]])));
+  assert.match(x.ids.figs.innerHTML, /<div class="hot"><dt>late, \$60<\/dt><dd>1<\/dd><\/div><div><dt>still open, of 3<\/dt><dd>1<\/dd>/);
+});
+test('an end state is not guessed from the order of waiting words, priorities, two statuses or an order nobody gave', () => {
+  assert.equal(lates(['Sent', 'Making', 'On hold']).length, 3); assert.equal(lates(['Sent', 'Made', 'Waiting for fitting']).length, 3);
+  assert.equal(lates(['Low', 'Medium', 'High']).length, 3); assert.equal(lates(['Sent', 'Made']).length, 2); assert.equal(lates(['Sent', 'Done', 'Rework']).length, 2);
+  const c = lab([], [['a', 'Sent', '2020-01-01', 1], ['b', 'Cut', '2020-01-01', 1], ['c', 'Shaped', '2020-01-01', 1]]), x = run(page(c)); x.view('table'); assert.equal(x.ids.list.innerHTML.match(/class="late"/g).length, 3);
+});
+test('a unit that is not a currency never goes on a money field', () => {
+  const cost = (unit, v = 1420) => { const x = run(page(lab(['Sent'], [['a', 'Sent', '', v]], { unit }))); x.view('board'); return x.ids.cards.innerHTML.match(/<p class="cf"><b>([^<]*)/)[1]; };
+  for (const unit of ['case', 'lab cases', 'per visit', 'PCS', '']) assert.equal(cost(unit), '$1,420', unit);
+  assert.equal(cost('lab cases', '£1,420'), '£1,420');
+  for (const [unit, want] of [['£', '£1,420'], ['US$', 'US$1,420'], ['CHF', 'CHF 1,420'], ['kr', 'kr 1,420'], ['euros', '€1,420'], ['pounds', '£1,420']]) assert.equal(cost(unit), want, unit);
+});
