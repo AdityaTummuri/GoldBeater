@@ -33,3 +33,6 @@ test('app: new is filled, under way outlined, finished plain, problems strongest
     assert.ok(contrast(fresh, vars(h, 'paper')) >= 2.4 && contrast(vars(h, 'quiet'), vars(h, 'paper')) >= 4.5, at);
   }
 });
+test('app: columns take their width from what they hold, and a title may run to two lines', () => {
+  for (const look of looks) { const h = page({ item: 'issue', fields: ['Issue', 'Version', 'Opened'], rows: [['Copy a note with its page number', '2.0', '2026-12-09']] }, look), c = css(h); assert.doesNotMatch(c, /\.(?:k0|sb)\{[^}]*(?:width:\d+%|max-width:0)/); assert.match(c, /\.two\{[^}]*-webkit-line-clamp:2[^}]*white-space:normal/); assert.match(run(h).list.innerHTML, /<span class="two">Copy a note with its page number<\/span><\/button>/); }
+});
