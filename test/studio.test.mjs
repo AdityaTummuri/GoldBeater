@@ -136,6 +136,7 @@ test('previews are shut in: no shared origin, no network, and only the files the
   const csp = Object.fromEntries(/Content-Security-Policy" content="([^"]+)"/.exec(frame)[1].split(';').map((d) => { const [k, ...v] = d.trim().split(/\s+/); return [k, v]; })); assert.deepEqual(csp['default-src'], ["'none'"]); assert.equal(csp['connect-src'], undefined);
   const S = C.normal({ brand: SAMPLES.signal.brand, site: SAMPLES.signal.site }); for (const look of Object.keys(LOOKS)) for (const [n, t] of Object.entries(C.build({ ...S, brand: { ...S.brand, look } }))) {
     for (const [, u] of t.matchAll(/<script[^>]* src="([^"]+)"/g)) assert.ok(csp['script-src'].some((x) => u.startsWith(x)), `${n} loads ${u}, which frame.html does not allow`);
+    for (const [u] of t.matchAll(/https:\/\/[^"'\s]+\/three@[^"'\s]+/g)) assert.ok(csp['script-src'].some((x) => u.startsWith(x)), `${n} loads ${u}`);
     for (const [, u] of t.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)) assert.ok(csp['style-src'].some((x) => u.startsWith(x)) && csp['font-src'].some((x) => u.startsWith(x)), `${n} loads ${u}`);
   }
 });
