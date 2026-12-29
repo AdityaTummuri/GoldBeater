@@ -98,3 +98,10 @@ test('the phone menu works without script, and motion never hides words', () => 
 test('no brand colour turns a page into something our own checker faults', () => {
   for (const look of looks) for (const color of COLORS) assert.deepEqual(check(build(look, SAMPLES[look].site, { color }), 'html').found.filter((x) => x.sev).map((x) => x.id), [], `${look} ${color}`);
 });
+test('the header folds into its menu before its words run into each other', () => {
+  const fold = (look, name, label) => { const html = build(look, { ...SAMPLES[look].site, hero: { title: 'x', cta: { label, url: 'https://example.com' } } }, { name }); return +html.match(/@media\(max-width:(\d+)px\)\{\.nav\{/)?.[1]; };
+  for (const look of looks) {
+    assert.equal(fold(look, 'Tally', 'Join'), 860, look);
+    assert.ok(fold(look, 'Upper Harbour Growers Association', 'Reserve a plot for the coming season') > (look === 'press' ? 859 : 1023), look);
+  }
+});
