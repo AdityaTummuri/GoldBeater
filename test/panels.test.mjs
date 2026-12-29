@@ -6,6 +6,7 @@ import { LOOKS, resolve } from '../lib/looks.mjs';
 import { contrast, rgb } from '../lib/color.mjs';
 import { dashboard, fromCsv } from '../lib/dashboard.mjs';
 import { doc } from '../lib/doc.mjs';
+import { banner } from '../lib/readme.mjs';
 
 const looks = Object.keys(LOOKS), ODD = ['', '#ffff00', '#000000', '#ffffff', '#cf1020', '#7a1fa2'], css = (h) => h.match(/<style>([\s\S]*?)<\/style>/)[1], vars = (h, n) => h.match(new RegExp(`--${n}:(#[0-9a-f]{6})`))[1];
 const page = (c, look = 'alloy', color = '') => app(resolve({ look, color }), { name: 'Test' }, c);
@@ -74,4 +75,13 @@ test('document: a contents list only past two printed pages, and on the front pa
 test('document: a blank first heading keeps its place, wide tables say they scroll, bare key figures sit on the margin', () => {
   const table = { columns: ['', 'Small', 'Large'], rows: [['Cup', '$4', '$6']] }, h = paper({ sections: [{ title: 'S', table }] }); assert.match(h, /<th scope="col"><\/th><th scope="col" class="n">Small<\/th><th scope="col" class="n">Large</); assert.doesNotMatch(paper({ sections: [{ table: { columns: ['', ''], rows: [['a', 'b']] } }] }), /<thead/);
   for (const look of looks) { const c = css(paper(TWO, look)), phone = c.split('@media(max-width:760px)')[1]; assert.match(c, /background-attachment:local,local,scroll,scroll/); assert.match(c.split('@media print')[1], /\.sc\{background:none\}/); assert.match(phone, /tbody th\{min-width:5em;max-width:9em/); assert.ok(phone.includes(`padding-inline:${/oxblood|signal|lagoon/.test(look) ? 24 : 0}px!important`), look); assert.doesNotMatch(c, /section \.sc\{background/); }
+});
+test('README banner: the line under the name clears its descenders', () => {
+  const at = (name) => { const s = banner(resolve({ look: 'signal' }), { name }, 'The route', false), y = [...s.matchAll(/<g transform="translate\([\d.]+ ([\d.]+)\) scale\(([\d.]+)\)/g)].map((m) => [+m[1], m[2] * 1000]); return [y[1][0] - y[0][0], y[0][1], y[1][1]]; };
+  const [gap, size, small] = at('Loop map'); assert.ok(gap - small * 0.75 > size * 0.22 + 8, `${gap} ${size}`); assert.ok(at('Loom')[0] < gap);
+});
+test('dashboard: one or two values still make a trend, the trend fills its column, and the bars end on the chart\'s zero line', () => {
+  const t = (trends) => board({ table: { columns: ['a', 'b'], rows: trends.map((_, i) => ['r' + i, '1']), trends } }), svg = (h) => h.match(/<svg class="sp"[\s\S]*?<\/svg>/g);
+  const [one, two, line] = svg(t([[null, 5, null], [3, null, 4], [1, 2, 3]])); assert.equal(one.match(/h0/g).length, 1); assert.equal(two.match(/h0/g).length, 2); assert.equal(line.match(/h0/g).length, 1); for (const s of [one, two, line]) assert.doesNotMatch(s, /NaN|Infinity/); assert.equal(svg(t([[null, null], [7, 7]])).length, 1);
+  for (const look of looks) { const h = board(read(['A', 'B']), look), c = css(h); assert.match(c, /\.b ul\{flex:1;[^}]*align-content:space-between[^}]*padding-bottom:calc\(46px \+ var\(--foot,46px\)\)/); assert.match(h, /setProperty\('--foot',B\+'px'\)/); assert.match(c, /\.t \.tr\{width:32%\}/); }
 });
