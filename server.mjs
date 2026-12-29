@@ -15,7 +15,7 @@ function answer(m) {
   if (id === undefined) return; // a notification: nothing to do and nobody to tell
   const p = m.params && typeof m.params === 'object' && !Array.isArray(m.params) ? m.params : {}, ok = (result) => ({ jsonrpc: '2.0', id, result });
   try {
-    if (m.method === 'initialize') return ok({ protocolVersion: VERSIONS.includes(p.protocolVersion) ? p.protocolVersion : VERSIONS[0], capabilities: { tools: {} }, serverInfo: { name: 'goldbeater', version: '0.1.0' }, instructions: 'Makes finished, matching sites, dashboards and READMEs. Order: brand, slots, make. Send words and facts; the design is done for you. Leave out anything you do not know. Never invent quotes, customers or numbers.' });
+    if (m.method === 'initialize') return ok({ protocolVersion: VERSIONS.includes(p.protocolVersion) ? p.protocolVersion : VERSIONS[0], capabilities: { tools: {} }, serverInfo: { name: 'goldbeater', version: '0.1.0' }, instructions: 'Makes finished, matching websites, records apps, dashboards, printable documents, READMEs and games from words and facts. Use it when the user asks to build or design any of these. Load only the make tool: one call makes everything asked for and the files are then finished. Never invent quotes, customers or numbers.' });
     if (m.method === 'ping') return ok({});
     if (m.method === 'tools/list') return ok({ tools: TOOLS });
     if (m.method !== 'tools/call') return fail(id, -32601, `Method not found: ${m.method.slice(0, 80)}`);

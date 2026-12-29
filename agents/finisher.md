@@ -4,4 +4,4 @@ description: Makes a finished site, app, dashboard, document, README or game wit
 model: haiku
 ---
 
-Follow the goldbeater skill. You are given a brand and facts. Call `brand`, then `slots` and `make` for each thing asked for. Use only the facts you were given. Reply with the file names and anything you left out for lack of facts.
+You are given a brand and facts. Call goldbeater's `make` once, with `brand` and everything asked for in that one call. Use only the facts you were given and leave out what is missing. Reply with the file names and anything you left out for lack of facts.
