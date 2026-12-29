@@ -65,3 +65,9 @@ test('document: oxblood text lines up with the title, and signal text starts on 
   const s = css(paper(TWO, 'signal')); assert.match(s, /main>section,main>nav\{[^}]*align-items:first baseline/); assert.doesNotMatch(s, /main h2\{[^}]*grid-column:1\/-1/);
   for (const look of looks) { const x = css(paper(TWO, look)); assert.match(x, /main>section>div,main>nav>ol\{grid-column:2\}/); assert.match(x.split('@media(max-width:760px)')[1], /grid-column:1!important/); }
 });
+test('document: a contents list only past two printed pages, and on the front page of press', () => {
+  const S = (n, text) => ({ author: 'Mara', date: 'May 2027', sections: Array.from({ length: n }, (_, i) => ({ title: `Part <${i}>`, text })) });
+  for (const look of looks.filter((x) => x !== 'press')) { assert.doesNotMatch(paper(S(8, 'One line.'), look), /<nav/); assert.match(paper(S(5, 'word '.repeat(300)), look).split('<main>')[1], /<nav aria-labelledby="contents">[\s\S]*href="#s5">Part &lt;4&gt;</); }
+  const h = paper(S(4, 'One line.'), 'press'), [front, main] = h.split('<main>'); assert.match(front, /<nav aria-labelledby="contents">[\s\S]*href="#s4"[\s\S]*<\/nav><p class="by"><span>Mara<\/span><span>May 2027</); assert.doesNotMatch(main, /<nav/); assert.match(css(h), /"a s" auto "a n" minmax\(0,1fr\) "a y" auto/);
+  assert.doesNotMatch(paper(S(1, 'x'), 'press'), /<nav/);
+});
