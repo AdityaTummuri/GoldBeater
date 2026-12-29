@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import { letter } from '../lib/page.mjs';
 import { LOOKS, pickLook, resolve } from '../lib/looks.mjs';
 import { site } from '../lib/site.mjs';
+import { game } from '../lib/game.mjs';
 import { svgArt } from '../lib/art.mjs';
 import { contrast, lum, on } from '../lib/color.mjs';
 
@@ -68,4 +69,53 @@ test('two still pictures on one page never share an id', () => {
 test('the eight looks each have their own type and words', () => {
   const all = Object.values(LOOKS); assert.equal(all.length, 8); for (const k of ['artC', 'glyph', 'say']) assert.equal(new Set(all.map((l) => l[k])).size, 8, k);
   const old = all.slice(0, 6).flatMap((l) => l.fits.split(' ')); assert.deepEqual([...LOOKS.orchard.fits.split(' '), ...LOOKS.velvet.fits.split(' ')].filter((w) => old.includes(w)), ['portfolio'], 'a word in two looks goes to the earlier one');
+});
+
+// ---- layouts that differ below the first screen
+const ALL = Object.entries(LOOKS).map(([id, l]) => ({ ...l, id })), make = (look, c, name = 'Tally', more) => { const b = { name, look, ...more }; return site(resolve(b), b, c); }, body = (h) => h.slice(h.indexOf('<body'));
+const full = {
+  hero: { title: 'Bread before six', cta: { label: 'See prices' } }, features: { title: 'What we do every single morning', items: [{ title: 'One', text: 'A' }, { title: 'Two', text: 'B' }, { title: 'Three', text: 'C' }] },
+  steps: { title: 'Steps', items: [{ title: 'Ask', text: 'a' }, { title: 'Wait', text: 'b' }, { title: 'Go', text: 'c' }] }, plans: { title: 'Prices', items: [{ name: 'A', price: '$1' }, { name: 'B', price: '$2', featured: true }, { name: 'C', price: '$3' }] },
+  faq: [{ q: 'Do you?', a: 'Yes.' }, { q: 'Can I?', a: 'Yes.' }], visit: { address: '1 High Street', hours: [{ days: 'Monday', time: '9 to 5' }] }, close: { title: 'Come in' },
+};
+test('each look has two first screens: the name picks one and art flips it', () => {
+  const cls = (h) => /class="hero ([\w ]+)"/.exec(h)[1], all = new Set();
+  for (const l of ALL) {
+    const seen = [1, 2].map((art) => cls(make(l.id, { hero: full.hero }, 'Tally', { art }))); assert.notEqual(seen[0], seen[1], l.id); seen.forEach((s) => all.add(s));
+    const names = new Set('Ada Bee Cid Dot Eli Fay Gus Hal'.split(' ').map((n) => cls(make(l.id, { hero: full.hero }, n)))); assert.equal(names.size, 2, `${l.id}: eight names should reach both`);
+  }
+  assert.equal(all.size, 2 * ALL.length);
+});
+test('questions, visit and footer differ from look to look', () => {
+  const of = (k) => new Set(ALL.map((l) => l[k])); assert.ok(of('foot').size >= 4); assert.ok(of('visit').size >= 4); assert.ok(of('faq').size >= 6);
+  for (const l of ALL) { const h = make(l.id, full); assert.match(h, /id="questions"/); assert.match(h, /id="visit"/); assert.match(h, /<footer/); }
+});
+test('the last button goes where the first one goes, in every look', () => {
+  for (const l of ALL) { const h = body(make(l.id, { hero: full.hero, plans: full.plans, close: full.close })), end = h.slice(h.indexOf('id="contact"')); assert.match(end, /<a class="b[^>]*href="#prices"/, l.id); }
+});
+test('the menu never says Details, and a short section title names itself', () => {
+  for (const l of ALL) {
+    assert.doesNotMatch(body(make(l.id, full)), />Details</, l.id);
+    assert.match(body(make(l.id, { ...full, features: { ...full.features, title: 'The night' } })), /href="#details">The night</, l.id);
+  }
+});
+test('tablets keep columns for steps and prices, phones stack them', () => {
+  for (const l of ALL) {
+    const h = make(l.id, full), at = (w, first) => { const i = h.indexOf(`@media(max-width:${w}px){${first}`); assert.ok(i > 0, l.id); return h.slice(i, h.indexOf('\n@media', i + 1)); };
+    assert.match(at(860, 'h1'), /\.steps ol\{grid-template-columns:repeat\(var\(--t\)/, l.id); assert.doesNotMatch(at(860, 'h1'), /\.pg\{grid-template-columns:minmax\(0,1fr\)/, l.id); assert.match(at(640, '.steps'), /\.steps ol,\.pg\{grid-template-columns:minmax\(0,1fr\)\}/, l.id);
+  }
+});
+test('faults seen on screen stay fixed', () => {
+  const rule = (h, sel) => [...h.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter((m) => m[1].trim().split(',').includes(sel)).map((m) => m[2]).join(';');
+  assert.match(rule(make('alloy', full), '.lead li .art'), /position:absolute/, 'a canvas in the flow makes the lead card taller each time it is measured');
+  assert.match(rule(make('signal', { hero: full.hero, list: { title: 'Places', items: [{ title: 'A', price: '$1' }, { title: 'B', price: '$2' }] } }), '.l-stubs li'), /justify-content:flex-start/, 'ticket names start on one line');
+  for (const art of [1, 2]) { const h = make('lagoon', { hero: full.hero }, 'Tally', { art }); if (h.includes('class="hero tower"')) assert.match(rule(h, '.tower .copy'), /order:3;align-self:auto/, 'on tablets the words start at the margin'); }
+});
+test('the game keeps one margin, and its result card stands over the tower', () => {
+  for (const l of ALL) {
+    const h = game(resolve({ look: l.id }), { name: 'Tally', look: l.id }, {}), split = /"split":true/.test(h), tall = h.slice(h.indexOf('@media(max-aspect-ratio:21/20)'));
+    assert.match(tall, /header\{inset-inline:0;padding:14px max\(20px,5vw\)/, `${l.id}: the name starts where the title starts`); assert.match(tall, /#start,#hud\{inset-inline:max\(20px,5vw\)\}/);
+    const card = /#end\{position:fixed;inset-inline:(\d+)% 0/.exec(h)[1], art = /@media\(min-aspect-ratio:21\/20\)\{#art\{inset-inline-start:(\d+)%/.exec(h)?.[1] || '50'; assert.equal(card, art, `${l.id}: card and picture share a centre`);
+    if (['press', 'signal'].includes(l.id)) assert.ok(split, `${l.id}: halftone and tape end on a hard edge`);
+  }
 });

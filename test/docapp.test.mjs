@@ -1,3 +1,4 @@
+import { mark } from '../lib/words.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
@@ -97,7 +98,7 @@ test('app and doc: nothing a field holds can become markup or script', () => {
     assert.doesNotMatch(body(h), /<img|<script|<svg|href="javascript|<a [^>]*onclick/i); assert.equal((h.match(/<script/gi) || []).length, 1);
   }
   // The running total was once written into the page without escaping the unit.
-  assert.match(app({}), /E\(cash\(total\(L\)\)\)/);
+  assert.match(app({}), /B\(cash\(total\(L\)\)\)/); assert.match(app({}), /B = \(s\) => mark\(s, RTL\)/); for (const rtl of [true, false]) assert.equal(mark('<b>&"\'', rtl).replace(/&#\d+;|<\/?bdi[^>]*>/g, ''), 'b');
 });
 test('doc: the press cover art shows with a white, black or yellow brand colour', () => {
   for (const color of ['#ffffff', '#000000', '#ffff00', '#cf1020']) { const [a, b] = page({}, resolve({ look: 'press', color })).match(/data-c="([^"]+)"/)[1].split(','); assert.ok(contrast(a, b) >= 1.6, `${color}: ${a} ${b}`); }
