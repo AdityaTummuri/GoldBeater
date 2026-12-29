@@ -31,3 +31,6 @@ Ideas that informed the composed designs (lib/compose, docs/ENGINE.md). No code 
 - alchaincyf/huashu-design, MIT: directions that differ in structure, and form taken from the content.
 - radix-ui/colors, MIT, and material-foundation/material-color-utilities, Apache-2.0: colour roles built from one seed colour.
 - wheresryan22/anatomy, MIT: proving a drawing by measuring it.
+
+Drawn artwork and extra skin moves (lib/compose/moves/art-drawn.mjs, skin-more.mjs). Written here; no code or text from others is included.
+- wheresryan22/anatomy, MIT: the idea of isometric solids shaded face by face with one lit part.
