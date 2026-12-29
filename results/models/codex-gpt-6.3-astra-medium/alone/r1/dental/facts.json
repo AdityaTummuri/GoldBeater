@@ -1,0 +1,27 @@
+{
+ "brief": "dental",
+ "arm": "alone",
+ "model": "gpt-6.3-astra",
+ "pages": {
+  "index.html": {
+   "made": true,
+   "readFrom": "browser",
+   "notSettled": [],
+   "facts": 19,
+   "shown": 19,
+   "onlyInCode": [],
+   "missing": [],
+   "scriptErrors": []
+  },
+  "app.html": {
+   "made": true,
+   "readFrom": "browser",
+   "notSettled": [],
+   "facts": 6,
+   "shown": 6,
+   "onlyInCode": [],
+   "missing": [],
+   "scriptErrors": []
+  }
+ }
+}

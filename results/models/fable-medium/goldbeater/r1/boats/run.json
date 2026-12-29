@@ -1,0 +1,84 @@
+{
+ "brief": "boats",
+ "arm": "goldbeater",
+ "repeat": 1,
+ "smoke": false,
+ "provider": "claude",
+ "asked": {
+  "model": "fable",
+  "effort": "medium"
+ },
+ "date": "2026-12-29",
+ "wallSeconds": 24.7,
+ "mostAtOnceHere": 1,
+ "exit": 0,
+ "timedOut": false,
+ "model": "claude-fable-5-2",
+ "client": "Claude Code 2.1.358",
+ "result": "success",
+ "turns": 3,
+ "apiSeconds": 18.6,
+ "costUSD": 0.23935639999999997,
+ "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+ "tokens": {
+  "input": 6,
+  "cacheRead": 46982,
+  "cacheWrite": 9752,
+  "output": 1847,
+  "session": 58587,
+  "thinking": 175,
+  "content": 1064,
+  "repliesAddUp": true
+ },
+ "contentCharacters": 2119,
+ "requests": 3,
+ "tools": {
+  "Bash": 1,
+  "mcp__goldbeater__make": 1
+ },
+ "startedBrowser": 0,
+ "loaded": {
+  "plugins": [
+   "goldbeater"
+  ],
+  "mcp": [
+   "goldbeater: connected"
+  ]
+ },
+ "noBrowserRule": true,
+ "newChromeCrashReports": 0,
+ "filesMade": [
+  {
+   "file": ".goldbeater/dashboard.json",
+   "bytes": 114
+  },
+  {
+   "file": ".goldbeater/made.json",
+   "bytes": 69
+  },
+  {
+   "file": ".goldbeater/site.json",
+   "bytes": 2205
+  },
+  {
+   "file": "DESIGN.md",
+   "bytes": 2071
+  },
+  {
+   "file": "dashboard.html",
+   "bytes": 32597
+  },
+  {
+   "file": "design.tokens.json",
+   "bytes": 2016
+  },
+  {
+   "file": "index.html",
+   "bytes": 53056
+  }
+ ],
+ "goldbeater": {
+  "load": "plugin",
+  "commit": "e355532"
+ }
+}

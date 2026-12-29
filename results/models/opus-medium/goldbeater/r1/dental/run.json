@@ -1,0 +1,83 @@
+{
+ "brief": "dental",
+ "arm": "goldbeater",
+ "repeat": 1,
+ "smoke": false,
+ "provider": "claude",
+ "asked": {
+  "model": "opus",
+  "effort": "medium"
+ },
+ "date": "2026-12-29",
+ "wallSeconds": 18.8,
+ "mostAtOnceHere": 1,
+ "exit": 0,
+ "timedOut": false,
+ "model": "claude-opus-5-6",
+ "client": "Claude Code 2.1.358",
+ "result": "success",
+ "turns": 3,
+ "apiSeconds": 17.4,
+ "costUSD": 0.1349348,
+ "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+ "tokens": {
+  "input": 6,
+  "cacheRead": 45374,
+  "cacheWrite": 10362,
+  "output": 2147,
+  "session": 57889,
+  "thinking": 95,
+  "content": 1526,
+  "repliesAddUp": true
+ },
+ "contentCharacters": 3016,
+ "requests": 3,
+ "tools": {
+  "mcp__goldbeater__make": 2
+ },
+ "startedBrowser": 0,
+ "loaded": {
+  "plugins": [
+   "goldbeater"
+  ],
+  "mcp": [
+   "goldbeater: connected"
+  ]
+ },
+ "noBrowserRule": true,
+ "newChromeCrashReports": 0,
+ "filesMade": [
+  {
+   "file": ".goldbeater/app.json",
+   "bytes": 1345
+  },
+  {
+   "file": ".goldbeater/made.json",
+   "bytes": 63
+  },
+  {
+   "file": ".goldbeater/site.json",
+   "bytes": 2260
+  },
+  {
+   "file": "DESIGN.md",
+   "bytes": 2045
+  },
+  {
+   "file": "app.html",
+   "bytes": 53050
+  },
+  {
+   "file": "design.tokens.json",
+   "bytes": 1985
+  },
+  {
+   "file": "index.html",
+   "bytes": 52383
+  }
+ ],
+ "goldbeater": {
+  "load": "plugin",
+  "commit": "e355532"
+ }
+}

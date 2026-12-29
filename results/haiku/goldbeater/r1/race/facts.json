@@ -1,0 +1,39 @@
+{
+ "brief": "race",
+ "arm": "goldbeater",
+ "model": "claude-haiku-5-5",
+ "pages": {
+  "index.html": {
+   "made": true,
+   "readFrom": "jsdom",
+   "notSettled": [],
+   "facts": 18,
+   "shown": 17,
+   "onlyInCode": [],
+   "missing": [
+    "Closed to bikes 9am to 2pm"
+   ],
+   "scriptErrors": null
+  },
+  "document.html": {
+   "made": true,
+   "readFrom": "jsdom",
+   "notSettled": [],
+   "facts": 13,
+   "shown": 13,
+   "onlyInCode": [],
+   "missing": [],
+   "scriptErrors": null
+  },
+  "game.html": {
+   "made": true,
+   "readFrom": "jsdom",
+   "notSettled": [],
+   "facts": 1,
+   "shown": 1,
+   "onlyInCode": [],
+   "missing": [],
+   "scriptErrors": null
+  }
+ }
+}

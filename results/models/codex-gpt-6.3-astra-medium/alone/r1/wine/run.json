@@ -1,0 +1,60 @@
+{
+ "brief": "wine",
+ "arm": "alone",
+ "repeat": 1,
+ "smoke": false,
+ "provider": "codex",
+ "asked": {
+  "model": "gpt-6.3-astra",
+  "effort": "medium"
+ },
+ "date": "2026-12-29",
+ "wallSeconds": 364.8,
+ "mostAtOnceHere": 3,
+ "exit": 0,
+ "timedOut": false,
+ "model": "gpt-6.3-astra",
+ "client": "Codex CLI",
+ "result": "success",
+ "turns": 1,
+ "costUSD": null,
+ "counted": "Codex usage from turn.completed. Its input figure includes cached tokens, which are split out here. output includes reasoning. File text is not counted apart, so content is null.",
+ "tokens": {
+  "input": 28886,
+  "cacheRead": 382314,
+  "cacheWrite": 0,
+  "output": 9658,
+  "session": 420858,
+  "thinking": 770,
+  "content": null
+ },
+ "requests": null,
+ "tools": {
+  "command_execution": 21,
+  "exec": 22,
+  "view_image": 11
+ },
+ "filesMade": [
+  {
+   "file": "document.html",
+   "bytes": 1703
+  },
+  {
+   "file": "index.html",
+   "bytes": 2606
+  },
+  {
+   "file": "paper.png",
+   "bytes": 22766
+  },
+  {
+   "file": "style.css",
+   "bytes": 6443
+  },
+  {
+   "file": "vintage.svg",
+   "bytes": 87099
+  }
+ ],
+ "startedBrowser": 3
+}

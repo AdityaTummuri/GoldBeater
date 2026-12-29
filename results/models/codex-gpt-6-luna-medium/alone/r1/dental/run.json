@@ -1,0 +1,48 @@
+{
+ "brief": "dental",
+ "arm": "alone",
+ "repeat": 1,
+ "smoke": false,
+ "provider": "codex",
+ "asked": {
+  "model": "gpt-6-luna",
+  "effort": "medium"
+ },
+ "date": "2026-12-29",
+ "wallSeconds": 247.8,
+ "mostAtOnceHere": 3,
+ "exit": 0,
+ "timedOut": false,
+ "model": "gpt-6-luna",
+ "client": "Codex CLI",
+ "result": "success",
+ "turns": 1,
+ "costUSD": null,
+ "counted": "Codex usage from turn.completed. Its input figure includes cached tokens, which are split out here. output includes reasoning. File text is not counted apart, so content is null.",
+ "tokens": {
+  "input": 16501,
+  "cacheRead": 66586,
+  "cacheWrite": 0,
+  "output": 13048,
+  "session": 96135,
+  "thinking": 376,
+  "content": null
+ },
+ "requests": null,
+ "tools": {
+  "command_execution": 3,
+  "exec": 5,
+  "file_change": 2
+ },
+ "filesMade": [
+  {
+   "file": "app.html",
+   "bytes": 18991
+  },
+  {
+   "file": "index.html",
+   "bytes": 18549
+  }
+ ],
+ "startedBrowser": 0
+}

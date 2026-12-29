@@ -1,0 +1,58 @@
+{
+ "brief": "ledger",
+ "arm": "alone",
+ "repeat": 1,
+ "smoke": false,
+ "provider": "claude",
+ "asked": {
+  "model": "fable",
+  "effort": "medium"
+ },
+ "date": "2026-12-29",
+ "wallSeconds": 332.7,
+ "mostAtOnceHere": 1,
+ "exit": 0,
+ "timedOut": false,
+ "model": "claude-fable-5-2",
+ "client": "Claude Code 2.1.358",
+ "result": "success",
+ "turns": 6,
+ "apiSeconds": 330.4,
+ "costUSD": 2.2350216,
+ "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+ "tokens": {
+  "input": 6,
+  "cacheRead": 65348,
+  "cacheWrite": 45249,
+  "output": 37448,
+  "session": 148051,
+  "thinking": 11208,
+  "content": 24041,
+  "repliesAddUp": true
+ },
+ "contentCharacters": 56649,
+ "requests": 3,
+ "tools": {
+  "Bash": 2,
+  "Write": 3
+ },
+ "loaded": {
+  "plugins": [],
+  "mcp": []
+ },
+ "filesMade": [
+  {
+   "file": "README.md",
+   "bytes": 1917
+  },
+  {
+   "file": "assets/tallybeam-mark.svg",
+   "bytes": 324
+  },
+  {
+   "file": "index.html",
+   "bytes": 26023
+  }
+ ],
+ "startedBrowser": 0
+}

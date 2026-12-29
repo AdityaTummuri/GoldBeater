@@ -1,0 +1,64 @@
+{
+ "brief": "ledger",
+ "arm": "alone",
+ "repeat": 1,
+ "smoke": false,
+ "provider": "claude",
+ "asked": {
+  "model": "opus",
+  "effort": "medium"
+ },
+ "date": "2026-12-29",
+ "wallSeconds": 380,
+ "mostAtOnceHere": 3,
+ "exit": 0,
+ "timedOut": false,
+ "model": "claude-opus-5-6",
+ "client": "Claude Code 2.1.358",
+ "result": "success",
+ "turns": 28,
+ "apiSeconds": 303,
+ "costUSD": 1.3685886,
+ "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+ "tokens": {
+  "input": 22,
+  "cacheRead": 428403,
+  "cacheWrite": 70865,
+  "output": 35795,
+  "session": 535085,
+  "thinking": 15446,
+  "content": 15578,
+  "repliesAddUp": true
+ },
+ "contentCharacters": 31666,
+ "requests": 11,
+ "tools": {
+  "Bash": 14,
+  "Glob": 2,
+  "Write": 3,
+  "Read": 8
+ },
+ "loaded": {
+  "plugins": [],
+  "mcp": []
+ },
+ "filesMade": [
+  {
+   "file": "README.md",
+   "bytes": 1783
+  },
+  {
+   "file": "assets/readme-header.svg",
+   "bytes": 3136
+  },
+  {
+   "file": "assets/readme-tolerance.svg",
+   "bytes": 2189
+  },
+  {
+   "file": "index.html",
+   "bytes": 29580
+  }
+ ],
+ "startedBrowser": 4
+}

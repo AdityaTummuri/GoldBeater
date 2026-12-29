@@ -1,0 +1,80 @@
+{
+ "brief": "boats",
+ "arm": "alone",
+ "repeat": 1,
+ "smoke": false,
+ "provider": "codex",
+ "asked": {
+  "model": "gpt-6.3-astra",
+  "effort": "medium"
+ },
+ "date": "2026-12-29",
+ "wallSeconds": 280.4,
+ "mostAtOnceHere": 3,
+ "exit": 0,
+ "timedOut": false,
+ "model": "gpt-6.3-astra",
+ "client": "Codex CLI",
+ "result": "success",
+ "turns": 1,
+ "costUSD": null,
+ "counted": "Codex usage from turn.completed. Its input figure includes cached tokens, which are split out here. output includes reasoning. File text is not counted apart, so content is null.",
+ "tokens": {
+  "input": 20180,
+  "cacheRead": 234399,
+  "cacheWrite": 0,
+  "output": 9465,
+  "session": 264044,
+  "thinking": 638,
+  "content": null
+ },
+ "requests": null,
+ "tools": {
+  "command_execution": 14,
+  "exec": 15,
+  "view_image": 4
+ },
+ "filesMade": [
+  {
+   "file": "dashboard.html",
+   "bytes": 2522
+  },
+  {
+   "file": "grain.png",
+   "bytes": 123003
+  },
+  {
+   "file": "gull.svg",
+   "bytes": 324
+  },
+  {
+   "file": "harbour.svg",
+   "bytes": 54727
+  },
+  {
+   "file": "index.html",
+   "bytes": 3143
+  },
+  {
+   "file": "island.svg",
+   "bytes": 5955
+  },
+  {
+   "file": "light.svg",
+   "bytes": 4666
+  },
+  {
+   "file": "seal.svg",
+   "bytes": 7988
+  },
+  {
+   "file": "style.css",
+   "bytes": 6630
+  },
+  {
+   "file": "sun.svg",
+   "bytes": 6595
+  }
+ ],
+ "startedBrowser": 5
+}

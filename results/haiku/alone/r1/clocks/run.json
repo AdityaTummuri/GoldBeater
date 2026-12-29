@@ -1,0 +1,50 @@
+{
+ "brief": "clocks",
+ "arm": "alone",
+ "repeat": 1,
+ "smoke": false,
+ "provider": "claude",
+ "asked": {
+  "model": "haiku",
+  "effort": "medium"
+ },
+ "date": "2026-12-29",
+ "wallSeconds": 241.4,
+ "mostAtOnceHere": 1,
+ "exit": 0,
+ "timedOut": false,
+ "model": "claude-haiku-5-5",
+ "client": "Claude Code 2.1.358",
+ "result": "success",
+ "turns": 3,
+ "apiSeconds": 240.1,
+ "costUSD": 0.04123385,
+ "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+ "tokens": {
+  "input": 6,
+  "cacheRead": 93295,
+  "cacheWrite": 62244,
+  "output": 55703,
+  "session": 211248,
+  "thinking": 35704,
+  "content": 18369,
+  "repliesAddUp": true
+ },
+ "contentCharacters": 40110,
+ "requests": 3,
+ "tools": {
+  "Write": 1,
+  "Bash": 1
+ },
+ "loaded": {
+  "plugins": [],
+  "mcp": []
+ },
+ "filesMade": [
+  {
+   "file": "index.html",
+   "bytes": 39831
+  }
+ ],
+ "startedBrowser": 0
+}

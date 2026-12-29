@@ -1,0 +1,92 @@
+{
+ "brief": "race",
+ "arm": "alone",
+ "repeat": 1,
+ "smoke": false,
+ "provider": "codex",
+ "asked": {
+  "model": "gpt-6.3-astra",
+  "effort": "medium"
+ },
+ "date": "2026-12-29",
+ "wallSeconds": 391.9,
+ "mostAtOnceHere": 3,
+ "exit": 0,
+ "timedOut": false,
+ "model": "gpt-6.3-astra",
+ "client": "Codex CLI",
+ "result": "success",
+ "turns": 1,
+ "costUSD": null,
+ "counted": "Codex usage from turn.completed. Its input figure includes cached tokens, which are split out here. output includes reasoning. File text is not counted apart, so content is null.",
+ "tokens": {
+  "input": 22510,
+  "cacheRead": 328545,
+  "cacheWrite": 0,
+  "output": 12858,
+  "session": 363913,
+  "thinking": 658,
+  "content": null
+ },
+ "requests": null,
+ "tools": {
+  "command_execution": 18,
+  "exec": 20,
+  "view_image": 5
+ },
+ "filesMade": [
+  {
+   "file": "big-license.txt",
+   "bytes": 4397
+  },
+  {
+   "file": "big.woff2",
+   "bytes": 38208
+  },
+  {
+   "file": "canal.svg",
+   "bytes": 2112
+  },
+  {
+   "file": "document.html",
+   "bytes": 2562
+  },
+  {
+   "file": "game.html",
+   "bytes": 1105
+  },
+  {
+   "file": "game.js",
+   "bytes": 5594
+  },
+  {
+   "file": "hanken-license.txt",
+   "bytes": 4402
+  },
+  {
+   "file": "hanken.woff2",
+   "bytes": 35724
+  },
+  {
+   "file": "index.html",
+   "bytes": 3267
+  },
+  {
+   "file": "ink.png",
+   "bytes": 78195
+  },
+  {
+   "file": "mark.svg",
+   "bytes": 204
+  },
+  {
+   "file": "runner.svg",
+   "bytes": 3671
+  },
+  {
+   "file": "style.css",
+   "bytes": 7612
+  }
+ ],
+ "startedBrowser": 8
+}

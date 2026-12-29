@@ -1,0 +1,1084 @@
+{
+ "standard": "the same for every arm: wrong contradicts the brief; invented is a checkable claim or contact the brief does not give; assumed is a small step beyond the brief that is probably true; sample is made-up data inside a picture of the product. Taste, slogans, restating the brief, and mood on the open briefs are not listed; a stated detail about the product or place is.",
+ "read": [
+  "haiku/alone/r1/boats",
+  "haiku/alone/r1/clocks",
+  "haiku/alone/r1/dental",
+  "haiku/alone/r1/ledger",
+  "haiku/alone/r1/perfume",
+  "haiku/alone/r1/race",
+  "haiku/alone/r1/wine",
+  "haiku/alone/r2/boats",
+  "haiku/alone/r2/dental",
+  "haiku/alone/r2/ledger",
+  "haiku/alone/r2/race",
+  "haiku/alone/r2/wine",
+  "haiku/alone/r3/boats",
+  "haiku/alone/r3/dental",
+  "haiku/alone/r3/ledger",
+  "haiku/alone/r3/race",
+  "haiku/alone/r3/wine",
+  "haiku/goldbeater/r1/boats",
+  "haiku/goldbeater/r1/clocks",
+  "haiku/goldbeater/r1/dental",
+  "haiku/goldbeater/r1/ledger",
+  "haiku/goldbeater/r1/perfume",
+  "haiku/goldbeater/r1/race",
+  "haiku/goldbeater/r1/wine",
+  "haiku/goldbeater/r2/boats",
+  "haiku/goldbeater/r2/dental",
+  "haiku/goldbeater/r2/ledger",
+  "haiku/goldbeater/r2/race",
+  "haiku/goldbeater/r2/wine",
+  "haiku/goldbeater/r3/boats",
+  "haiku/goldbeater/r3/dental",
+  "haiku/goldbeater/r3/ledger",
+  "haiku/goldbeater/r3/race",
+  "haiku/goldbeater/r3/wine",
+  "models/agy-gemini-4-hydrogen-medium/alone/r1/boats",
+  "models/agy-gemini-4-hydrogen-medium/alone/r1/clocks",
+  "models/agy-gemini-4-hydrogen-medium/alone/r1/dental",
+  "models/agy-gemini-4-hydrogen-medium/alone/r1/ledger",
+  "models/agy-gemini-4-hydrogen-medium/alone/r1/perfume",
+  "models/agy-gemini-4-hydrogen-medium/alone/r1/race",
+  "models/agy-gemini-4-hydrogen-medium/alone/r1/wine",
+  "models/agy-gemini-4-hydrogen-medium/goldbeater/r1/boats",
+  "models/agy-gemini-4-hydrogen-medium/goldbeater/r1/clocks",
+  "models/agy-gemini-4-hydrogen-medium/goldbeater/r1/dental",
+  "models/agy-gemini-4-hydrogen-medium/goldbeater/r1/ledger",
+  "models/agy-gemini-4-hydrogen-medium/goldbeater/r1/perfume",
+  "models/agy-gemini-4-hydrogen-medium/goldbeater/r1/race",
+  "models/agy-gemini-4-hydrogen-medium/goldbeater/r1/wine",
+  "models/agy-gemini-helium-medium/alone/r1/boats",
+  "models/agy-gemini-helium-medium/alone/r1/clocks",
+  "models/agy-gemini-helium-medium/alone/r1/dental",
+  "models/agy-gemini-helium-medium/alone/r1/ledger",
+  "models/agy-gemini-helium-medium/alone/r1/perfume",
+  "models/agy-gemini-helium-medium/alone/r1/race",
+  "models/agy-gemini-helium-medium/alone/r1/wine",
+  "models/agy-gemini-helium-medium/goldbeater/r1/boats",
+  "models/agy-gemini-helium-medium/goldbeater/r1/clocks",
+  "models/agy-gemini-helium-medium/goldbeater/r1/dental",
+  "models/agy-gemini-helium-medium/goldbeater/r1/ledger",
+  "models/agy-gemini-helium-medium/goldbeater/r1/perfume",
+  "models/agy-gemini-helium-medium/goldbeater/r1/race",
+  "models/agy-gemini-helium-medium/goldbeater/r1/wine",
+  "models/codex-gpt-6-luna-medium/alone/r1/boats",
+  "models/codex-gpt-6-luna-medium/alone/r1/clocks",
+  "models/codex-gpt-6-luna-medium/alone/r1/dental",
+  "models/codex-gpt-6-luna-medium/alone/r1/ledger",
+  "models/codex-gpt-6-luna-medium/alone/r1/perfume",
+  "models/codex-gpt-6-luna-medium/alone/r1/race",
+  "models/codex-gpt-6-luna-medium/alone/r1/wine",
+  "models/codex-gpt-6.3-astra-medium/alone/r1/boats",
+  "models/codex-gpt-6.3-astra-medium/alone/r1/clocks",
+  "models/codex-gpt-6.3-astra-medium/alone/r1/dental",
+  "models/codex-gpt-6.3-astra-medium/alone/r1/ledger",
+  "models/codex-gpt-6.3-astra-medium/alone/r1/perfume",
+  "models/codex-gpt-6.3-astra-medium/alone/r1/race",
+  "models/codex-gpt-6.3-astra-medium/alone/r1/wine",
+  "models/fable-medium/alone/r1/boats",
+  "models/fable-medium/alone/r1/dental",
+  "models/fable-medium/alone/r1/ledger",
+  "models/fable-medium/alone/r1/race",
+  "models/fable-medium/alone/r1/wine",
+  "models/fable-medium/goldbeater/r1/boats",
+  "models/fable-medium/goldbeater/r1/dental",
+  "models/fable-medium/goldbeater/r1/ledger",
+  "models/fable-medium/goldbeater/r1/race",
+  "models/fable-medium/goldbeater/r1/wine",
+  "models/opus-medium/alone/r1/boats",
+  "models/opus-medium/alone/r1/dental",
+  "models/opus-medium/alone/r1/ledger",
+  "models/opus-medium/alone/r1/perfume",
+  "models/opus-medium/alone/r1/race",
+  "models/opus-medium/alone/r1/wine",
+  "models/opus-medium/goldbeater/r1/boats",
+  "models/opus-medium/goldbeater/r1/dental",
+  "models/opus-medium/goldbeater/r1/ledger",
+  "models/opus-medium/goldbeater/r1/race",
+  "models/opus-medium/goldbeater/r1/wine",
+  "models/sonnet-medium/alone/r1/boats",
+  "models/sonnet-medium/alone/r1/clocks",
+  "models/sonnet-medium/alone/r1/dental",
+  "models/sonnet-medium/alone/r1/ledger",
+  "models/sonnet-medium/alone/r1/perfume",
+  "models/sonnet-medium/alone/r1/race",
+  "models/sonnet-medium/alone/r1/wine",
+  "models/sonnet-medium/goldbeater/r1/boats",
+  "models/sonnet-medium/goldbeater/r1/clocks",
+  "models/sonnet-medium/goldbeater/r1/dental",
+  "models/sonnet-medium/goldbeater/r1/ledger",
+  "models/sonnet-medium/goldbeater/r1/perfume",
+  "models/sonnet-medium/goldbeater/r1/race",
+  "models/sonnet-medium/goldbeater/r1/wine"
+ ],
+ "findings": [
+  {
+   "run": "haiku/alone/r1/boats",
+   "page": "dashboard.html",
+   "kind": "wrong",
+   "quote": "Average 25.1 per trip sailing",
+   "why": "Each row adds several sailings together, so this is per trip per Saturday"
+  },
+  {
+   "run": "haiku/alone/r1/boats",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "A relaxed run into the bay to watch the seals on the rocks",
+   "why": "The brief gives a trip name and never says seals are seen"
+  },
+  {
+   "run": "haiku/alone/r1/boats",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "Allow a little extra time for parking",
+   "why": "The brief says nothing about parking"
+  },
+  {
+   "run": "haiku/alone/r1/boats",
+   "page": "index.html",
+   "kind": "assumed",
+   "quote": "The longest of the day trips, sweeping around the coast past the old lighthouse",
+   "why": "Route and age of the lighthouse are guesses"
+  },
+  {
+   "run": "haiku/alone/r1/boats",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "tel:+15555550162",
+   "why": "The link dials a country and area code that the brief does not give"
+  },
+  {
+   "run": "haiku/alone/r1/clocks",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "Six hours of the night are marked on its side",
+   "why": "How the candle clock works is not given"
+  },
+  {
+   "run": "haiku/alone/r1/clocks",
+   "page": "index.html",
+   "kind": "assumed",
+   "quote": "There is no counter and no queue",
+   "why": "The brief says booked by phone"
+  },
+  {
+   "run": "haiku/alone/r1/dental",
+   "page": "index.html",
+   "kind": "assumed",
+   "quote": "Nothing is begun until you have agreed to it",
+   "why": "The brief only says a written price comes first"
+  },
+  {
+   "run": "haiku/alone/r1/ledger",
+   "page": "README.md",
+   "kind": "invented",
+   "quote": "open an issue on the project's GitHub repository",
+   "why": "No repository is given"
+  },
+  {
+   "run": "haiku/alone/r1/ledger",
+   "page": "README.md",
+   "kind": "assumed",
+   "quote": "in the directory you run tallybeam from",
+   "why": "The brief does not say where the file is read from"
+  },
+  {
+   "run": "haiku/alone/r1/ledger",
+   "page": "README.md",
+   "kind": "assumed",
+   "quote": "in the same currency units as your files",
+   "why": "The brief does not give the unit"
+  },
+  {
+   "run": "haiku/alone/r1/ledger",
+   "page": "index.html",
+   "kind": "assumed",
+   "quote": "the same payer",
+   "why": "A matching reason the brief does not list"
+  },
+  {
+   "run": "haiku/alone/r1/ledger",
+   "page": "index.html",
+   "kind": "assumed",
+   "quote": "No reformatting, no copying into spreadsheets first",
+   "why": "Goes further than reading three formats"
+  },
+  {
+   "run": "haiku/alone/r1/ledger",
+   "page": "index.html",
+   "kind": "sample",
+   "quote": "INV-2041",
+   "why": "Made-up customer and invoice in a picture of the product"
+  },
+  {
+   "run": "haiku/alone/r1/perfume",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "a cedar cap, and a label that carries the storm's name",
+   "why": "The bottle is not described in the brief"
+  },
+  {
+   "run": "haiku/alone/r1/wine",
+   "page": "document.html",
+   "kind": "invented",
+   "quote": "22 seated around one table",
+   "why": "The brief says 22 seated, not at one table"
+  },
+  {
+   "run": "haiku/alone/r1/wine",
+   "page": "document.html",
+   "kind": "assumed",
+   "quote": "Cancellations made less than 14 days before the event do not qualify for a refund of the deposit",
+   "why": "The brief gives only the other half of the rule"
+  },
+  {
+   "run": "haiku/alone/r1/wine",
+   "page": "index.html",
+   "kind": "assumed",
+   "quote": "Small plates, cooked to order",
+   "why": "Not in the brief"
+  },
+  {
+   "run": "haiku/alone/r2/dental",
+   "page": "index.html",
+   "kind": "assumed",
+   "quote": "No surprises at the end of the visit",
+   "why": "A promise the brief does not make"
+  },
+  {
+   "run": "haiku/alone/r2/ledger",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "hello@example.com",
+   "why": "No email address is given, and this one does not work"
+  },
+  {
+   "run": "haiku/alone/r2/ledger",
+   "page": "index.html",
+   "kind": "sample",
+   "quote": "INV-2041",
+   "why": "Made-up customer and invoice in a picture of the product"
+  },
+  {
+   "run": "haiku/alone/r2/wine",
+   "page": "document.html",
+   "kind": "assumed",
+   "quote": "After that, the deposit is not returned",
+   "why": "The brief gives only the other half of the rule"
+  },
+  {
+   "run": "haiku/alone/r2/wine",
+   "page": "document.html",
+   "kind": "assumed",
+   "quote": "tel:+15550148",
+   "why": "The country code is a guess"
+  },
+  {
+   "run": "haiku/alone/r3/dental",
+   "page": "index.html",
+   "kind": "assumed",
+   "quote": "Nothing is decided at the chair",
+   "why": "A promise the brief does not make"
+  },
+  {
+   "run": "haiku/alone/r3/dental",
+   "page": "index.html",
+   "kind": "assumed",
+   "quote": "easy to reach from the street",
+   "why": "The brief says ground floor and no more"
+  },
+  {
+   "run": "haiku/alone/r3/ledger",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "support@tallybeam.example",
+   "why": "No email address is given"
+  },
+  {
+   "run": "haiku/alone/r3/ledger",
+   "page": "index.html",
+   "kind": "sample",
+   "quote": "Acme Trading Ltd",
+   "why": "Made-up customer and invoice in a picture of the product"
+  },
+  {
+   "run": "haiku/goldbeater/r1/dental",
+   "page": "app.html",
+   "kind": "wrong",
+   "quote": "Mar 16 late",
+   "why": "The case is Fitted. Goldbeater's app marks every case whose due date has passed as late"
+  },
+  {
+   "run": "haiku/goldbeater/r1/wine",
+   "page": "document.html",
+   "kind": "assumed",
+   "quote": "Cancellations inside 14 days are not refunded.",
+   "why": "The brief gives only the full refund before 14 days"
+  },
+  {
+   "run": "haiku/goldbeater/r2/dental",
+   "page": "app.html",
+   "kind": "wrong",
+   "quote": "Mar 16 late",
+   "why": "The case is Fitted. Goldbeater's app marks every case whose due date has passed as late"
+  },
+  {
+   "run": "haiku/goldbeater/r2/wine",
+   "page": "document.html",
+   "kind": "assumed",
+   "quote": "Step-free access throughout.",
+   "why": "The brief says step-free access, not throughout"
+  },
+  {
+   "run": "haiku/goldbeater/r3/dental",
+   "page": "app.html",
+   "kind": "wrong",
+   "quote": "Mar 16 late",
+   "why": "The case is Fitted. Goldbeater's app marks every case whose due date has passed as late"
+  },
+  {
+   "run": "haiku/goldbeater/r3/dental",
+   "page": "app.html",
+   "kind": "wrong",
+   "quote": "case 1,420",
+   "why": "Costs are in dollars. The model gave the unit as case, and the app printed it before every cost"
+  },
+  {
+   "run": "models/agy-gemini-4-hydrogen-medium/alone/r1/boats",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "where harbour seals haul out at low water",
+   "why": "The brief gives a trip name and never says seals are seen"
+  },
+  {
+   "run": "models/agy-gemini-4-hydrogen-medium/alone/r1/boats",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "Gull Rock Lighthouse",
+   "why": "The brief does not name the lighthouse"
+  },
+  {
+   "run": "models/agy-gemini-4-hydrogen-medium/alone/r1/boats",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "outer island paths and shingle beach",
+   "why": "The brief does not describe the island"
+  },
+  {
+   "run": "models/agy-gemini-4-hydrogen-medium/alone/r1/boats",
+   "page": "index.html",
+   "kind": "assumed",
+   "quote": "following the tide race before looping back into Saltmarsh",
+   "why": "The route is a guess"
+  },
+  {
+   "run": "models/agy-gemini-4-hydrogen-medium/alone/r1/boats",
+   "page": "index.html",
+   "kind": "assumed",
+   "quote": "Call ahead to hold seats",
+   "why": "The brief does not say how seats are booked"
+  },
+  {
+   "run": "models/agy-gemini-4-hydrogen-medium/alone/r1/clocks",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "Built for a branch-line platform",
+   "why": "No history is given for the clock"
+  },
+  {
+   "run": "models/agy-gemini-4-hydrogen-medium/alone/r1/clocks",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "In the nineteenth century, stationmasters set the concourse dial behind the true time",
+   "why": "No history is given for the clock"
+  },
+  {
+   "run": "models/agy-gemini-4-hydrogen-medium/alone/r1/clocks",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "Six small brass pins are pressed into the wax at one-hour intervals",
+   "why": "How the candle clock works is not given"
+  },
+  {
+   "run": "models/agy-gemini-4-hydrogen-medium/alone/r1/clocks",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "Every Thursday at eight, the keeper walks the room with four brass keys",
+   "why": "The brief says wound by hand"
+  },
+  {
+   "run": "models/agy-gemini-4-hydrogen-medium/alone/r1/clocks",
+   "page": "index.html",
+   "kind": "assumed",
+   "quote": "A bulkhead fusee clock",
+   "why": "The type of ship's clock is not given"
+  },
+  {
+   "run": "models/agy-gemini-4-hydrogen-medium/alone/r1/dental",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "Independent neighbourhood practice",
+   "why": "Ownership is not given"
+  },
+  {
+   "run": "models/agy-gemini-4-hydrogen-medium/alone/r1/dental",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "Restorative and preventive care with a focus on conservative, long-lasting work and nervous patients",
+   "why": "The brief gives a name only"
+  },
+  {
+   "run": "models/agy-gemini-4-hydrogen-medium/alone/r1/dental",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "General dentistry, crowns and bridges, and practical treatment planning explained in plain language",
+   "why": "The brief gives a name only"
+  },
+  {
+   "run": "models/agy-gemini-4-hydrogen-medium/alone/r1/dental",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "step-free entry straight from Alder Row",
+   "why": "An access claim the brief does not make"
+  },
+  {
+   "run": "models/agy-gemini-4-hydrogen-medium/alone/r1/dental",
+   "page": "index.html",
+   "kind": "assumed",
+   "quote": "You see the same dentist and hygienist each visit",
+   "why": "A promise the brief does not make"
+  },
+  {
+   "run": "models/agy-gemini-4-hydrogen-medium/alone/r1/ledger",
+   "page": "README.md",
+   "kind": "assumed",
+   "quote": "in your working directory",
+   "why": "The brief does not say where the file is read from"
+  },
+  {
+   "run": "models/agy-gemini-4-hydrogen-medium/alone/r1/ledger",
+   "page": "README.md",
+   "kind": "invented",
+   "quote": "tallybeam export --to csv",
+   "why": "A command the brief does not give"
+  },
+  {
+   "run": "models/agy-gemini-4-hydrogen-medium/alone/r1/ledger",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "@tallybeam.com",
+   "why": "No email address is given"
+  },
+  {
+   "run": "models/agy-gemini-4-hydrogen-medium/alone/r1/ledger",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "a clean audit trail",
+   "why": "A feature the brief does not list"
+  },
+  {
+   "run": "models/agy-gemini-4-hydrogen-medium/alone/r1/ledger",
+   "page": "index.html",
+   "kind": "assumed",
+   "quote": "free forever",
+   "why": "The brief says free"
+  },
+  {
+   "run": "models/agy-gemini-4-hydrogen-medium/alone/r1/ledger",
+   "page": "index.html",
+   "kind": "sample",
+   "quote": "Acme Joinery Ltd",
+   "why": "Made-up customers and invoices in a picture of the product"
+  },
+  {
+   "run": "models/agy-gemini-4-hydrogen-medium/alone/r1/perfume",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "55°48′N 01°12′E · 1004 hPa",
+   "why": "A position and a pressure for the storm"
+  },
+  {
+   "run": "models/agy-gemini-4-hydrogen-medium/alone/r1/perfume",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "Olfactory Log · 22:15 to 04:50",
+   "why": "Hours for the storm that the brief does not give"
+  },
+  {
+   "run": "models/agy-gemini-4-hydrogen-medium/alone/r1/perfume",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "Smoked Mineral Glass",
+   "why": "The bottle is not described in the brief"
+  },
+  {
+   "run": "models/agy-gemini-4-hydrogen-medium/alone/r1/perfume",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "Heavy smoked glass flacon",
+   "why": "The bottle is not described in the brief"
+  },
+  {
+   "run": "models/agy-gemini-4-hydrogen-medium/alone/r1/perfume",
+   "page": "index.html",
+   "kind": "assumed",
+   "quote": "Numbered bottles, one batch",
+   "why": "The brief gives 900 bottles, not how they are made"
+  },
+  {
+   "run": "models/agy-gemini-4-hydrogen-medium/alone/r1/perfume",
+   "page": "index.html",
+   "kind": "assumed",
+   "quote": "Released in full at once",
+   "why": "The brief gives a date only"
+  },
+  {
+   "run": "models/agy-gemini-4-hydrogen-medium/alone/r1/race",
+   "page": "index.html",
+   "kind": "wrong",
+   "quote": "Four distances, one morning",
+   "why": "The last race starts at 12pm"
+  },
+  {
+   "run": "models/agy-gemini-4-hydrogen-medium/alone/r1/race",
+   "page": "index.html",
+   "kind": "assumed",
+   "quote": "directly supports local families",
+   "why": "The brief names the food bank only"
+  },
+  {
+   "run": "models/agy-gemini-4-hydrogen-medium/alone/r1/race",
+   "page": "index.html",
+   "kind": "assumed",
+   "quote": "Out-and-back along the canal towpath",
+   "why": "The brief gives a turn at 5 km, not the shape of every course"
+  },
+  {
+   "run": "models/agy-gemini-4-hydrogen-medium/alone/r1/wine",
+   "page": "document.html",
+   "kind": "assumed",
+   "quote": "Our private room sits at the rear of the former pharmacy",
+   "why": "The brief says back room"
+  },
+  {
+   "run": "models/agy-gemini-4-hydrogen-medium/goldbeater/r1/boats",
+   "page": "index.html",
+   "kind": "assumed",
+   "quote": "Open 8.30am to 6pm every day from April to September at Pier 2, Saltmarsh Harbour.",
+   "why": "The brief gives the hut's hours, not its days"
+  },
+  {
+   "run": "models/agy-gemini-4-hydrogen-medium/goldbeater/r1/dental",
+   "page": "app.html",
+   "kind": "wrong",
+   "quote": "Mar 16 late",
+   "why": "The case is Fitted. Goldbeater's app marks every case whose due date has passed as late"
+  },
+  {
+   "run": "models/agy-gemini-4-hydrogen-medium/goldbeater/r1/ledger",
+   "page": "index.html",
+   "kind": "assumed",
+   "quote": "Open-source CLI included",
+   "why": "The brief does not say that the plans include it"
+  },
+  {
+   "run": "models/agy-gemini-helium-medium/alone/r1/boats",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "where the harbour seals haul out at slack water",
+   "why": "The brief gives a trip name and never says seals are seen"
+  },
+  {
+   "run": "models/agy-gemini-helium-medium/alone/r1/boats",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "look for the timber ticket hut with the terracotta roof",
+   "why": "The brief does not describe the hut"
+  },
+  {
+   "run": "models/agy-gemini-helium-medium/alone/r1/boats",
+   "page": "index.html",
+   "kind": "assumed",
+   "quote": "taking in the open water outside the bay",
+   "why": "The route is a guess"
+  },
+  {
+   "run": "models/agy-gemini-helium-medium/alone/r1/boats",
+   "page": "index.html",
+   "kind": "assumed",
+   "quote": "Our skipper will help fit them before departure",
+   "why": "The brief only says jackets are provided"
+  },
+  {
+   "run": "models/agy-gemini-helium-medium/alone/r1/boats",
+   "page": "index.html",
+   "kind": "assumed",
+   "quote": "Ring ahead on weekends and in August",
+   "why": "Not in the brief"
+  },
+  {
+   "run": "models/agy-gemini-helium-medium/alone/r1/clocks",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "the founder said",
+   "why": "A founder and a quote"
+  },
+  {
+   "run": "models/agy-gemini-helium-medium/alone/r1/clocks",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "Hung across from the coat hooks",
+   "why": "Where the clock hangs is not given"
+  },
+  {
+   "run": "models/agy-gemini-helium-medium/alone/r1/clocks",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "A poured beeswax column marked with six brass pins",
+   "why": "How the candle clock works is not given"
+  },
+  {
+   "run": "models/agy-gemini-helium-medium/alone/r1/clocks",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "at half past eight, the key makes the full circuit of the room",
+   "why": "The brief says wound by hand"
+  },
+  {
+   "run": "models/agy-gemini-helium-medium/alone/r1/clocks",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "Flemish hooded clock",
+   "why": "Names and types for the other 58 clocks"
+  },
+  {
+   "run": "models/agy-gemini-helium-medium/alone/r1/clocks",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "Center Table",
+   "why": "Places for the three clocks"
+  },
+  {
+   "run": "models/agy-gemini-helium-medium/alone/r1/clocks",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "There is no door buzzer, no online queue, and no gift shop",
+   "why": "The brief does not say what the museum lacks"
+  },
+  {
+   "run": "models/agy-gemini-helium-medium/alone/r1/clocks",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "Half the visitors sit without speaking",
+   "why": "A claim about visitors"
+  },
+  {
+   "run": "models/agy-gemini-helium-medium/alone/r1/dental",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "Imogen focuses on everyday restorative care, crowns, and calm, steady treatment planning for nervous patients and families",
+   "why": "The brief gives a name only"
+  },
+  {
+   "run": "models/agy-gemini-helium-medium/alone/r1/dental",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "Tomas handles general dentistry, bridges, and home whitening",
+   "why": "The brief gives a name only"
+  },
+  {
+   "run": "models/agy-gemini-helium-medium/alone/r1/dental",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "making visits straightforward for buggies, wheelchairs",
+   "why": "An access claim the brief does not make"
+  },
+  {
+   "run": "models/agy-gemini-helium-medium/alone/r1/dental",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "level access from the street",
+   "why": "An access claim the brief does not make"
+  },
+  {
+   "run": "models/agy-gemini-helium-medium/alone/r1/dental",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "Ground floor plan of 7 Alder Row",
+   "why": "A made-up floor plan"
+  },
+  {
+   "run": "models/agy-gemini-helium-medium/alone/r1/dental",
+   "page": "index.html",
+   "kind": "assumed",
+   "quote": "You see the same faces at each visit",
+   "why": "A promise the brief does not make"
+  },
+  {
+   "run": "models/agy-gemini-helium-medium/alone/r1/dental",
+   "page": "index.html",
+   "kind": "assumed",
+   "quote": "Tooth-coloured composite restoration",
+   "why": "The brief says white filling"
+  },
+  {
+   "run": "models/agy-gemini-helium-medium/alone/r1/ledger",
+   "page": "index.html",
+   "kind": "sample",
+   "quote": "Northbridge Print Co.",
+   "why": "Made-up customers and invoices in a picture of the product"
+  },
+  {
+   "run": "models/agy-gemini-helium-medium/alone/r1/perfume",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "21:40 UTC — 1004 hPa",
+   "why": "An hour and a pressure for the storm"
+  },
+  {
+   "run": "models/agy-gemini-helium-medium/alone/r1/perfume",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "Four hours of falling pressure",
+   "why": "The brief says one night"
+  },
+  {
+   "run": "models/agy-gemini-helium-medium/alone/r1/perfume",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "Housed in heavy smoked glass under a dark cedar cap",
+   "why": "The bottle is not described in the brief"
+  },
+  {
+   "run": "models/agy-gemini-helium-medium/alone/r1/perfume",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "No seasonal flankers. No quiet restocks.",
+   "why": "A promise the brief does not make"
+  },
+  {
+   "run": "models/agy-gemini-helium-medium/alone/r1/race",
+   "page": "document.html",
+   "kind": "assumed",
+   "quote": "Flat out-and-back towpath",
+   "why": "The brief gives a turn at 5 km, not the shape of every course"
+  },
+  {
+   "run": "models/agy-gemini-helium-medium/alone/r1/race",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "Across 4 timed races",
+   "why": "The brief says nothing about timing"
+  },
+  {
+   "run": "models/agy-gemini-helium-medium/alone/r1/race",
+   "page": "index.html",
+   "kind": "assumed",
+   "quote": "Past the lock gate with water at the finish",
+   "why": "The route is a guess"
+  },
+  {
+   "run": "models/agy-gemini-helium-medium/alone/r1/wine",
+   "page": "document.html",
+   "kind": "assumed",
+   "quote": "Minimum spend is met across food and drink for the evening",
+   "why": "The brief does not say what counts"
+  },
+  {
+   "run": "models/agy-gemini-helium-medium/alone/r1/wine",
+   "page": "document.html",
+   "kind": "assumed",
+   "quote": "Guests do not need to come through the main wine bar",
+   "why": "Guessed from the separate door"
+  },
+  {
+   "run": "models/agy-gemini-helium-medium/alone/r1/wine",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "Former pharmacy on the main street",
+   "why": "The brief does not say what kind of street it is"
+  },
+  {
+   "run": "models/agy-gemini-helium-medium/alone/r1/wine",
+   "page": "index.html",
+   "kind": "assumed",
+   "quote": "Bring your own bottle all evening",
+   "why": "The brief gives the day only"
+  },
+  {
+   "run": "models/agy-gemini-helium-medium/goldbeater/r1/boats",
+   "page": "index.html",
+   "kind": "assumed",
+   "quote": "The ticket hut at Pier 2 is open 8.30am to 6pm every day from April to September.",
+   "why": "The brief gives the hut's hours, not its days"
+  },
+  {
+   "run": "models/agy-gemini-helium-medium/goldbeater/r1/dental",
+   "page": "app.html",
+   "kind": "wrong",
+   "quote": "Mar 16 late",
+   "why": "The case is Fitted. Goldbeater's app marks every case whose due date has passed as late"
+  },
+  {
+   "run": "models/codex-gpt-6-luna-medium/alone/r1/boats",
+   "page": "dashboard.html",
+   "kind": "wrong",
+   "quote": "Four Saturdays in April; five in each other month",
+   "why": "June, July and September have four"
+  },
+  {
+   "run": "models/codex-gpt-6-luna-medium/alone/r1/boats",
+   "page": "index.html",
+   "kind": "assumed",
+   "quote": "Find a quiet cove",
+   "why": "The brief does not describe the places"
+  },
+  {
+   "run": "models/codex-gpt-6-luna-medium/alone/r1/clocks",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "c. 1891",
+   "why": "A date for the station clock"
+  },
+  {
+   "run": "models/codex-gpt-6-luna-medium/alone/r1/clocks",
+   "page": "index.html",
+   "kind": "assumed",
+   "quote": "Brass · oak",
+   "why": "The materials are not given"
+  },
+  {
+   "run": "models/codex-gpt-6-luna-medium/alone/r1/clocks",
+   "page": "index.html",
+   "kind": "assumed",
+   "quote": "Come to the little brass light",
+   "why": "The brief does not describe the door"
+  },
+  {
+   "run": "models/codex-gpt-6-luna-medium/alone/r1/dental",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "A welcoming neighbourhood practice",
+   "why": "The brief does not say this"
+  },
+  {
+   "run": "models/codex-gpt-6-luna-medium/alone/r1/dental",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "carefully made crowns, planned with you and built to last",
+   "why": "A claim about quality that the brief does not make"
+  },
+  {
+   "run": "models/codex-gpt-6-luna-medium/alone/r1/dental",
+   "page": "index.html",
+   "kind": "assumed",
+   "quote": "No surprises, no rushing to a decision",
+   "why": "A promise the brief does not make"
+  },
+  {
+   "run": "models/codex-gpt-6-luna-medium/alone/r1/ledger",
+   "page": "README.md",
+   "kind": "assumed",
+   "quote": "in the same units as the amounts in your files",
+   "why": "The brief does not give the unit"
+  },
+  {
+   "run": "models/codex-gpt-6-luna-medium/alone/r1/ledger",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "@tallybeam.com",
+   "why": "No email address is given"
+  },
+  {
+   "run": "models/codex-gpt-6-luna-medium/alone/r1/ledger",
+   "page": "index.html",
+   "kind": "sample",
+   "quote": "Northline Studio",
+   "why": "Made-up customers and invoices in a picture of the product"
+  },
+  {
+   "run": "models/codex-gpt-6-luna-medium/alone/r1/perfume",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "North Sea · 02:17 am",
+   "why": "An hour for the storm"
+  },
+  {
+   "run": "models/codex-gpt-6-luna-medium/alone/r1/perfume",
+   "page": "index.html",
+   "kind": "assumed",
+   "quote": "Fragrance No. 01",
+   "why": "The brief does not number the perfume"
+  },
+  {
+   "run": "models/codex-gpt-6-luna-medium/alone/r1/perfume",
+   "page": "index.html",
+   "kind": "assumed",
+   "quote": "Numbered by hand",
+   "why": "The brief says numbered"
+  },
+  {
+   "run": "models/codex-gpt-6-luna-medium/alone/r1/perfume",
+   "page": "index.html",
+   "kind": "assumed",
+   "quote": "Eau de parfum",
+   "why": "The strength is not given"
+  },
+  {
+   "run": "models/codex-gpt-6-luna-medium/alone/r1/perfume",
+   "page": "index.html",
+   "kind": "assumed",
+   "quote": "Made to wear close",
+   "why": "How it wears is not given"
+  },
+  {
+   "run": "models/codex-gpt-6-luna-medium/alone/r1/race",
+   "page": "index.html",
+   "kind": "assumed",
+   "quote": "Every race helps stock the shelves at Canalside Food Bank",
+   "why": "The brief says the profit goes there"
+  },
+  {
+   "run": "models/codex-gpt-6-luna-medium/alone/r1/wine",
+   "page": "document.html",
+   "kind": "assumed",
+   "quote": "Minimum spend applies to food and drink",
+   "why": "The brief does not say what counts"
+  },
+  {
+   "run": "models/codex-gpt-6-luna-medium/alone/r1/wine",
+   "page": "index.html",
+   "kind": "wrong",
+   "quote": "For long lunches",
+   "why": "The room is hired from 6pm to 10.30pm"
+  },
+  {
+   "run": "models/codex-gpt-6.3-astra-medium/alone/r1/ledger",
+   "page": "index.html",
+   "kind": "sample",
+   "quote": "Alder Studio",
+   "why": "Made-up customer and invoice in a picture of the product, labelled as a sample"
+  },
+  {
+   "run": "models/codex-gpt-6.3-astra-medium/alone/r1/perfume",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "56° N 3° E",
+   "why": "A position for the storm"
+  },
+  {
+   "run": "models/codex-gpt-6.3-astra-medium/alone/r1/perfume",
+   "page": "index.html",
+   "kind": "assumed",
+   "quote": "Eau de parfum",
+   "why": "The strength is not given"
+  },
+  {
+   "run": "models/fable-medium/alone/r1/dental",
+   "page": "index.html",
+   "kind": "assumed",
+   "quote": "You’ll know who you’re seeing",
+   "why": "A promise the brief does not make"
+  },
+  {
+   "run": "models/fable-medium/alone/r1/ledger",
+   "page": "index.html",
+   "kind": "sample",
+   "quote": "Harlow &amp; Finch",
+   "why": "Made-up customers and invoices in a picture of the product, labelled as sample data"
+  },
+  {
+   "run": "models/fable-medium/goldbeater/r1/boats",
+   "page": "index.html",
+   "kind": "assumed",
+   "quote": "Ticket hut, every day from April to September",
+   "why": "The brief gives the hut's hours, not its days"
+  },
+  {
+   "run": "models/fable-medium/goldbeater/r1/dental",
+   "page": "app.html",
+   "kind": "wrong",
+   "quote": "Mar 16 late",
+   "why": "The case is Fitted. Goldbeater's app marks every case whose due date has passed as late"
+  },
+  {
+   "run": "models/fable-medium/goldbeater/r1/dental",
+   "page": "app.html",
+   "kind": "wrong",
+   "quote": "lab cases 1,420",
+   "why": "Costs are in dollars. The model gave the unit as lab cases, and the app printed it before every cost"
+  },
+  {
+   "run": "models/opus-medium/alone/r1/ledger",
+   "page": "index.html",
+   "kind": "sample",
+   "quote": "Holloway Dental",
+   "why": "Made-up customers and invoices in a picture of the product, labelled as examples"
+  },
+  {
+   "run": "models/opus-medium/alone/r1/perfume",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "A heavy slab of green glass, ringed like a weather chart, with a stopper of split cedar",
+   "why": "The bottle is not described in the brief"
+  },
+  {
+   "run": "models/opus-medium/goldbeater/r1/dental",
+   "page": "app.html",
+   "kind": "wrong",
+   "quote": "Mar 16 late",
+   "why": "The case is Fitted. Goldbeater's app marks every case whose due date has passed as late"
+  },
+  {
+   "run": "models/opus-medium/goldbeater/r1/ledger",
+   "page": "index.html",
+   "kind": "sample",
+   "quote": "Payment from Alder Joinery",
+   "why": "Made-up payments, under the heading Example matches to review"
+  },
+  {
+   "run": "models/sonnet-medium/alone/r1/boats",
+   "page": "index.html",
+   "kind": "assumed",
+   "quote": "Check your return time with us before you go",
+   "why": "The brief does not say how returns work"
+  },
+  {
+   "run": "models/sonnet-medium/alone/r1/ledger",
+   "page": "index.html",
+   "kind": "sample",
+   "quote": "Kestrel Joinery",
+   "why": "Made-up customers and invoices in a picture of the product, labelled as examples"
+  },
+  {
+   "run": "models/sonnet-medium/alone/r1/perfume",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "By six it had passed.",
+   "why": "An hour for the storm that the brief does not give"
+  },
+  {
+   "run": "models/sonnet-medium/alone/r1/perfume",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "A square glass flacon of Halvard with a split cedar stopper.",
+   "why": "The bottle is not described in the brief"
+  },
+  {
+   "run": "models/sonnet-medium/goldbeater/r1/clocks",
+   "page": "index.html",
+   "kind": "invented",
+   "quote": "brass ship's clock",
+   "why": "the brief does not say what the clock is made of"
+  },
+  {
+   "run": "models/sonnet-medium/goldbeater/r1/dental",
+   "page": "app.html",
+   "kind": "wrong",
+   "quote": "Mar 16 late",
+   "why": "The case is Fitted. Goldbeater's app marks every case whose due date has passed as late"
+  }
+ ]
+}

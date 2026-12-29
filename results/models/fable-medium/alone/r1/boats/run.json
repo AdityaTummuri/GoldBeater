@@ -1,0 +1,58 @@
+{
+ "brief": "boats",
+ "arm": "alone",
+ "repeat": 1,
+ "smoke": false,
+ "provider": "claude",
+ "asked": {
+  "model": "fable",
+  "effort": "medium"
+ },
+ "date": "2026-12-29",
+ "wallSeconds": 351,
+ "mostAtOnceHere": 1,
+ "exit": 0,
+ "timedOut": false,
+ "model": "claude-fable-5-2",
+ "client": "Claude Code 2.1.358",
+ "result": "success",
+ "turns": 20,
+ "apiSeconds": 346.2,
+ "costUSD": 2.6390479999999994,
+ "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+ "tokens": {
+  "input": 14,
+  "cacheRead": 207520,
+  "cacheWrite": 67512,
+  "output": 37931,
+  "session": 312977,
+  "thinking": 10644,
+  "content": 23537,
+  "repliesAddUp": true
+ },
+ "contentCharacters": 51458,
+ "requests": 7,
+ "tools": {
+  "Skill": 1,
+  "Bash": 5,
+  "Read": 3,
+  "Glob": 2,
+  "Write": 2,
+  "Edit": 5
+ },
+ "loaded": {
+  "plugins": [],
+  "mcp": []
+ },
+ "filesMade": [
+  {
+   "file": "dashboard.html",
+   "bytes": 30282
+  },
+  {
+   "file": "index.html",
+   "bytes": 19598
+  }
+ ],
+ "startedBrowser": 0
+}

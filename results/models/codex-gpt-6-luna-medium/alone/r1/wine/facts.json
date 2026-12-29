@@ -1,0 +1,27 @@
+{
+ "brief": "wine",
+ "arm": "alone",
+ "model": "gpt-6-luna",
+ "pages": {
+  "index.html": {
+   "made": true,
+   "readFrom": "browser",
+   "notSettled": [],
+   "facts": 21,
+   "shown": 21,
+   "onlyInCode": [],
+   "missing": [],
+   "scriptErrors": []
+  },
+  "document.html": {
+   "made": true,
+   "readFrom": "browser",
+   "notSettled": [],
+   "facts": 15,
+   "shown": 15,
+   "onlyInCode": [],
+   "missing": [],
+   "scriptErrors": []
+  }
+ }
+}

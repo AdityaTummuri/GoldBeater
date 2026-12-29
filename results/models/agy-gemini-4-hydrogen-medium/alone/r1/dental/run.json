@@ -1,0 +1,51 @@
+{
+ "brief": "dental",
+ "arm": "alone",
+ "repeat": 1,
+ "smoke": false,
+ "provider": "agy",
+ "asked": {
+  "model": "gemini-4-hydrogen-medium",
+  "effort": "default"
+ },
+ "date": "2026-12-29",
+ "wallSeconds": 152.3,
+ "mostAtOnceHere": 3,
+ "exit": 0,
+ "timedOut": false,
+ "model": "gemini-4-hydrogen-medium",
+ "client": "Antigravity CLI",
+ "result": "success",
+ "turns": 1,
+ "costUSD": null,
+ "counted": "Antigravity usage from the final result event. input excludes cacheRead, output includes thinking. Cache writes are not reported, and file text is not in the log, so content is null.",
+ "tokens": {
+  "input": 47396,
+  "cacheRead": 129981,
+  "cacheWrite": null,
+  "output": 25435,
+  "session": 202812,
+  "thinking": 4228,
+  "content": null
+ },
+ "requests": 6,
+ "tools": {
+  "run_command": 3,
+  "write_file": 3
+ },
+ "filesMade": [
+  {
+   "file": "app.html",
+   "bytes": 32078
+  },
+  {
+   "file": "index.html",
+   "bytes": 23423
+  },
+  {
+   "file": "styles.css",
+   "bytes": 6697
+  }
+ ],
+ "startedBrowser": 0
+}

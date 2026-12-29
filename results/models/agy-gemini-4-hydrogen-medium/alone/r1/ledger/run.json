@@ -1,0 +1,47 @@
+{
+ "brief": "ledger",
+ "arm": "alone",
+ "repeat": 1,
+ "smoke": false,
+ "provider": "agy",
+ "asked": {
+  "model": "gemini-4-hydrogen-medium",
+  "effort": "default"
+ },
+ "date": "2026-12-29",
+ "wallSeconds": 84.7,
+ "mostAtOnceHere": 3,
+ "exit": 0,
+ "timedOut": false,
+ "model": "gemini-4-hydrogen-medium",
+ "client": "Antigravity CLI",
+ "result": "success",
+ "turns": 1,
+ "costUSD": null,
+ "counted": "Antigravity usage from the final result event. input excludes cacheRead, output includes thinking. Cache writes are not reported, and file text is not in the log, so content is null.",
+ "tokens": {
+  "input": 34756,
+  "cacheRead": 58796,
+  "cacheWrite": null,
+  "output": 14615,
+  "session": 108167,
+  "thinking": 2592,
+  "content": null
+ },
+ "requests": 4,
+ "tools": {
+  "run_command": 2,
+  "write_file": 2
+ },
+ "filesMade": [
+  {
+   "file": "README.md",
+   "bytes": 2766
+  },
+  {
+   "file": "index.html",
+   "bytes": 34117
+  }
+ ],
+ "startedBrowser": 0
+}

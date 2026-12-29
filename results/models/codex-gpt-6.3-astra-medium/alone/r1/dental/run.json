@@ -1,0 +1,68 @@
+{
+ "brief": "dental",
+ "arm": "alone",
+ "repeat": 1,
+ "smoke": false,
+ "provider": "codex",
+ "asked": {
+  "model": "gpt-6.3-astra",
+  "effort": "medium"
+ },
+ "date": "2026-12-29",
+ "wallSeconds": 323.1,
+ "mostAtOnceHere": 3,
+ "exit": 0,
+ "timedOut": false,
+ "model": "gpt-6.3-astra",
+ "client": "Codex CLI",
+ "result": "success",
+ "turns": 1,
+ "costUSD": null,
+ "counted": "Codex usage from turn.completed. Its input figure includes cached tokens, which are split out here. output includes reasoning. File text is not counted apart, so content is null.",
+ "tokens": {
+  "input": 23543,
+  "cacheRead": 261577,
+  "cacheWrite": 0,
+  "output": 10082,
+  "session": 295202,
+  "thinking": 277,
+  "content": null
+ },
+ "requests": null,
+ "tools": {
+  "command_execution": 14,
+  "exec": 16,
+  "view_image": 3
+ },
+ "filesMade": [
+  {
+   "file": "alder.svg",
+   "bytes": 279618
+  },
+  {
+   "file": "app.html",
+   "bytes": 2600
+  },
+  {
+   "file": "index.html",
+   "bytes": 3792
+  },
+  {
+   "file": "lab.css",
+   "bytes": 3886
+  },
+  {
+   "file": "lab.js",
+   "bytes": 5174
+  },
+  {
+   "file": "mark.svg",
+   "bytes": 302
+  },
+  {
+   "file": "style.css",
+   "bytes": 4387
+  }
+ ],
+ "startedBrowser": 3
+}

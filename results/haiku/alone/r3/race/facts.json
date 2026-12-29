@@ -1,0 +1,37 @@
+{
+ "brief": "race",
+ "arm": "alone",
+ "model": "claude-haiku-5-5",
+ "pages": {
+  "index.html": {
+   "made": true,
+   "readFrom": "browser",
+   "notSettled": [],
+   "facts": 18,
+   "shown": 18,
+   "onlyInCode": [],
+   "missing": [],
+   "scriptErrors": []
+  },
+  "document.html": {
+   "made": true,
+   "readFrom": "browser",
+   "notSettled": [],
+   "facts": 13,
+   "shown": 13,
+   "onlyInCode": [],
+   "missing": [],
+   "scriptErrors": []
+  },
+  "game.html": {
+   "made": true,
+   "readFrom": "browser",
+   "notSettled": [],
+   "facts": 1,
+   "shown": 1,
+   "onlyInCode": [],
+   "missing": [],
+   "scriptErrors": []
+  }
+ }
+}

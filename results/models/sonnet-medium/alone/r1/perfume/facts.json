@@ -1,0 +1,17 @@
+{
+ "brief": "perfume",
+ "arm": "alone",
+ "model": "claude-sonnet-5-6",
+ "pages": {
+  "index.html": {
+   "made": true,
+   "readFrom": "jsdom",
+   "notSettled": [],
+   "facts": 12,
+   "shown": 12,
+   "onlyInCode": [],
+   "missing": [],
+   "scriptErrors": null
+  }
+ }
+}

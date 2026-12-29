@@ -1,0 +1,91 @@
+{
+ "brief": "race",
+ "arm": "goldbeater",
+ "repeat": 3,
+ "smoke": false,
+ "provider": "claude",
+ "asked": {
+  "model": "haiku",
+  "effort": "medium"
+ },
+ "date": "2026-12-29",
+ "wallSeconds": 31.3,
+ "mostAtOnceHere": 1,
+ "exit": 0,
+ "timedOut": false,
+ "model": "claude-haiku-5-5",
+ "client": "Claude Code 2.1.358",
+ "result": "success",
+ "turns": 2,
+ "apiSeconds": 29.4,
+ "costUSD": 0.00511387,
+ "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+ "tokens": {
+  "input": 4,
+  "cacheRead": 28197,
+  "cacheWrite": 11590,
+  "output": 5027,
+  "session": 44818,
+  "thinking": 2890,
+  "content": 1628,
+  "repliesAddUp": true
+ },
+ "contentCharacters": 3473,
+ "requests": 2,
+ "tools": {
+  "mcp__goldbeater__make": 1
+ },
+ "startedBrowser": 0,
+ "loaded": {
+  "plugins": [
+   "goldbeater"
+  ],
+  "mcp": [
+   "goldbeater: connected"
+  ]
+ },
+ "noBrowserRule": true,
+ "newChromeCrashReports": 0,
+ "filesMade": [
+  {
+   "file": ".goldbeater/doc.json",
+   "bytes": 1864
+  },
+  {
+   "file": ".goldbeater/game.json",
+   "bytes": 180
+  },
+  {
+   "file": ".goldbeater/made.json",
+   "bytes": 99
+  },
+  {
+   "file": ".goldbeater/site.json",
+   "bytes": 2025
+  },
+  {
+   "file": "DESIGN.md",
+   "bytes": 2102
+  },
+  {
+   "file": "design.tokens.json",
+   "bytes": 1995
+  },
+  {
+   "file": "document.html",
+   "bytes": 23827
+  },
+  {
+   "file": "game.html",
+   "bytes": 48659
+  },
+  {
+   "file": "index.html",
+   "bytes": 52572
+  }
+ ],
+ "goldbeater": {
+  "load": "plugin",
+  "commit": "366c544"
+ }
+}

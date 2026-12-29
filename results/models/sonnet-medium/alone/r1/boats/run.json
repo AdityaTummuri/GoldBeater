@@ -1,0 +1,60 @@
+{
+ "brief": "boats",
+ "arm": "alone",
+ "smoke": false,
+ "provider": "claude",
+ "asked": {
+  "model": "sonnet",
+  "effort": "medium"
+ },
+ "date": "2026-12-29",
+ "wallSeconds": 151.8,
+ "parallel": 1,
+ "exit": 0,
+ "timedOut": false,
+ "model": "claude-sonnet-5-6",
+ "client": "Claude Code 2.1.358",
+ "result": "success",
+ "turns": 19,
+ "apiSeconds": 146.2,
+ "costUSD": 0.3991712,
+ "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+ "tokens": {
+  "input": 18,
+  "cacheRead": 228512,
+  "cacheWrite": 38671,
+  "output": 22160,
+  "session": 289361,
+  "thinking": 4258,
+  "content": 15077,
+  "repliesAddUp": true
+ },
+ "contentCharacters": 32257,
+ "requests": 9,
+ "tools": {
+  "Bash": 8,
+  "Skill": 1,
+  "Read": 1,
+  "Write": 4,
+  "Edit": 3
+ },
+ "loaded": {
+  "plugins": [],
+  "mcp": []
+ },
+ "filesMade": [
+  {
+   "file": "build.py",
+   "bytes": 1782
+  },
+  {
+   "file": "dashboard.html",
+   "bytes": 15380
+  },
+  {
+   "file": "index.html",
+   "bytes": 16114
+  }
+ ],
+ "startedBrowser": 0
+}

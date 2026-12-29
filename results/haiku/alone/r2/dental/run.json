@@ -1,0 +1,55 @@
+{
+ "brief": "dental",
+ "arm": "alone",
+ "repeat": 2,
+ "smoke": false,
+ "provider": "claude",
+ "asked": {
+  "model": "haiku",
+  "effort": "medium"
+ },
+ "date": "2026-12-29",
+ "wallSeconds": 132.7,
+ "mostAtOnceHere": 3,
+ "exit": 0,
+ "timedOut": false,
+ "model": "claude-haiku-5-5",
+ "client": "Claude Code 2.1.358",
+ "result": "success",
+ "turns": 10,
+ "apiSeconds": 119.1,
+ "costUSD": 0.02478915,
+ "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+ "tokens": {
+  "input": 14,
+  "cacheRead": 188045,
+  "cacheWrite": 37459,
+  "output": 30831,
+  "session": 256349,
+  "thinking": 9097,
+  "content": 19017,
+  "repliesAddUp": true
+ },
+ "contentCharacters": 47912,
+ "requests": 7,
+ "tools": {
+  "Bash": 3,
+  "Write": 2,
+  "Edit": 4
+ },
+ "loaded": {
+  "plugins": [],
+  "mcp": []
+ },
+ "filesMade": [
+  {
+   "file": "app.html",
+   "bytes": 27599
+  },
+  {
+   "file": "index.html",
+   "bytes": 18957
+  }
+ ],
+ "startedBrowser": 0
+}

@@ -1,0 +1,17 @@
+{
+ "brief": "clocks",
+ "arm": "goldbeater",
+ "model": "gemini-helium-medium",
+ "pages": {
+  "index.html": {
+   "made": true,
+   "readFrom": "jsdom",
+   "notSettled": [],
+   "facts": 11,
+   "shown": 11,
+   "onlyInCode": [],
+   "missing": [],
+   "scriptErrors": null
+  }
+ }
+}

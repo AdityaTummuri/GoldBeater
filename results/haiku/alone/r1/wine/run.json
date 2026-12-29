@@ -1,0 +1,54 @@
+{
+ "brief": "wine",
+ "arm": "alone",
+ "repeat": 1,
+ "smoke": false,
+ "provider": "claude",
+ "asked": {
+  "model": "haiku",
+  "effort": "medium"
+ },
+ "date": "2026-12-29",
+ "wallSeconds": 74.8,
+ "mostAtOnceHere": 3,
+ "exit": 0,
+ "timedOut": false,
+ "model": "claude-haiku-5-5",
+ "client": "Claude Code 2.1.358",
+ "result": "success",
+ "turns": 6,
+ "apiSeconds": 68.6,
+ "costUSD": 0.01436307,
+ "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+ "tokens": {
+  "input": 6,
+  "cacheRead": 57007,
+  "cacheWrite": 24447,
+  "output": 17806,
+  "session": 99266,
+  "thinking": 4047,
+  "content": 11822,
+  "repliesAddUp": true
+ },
+ "contentCharacters": 27500,
+ "requests": 3,
+ "tools": {
+  "Write": 2,
+  "Edit": 3
+ },
+ "loaded": {
+  "plugins": [],
+  "mcp": []
+ },
+ "filesMade": [
+  {
+   "file": "document.html",
+   "bytes": 11049
+  },
+  {
+   "file": "index.html",
+   "bytes": 15875
+  }
+ ],
+ "startedBrowser": 0
+}

@@ -1,0 +1,47 @@
+{
+ "brief": "ledger",
+ "arm": "alone",
+ "smoke": false,
+ "provider": "agy",
+ "asked": {
+  "model": "gemini-helium-medium",
+  "effort": "default"
+ },
+ "date": "2026-12-29",
+ "wallSeconds": 122.8,
+ "parallel": 1,
+ "exit": 0,
+ "timedOut": false,
+ "model": "gemini-helium-medium",
+ "client": "Antigravity CLI",
+ "result": "success",
+ "turns": 1,
+ "costUSD": null,
+ "counted": "Antigravity usage from the final result event. input excludes cacheRead, output includes thinking. Cache writes are not reported, and file text is not in the log, so content is null.",
+ "tokens": {
+  "input": 58277,
+  "cacheRead": 80930,
+  "cacheWrite": null,
+  "output": 21452,
+  "session": 160659,
+  "thinking": 2473,
+  "content": null
+ },
+ "requests": 5,
+ "tools": {
+  "run_command": 2,
+  "write_file": 2,
+  "edit_file": 1
+ },
+ "filesMade": [
+  {
+   "file": "README.md",
+   "bytes": 2836
+  },
+  {
+   "file": "index.html",
+   "bytes": 53987
+  }
+ ],
+ "startedBrowser": 0
+}

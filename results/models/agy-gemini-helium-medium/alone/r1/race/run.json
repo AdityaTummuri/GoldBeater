@@ -1,0 +1,56 @@
+{
+ "brief": "race",
+ "arm": "alone",
+ "repeat": 1,
+ "smoke": false,
+ "provider": "agy",
+ "asked": {
+  "model": "gemini-helium-medium",
+  "effort": "default"
+ },
+ "date": "2026-12-29",
+ "wallSeconds": 258.3,
+ "mostAtOnceHere": 3,
+ "exit": 0,
+ "timedOut": false,
+ "model": "gemini-helium-medium",
+ "client": "Antigravity CLI",
+ "result": "success",
+ "turns": 1,
+ "costUSD": null,
+ "counted": "Antigravity usage from the final result event. input excludes cacheRead, output includes thinking. Cache writes are not reported, and file text is not in the log, so content is null.",
+ "tokens": {
+  "input": 75276,
+  "cacheRead": 354209,
+  "cacheWrite": null,
+  "output": 51871,
+  "session": 481356,
+  "thinking": 5203,
+  "content": null
+ },
+ "requests": 10,
+ "tools": {
+  "run_command": 3,
+  "update_steps": 6,
+  "write_file": 4
+ },
+ "filesMade": [
+  {
+   "file": "document.html",
+   "bytes": 23648
+  },
+  {
+   "file": "game.html",
+   "bytes": 45086
+  },
+  {
+   "file": "index.html",
+   "bytes": 50931
+  },
+  {
+   "file": "styles.css",
+   "bytes": 8531
+  }
+ ],
+ "startedBrowser": 0
+}

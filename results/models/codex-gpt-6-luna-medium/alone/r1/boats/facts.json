@@ -1,0 +1,29 @@
+{
+ "brief": "boats",
+ "arm": "alone",
+ "model": "gpt-6-luna",
+ "pages": {
+  "index.html": {
+   "made": true,
+   "readFrom": "browser",
+   "notSettled": [],
+   "facts": 19,
+   "shown": 18,
+   "onlyInCode": [],
+   "missing": [
+    "12 passengers and a skipper"
+   ],
+   "scriptErrors": []
+  },
+  "dashboard.html": {
+   "made": true,
+   "readFrom": "browser",
+   "notSettled": [],
+   "facts": 14,
+   "shown": 14,
+   "onlyInCode": [],
+   "missing": [],
+   "scriptErrors": []
+  }
+ }
+}

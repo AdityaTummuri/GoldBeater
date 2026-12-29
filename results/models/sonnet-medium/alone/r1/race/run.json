@@ -1,0 +1,75 @@
+{
+ "brief": "race",
+ "arm": "alone",
+ "repeat": 1,
+ "smoke": false,
+ "provider": "claude",
+ "asked": {
+  "model": "sonnet",
+  "effort": "medium"
+ },
+ "date": "2026-12-29",
+ "wallSeconds": 314.1,
+ "mostAtOnceHere": 3,
+ "exit": 0,
+ "timedOut": false,
+ "model": "claude-sonnet-5-6",
+ "client": "Claude Code 2.1.358",
+ "result": "success",
+ "turns": 44,
+ "apiSeconds": 285.5,
+ "costUSD": 0.8167015000000001,
+ "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+ "tokens": {
+  "input": 34,
+  "cacheRead": 734995,
+  "cacheWrite": 69996,
+  "output": 46315,
+  "session": 851340,
+  "thinking": 13967,
+  "content": 27920,
+  "repliesAddUp": true
+ },
+ "contentCharacters": 54357,
+ "requests": 17,
+ "tools": {
+  "Bash": 27,
+  "Write": 9,
+  "Read": 4
+ },
+ "loaded": {
+  "plugins": [],
+  "mcp": []
+ },
+ "filesMade": [
+  {
+   "file": "document.html",
+   "bytes": 14538
+  },
+  {
+   "file": "game.html",
+   "bytes": 25032
+  },
+  {
+   "file": "index.html",
+   "bytes": 40837
+  },
+  {
+   "file": "src/brand.js",
+   "bytes": 6081
+  },
+  {
+   "file": "src/build.js",
+   "bytes": 18410
+  },
+  {
+   "file": "src/game-page.js",
+   "bytes": 4902
+  },
+  {
+   "file": "src/game.js",
+   "bytes": 11923
+  }
+ ],
+ "startedBrowser": 0
+}

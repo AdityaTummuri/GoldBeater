@@ -1,0 +1,39 @@
+{
+ "brief": "race",
+ "arm": "alone",
+ "model": "gpt-6-luna",
+ "pages": {
+  "index.html": {
+   "made": true,
+   "readFrom": "browser",
+   "notSettled": [],
+   "facts": 18,
+   "shown": 17,
+   "onlyInCode": [],
+   "missing": [
+    "The Mile, 10am, $12, 11 and over, 150 places"
+   ],
+   "scriptErrors": []
+  },
+  "document.html": {
+   "made": true,
+   "readFrom": "browser",
+   "notSettled": [],
+   "facts": 13,
+   "shown": 13,
+   "onlyInCode": [],
+   "missing": [],
+   "scriptErrors": []
+  },
+  "game.html": {
+   "made": true,
+   "readFrom": "browser",
+   "notSettled": [],
+   "facts": 1,
+   "shown": 1,
+   "onlyInCode": [],
+   "missing": [],
+   "scriptErrors": []
+  }
+ }
+}
