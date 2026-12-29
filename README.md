@@ -70,6 +70,10 @@ What went less well:
 
 [All figures and missing runs](results/haiku/results.md).
 
+## A design of its own
+
+Name one of the eight looks and a website uses it. Name none and it is composed for your brand: layout, type, colour, artwork and motion are picked separately from a seed, under rules that keep the page readable. The design is kept in `DESIGN.md`, so remaking gives the same page; `look: "new"` deals another. This is new, covers websites only, and nobody has reviewed it yet. How it works: `docs/ENGINE.md`.
+
 ## Eight looks
 
 `porcelain`, `oxblood`, `signal`, `lagoon`, `alloy`, `press`, `orchard` and `velvet`. Each sets the colour, type, page structure, artwork, motion and sound. The brand name picks the artwork and one of two opening layouts, so two brands on one look still differ. Any lead colour works: text is corrected until it is readable.

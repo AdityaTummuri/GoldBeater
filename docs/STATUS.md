@@ -15,6 +15,7 @@ The model sends words and facts. Goldbeater renders the finished files, all in o
 - Browser checks run on GitHub's machines (`.github/workflows/pages.yml`).
 
 ## Working
+- Composed website designs for a brand with no look named (`docs/ENGINE.md`): 172 moves, 16 choices. Not yet reviewed or tried with a real model; apps, dashboards, documents and games still use the eight looks
 - Site, app, dashboard, document, README, game, and artwork for existing pages, in eight looks and any language, with labels built in for 11
 - Your own logo and photos
 - 3D scenes, transitions and optional sound
@@ -35,6 +36,7 @@ The model sends words and facts. Goldbeater renders the finished files, all in o
 - The studio's writing with the real Claude connection
 
 ## Not done
+- A figure or a very long word can still break mid-word on a composed page
 - Blind comparison with people: `results/blind-test.html` is built, nobody has filled it in
 - Missing benchmark runs: Opus and Fable on the open briefs, GPT with Goldbeater, small models through a free API
 - Rerunning the runs without Goldbeater that opened a browser

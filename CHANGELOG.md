@@ -3,6 +3,7 @@
 ## 0.2.0, not released
 
 ### New
+- A website for a brand with no look named is composed for it: layout, type, colour, artwork and motion are picked separately from a seed, under rules that keep it readable (`docs/ENGINE.md`). The design is stored in `DESIGN.md`; `look: "new"` deals another one.
 - Apps with a status have a board view, and apps with dates an agenda view, beside the table. The data picks which opens first, and the choice is remembered.
 - Dashboards use one of three page layouts, chosen by the look.
 - A benchmark of the same briefs with and without Goldbeater (`results/haiku/results.md`), and a blind test of the pages that nobody has filled in yet (`results/blind-test.html`).
