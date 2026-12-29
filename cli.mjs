@@ -6,8 +6,8 @@ import { decode, load, place, plainly } from './lib/files.mjs';
 const [cmd, ...rest] = process.argv.slice(2), a = Object.create(null), files = [], FLAGS = ['fix', 'overwrite', 'help'];
 for (let i = 0; i < rest.length; i++) { const m = rest[i].match(/^--([\w-]+)(?:=([\s\S]*))?$/); if (!m) files.push(rest[i]); else a[m[1]] = m[2] ?? (!FLAGS.includes(m[1]) && rest[i + 1] !== undefined && !rest[i + 1].startsWith('--') ? rest[++i] : true); }
 const help = `goldbeater brand --name "Name" --what "What it is" [--look press] [--color #0a5] [--lang fr] [--logo logo.svg] [--dir .]
-goldbeater slots site|dashboard|readme
-goldbeater make site|dashboard|readme|all [content.json] [--set '{"hero.title":"New"}'] [--overwrite] [--dir .]
+goldbeater slots site|app|dashboard|doc|readme|game|art
+goldbeater make site|app|dashboard|doc|readme|game|art|all [content.json] [--set '{"hero.title":"New"}'] [--overwrite] [--dir .]
 goldbeater check file... [--fix] [--min 80]`;
 const words = (k) => { if (a[k] === true) throw new Error(`--${k} needs a value.`); return a[k]; };
 try {
