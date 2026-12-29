@@ -4,3 +4,4 @@ studio-dist/
 samples/
 __pycache__/
 .DS_Store
+results/**/files/
