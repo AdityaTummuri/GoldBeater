@@ -1,0 +1,6 @@
+{
+  "name": "goldbeater",
+  "description": "Design tools that make the finished thing.",
+  "owner": { "name": "Aditya" },
+  "plugins": [{ "name": "goldbeater", "source": "./", "description": "Finished, matching sites, apps, dashboards, documents, READMEs and games from a few hundred words of content." }]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "goldbeater",
+  "version": "0.1.0",
+  "description": "Finished, matching sites, apps, dashboards, documents, READMEs and games from a few hundred words of content. Works well with small models because the tool does the design.",
+  "author": {
+    "name": "Aditya"
+  },
+  "license": "MIT",
+  "keywords": [
+    "design",
+    "website",
+    "dashboard",
+    "readme",
+    "anti-slop"
+  ],
+  "repository": "https://github.com/AdityaTummuri/GoldBeater"
+}

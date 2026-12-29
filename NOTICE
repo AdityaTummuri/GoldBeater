@@ -1,0 +1,21 @@
+Goldbeater
+Copyright (c) 2026 Aditya. MIT licence, see LICENSE.
+
+Included
+- lib/glyphs.json: letter outlines from Bodoni Moda, Big Shoulders, Red Hat Display, Schibsted Grotesk,
+  Libre Franklin and Gloock. SIL Open Font License 1.1, see lib/glyphs.LICENSE.txt.
+
+Loaded by the pages it makes, from cdn.jsdelivr.net
+- Typefaces from Fontsource, SIL Open Font License 1.1.
+- Matter.js 0.20.0, MIT, in games only.
+
+Formats followed
+- DESIGN.md, google-labs-code/design.md, Apache-2.0. The format only; no code is included.
+- Design Tokens Format Module 2025.10, W3C Design Tokens Community Group.
+
+Ideas that informed the slop checker and the craft rules. All rules, wording and code here are our own.
+- pbakaus/impeccable, Apache-2.0
+- avivgerz-hue/unslop, MIT
+- jakubkrehel/skills, MIT
+- emilkowalski/skills, MIT
+- anthropics/skills (frontend-design), Apache-2.0

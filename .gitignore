@@ -1,0 +1,6 @@
+node_modules/
+.goldbeater/backup/
+studio-dist/
+samples/
+__pycache__/
+.DS_Store

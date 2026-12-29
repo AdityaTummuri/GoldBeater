@@ -1,0 +1,45 @@
+{
+  "name": "goldbeater",
+  "version": "0.1.0",
+  "description": "Design engine for AI agents. The model writes words; Goldbeater makes the finished, matching site, app, dashboard, document, README and game.",
+  "type": "module",
+  "bin": {
+    "goldbeater": "cli.mjs",
+    "goldbeater-mcp": "server.mjs"
+  },
+  "files": [
+    "lib",
+    "studio",
+    "skills",
+    "agents",
+    ".claude-plugin",
+    ".mcp.json",
+    "cli.mjs",
+    "server.mjs",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "scripts": {
+    "test": "node --test test/all.test.mjs",
+    "samples": "node test/samples.mjs samples",
+    "studio": "node studio/build.mjs studio-dist"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "claude-code",
+    "design",
+    "website-builder",
+    "design-system",
+    "generator"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AdityaTummuri/GoldBeater.git"
+  },
+  "author": "Aditya"
+}

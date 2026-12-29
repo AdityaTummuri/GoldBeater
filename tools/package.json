@@ -1,0 +1,19 @@
+{
+  "name": "goldbeater-tools",
+  "private": true,
+  "description": "Fonts and libraries used only by the browser tests and the lettering script",
+  "dependencies": {
+    "@fontsource-variable/big-shoulders": "6.0.2",
+    "@fontsource-variable/bodoni-moda": "6.0.0",
+    "@fontsource-variable/figtree": "6.0.0",
+    "@fontsource-variable/hanken-grotesk": "6.0.1",
+    "@fontsource-variable/libre-franklin": "6.0.1",
+    "@fontsource-variable/red-hat-display": "6.0.0",
+    "@fontsource-variable/red-hat-text": "6.0.0",
+    "@fontsource-variable/schibsted-grotesk": "6.0.1",
+    "@fontsource-variable/source-serif-4": "6.0.2",
+    "@fontsource-variable/work-sans": "6.0.1",
+    "@fontsource/gloock": "6.0.0",
+    "matter-js": "0.20.0"
+  }
+}

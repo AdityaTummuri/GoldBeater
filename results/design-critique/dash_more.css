@@ -1,0 +1,7 @@
+
+.hd{min-height:40px}.b>h2{min-height:40px;display:flex;align-items:center}
+.k{grid-template-columns:minmax(0,1.7fr) repeat(calc(var(--n) - 1),minmax(0,1fr))}.k div{display:flex;flex-direction:column;justify-content:flex-end}.k div:first-child dd{font-size:clamp(44px,5.4vw,82px);line-height:.95}.k p{min-height:23px}
+.k div:not(:has(p))::after{content:"";height:31px}.k div:first-child:not(:has(p))::after{content:none}
+.k{box-shadow:0 0 0 1px rgb(0 0 0 / .1)}
+.b ul{align-content:stretch;grid-auto-rows:1fr;gap:18px;max-height:none;padding-bottom:36px}.b li{grid-template-rows:auto minmax(14px,1fr)}.b i{height:auto;max-height:44px}
+@media(max-width:900px){.k{grid-template-columns:repeat(2,minmax(0,1fr))}.k div:first-child{grid-column:1/-1}.k div:nth-child(2){border-top:1px solid var(--line);border-left:0}.k div:nth-child(odd){border-left:1px solid var(--line)}.k div:nth-child(even){border-left:0}.k div:last-child:nth-child(odd){grid-column:auto}.k div:last-child:nth-child(even){grid-column:1/-1}.b i{height:16px}}

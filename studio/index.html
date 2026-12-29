@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Goldbeater studio</title>
+<meta name="claude:search" content="A live brand studio. Type one sentence about a business or project and Claude writes the words while the page builds a matching website, dashboard, app, document, README and physics game with the same colours, type and artwork. Switch between six looks, change the lead colour or the artwork, use your own CSV, and download the files. Also called a website builder, brand generator or design engine.">
+<style>
+:root{color-scheme:light;--bg:#ffd400;--ink:#17130a;--mut:#4d4836;--soft:#ffe45c;--line:#c9a800;--field:#17130a;--on:#ffd400;--link:#17130a;--r:0px;--display:Impact,sans-serif;--body:system-ui,sans-serif;--dw:850;--dt:-.01em;--dl:.88;--ds:1.5}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--body);transition:background-color .5s ease-out,color .5s ease-out;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}a{color:inherit}h1,h2{font-family:var(--display);font-weight:var(--dw);letter-spacing:var(--dt);line-height:var(--dl);text-wrap:balance}
+button,input,textarea{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.w{padding-inline:max(16px,calc((100% - 1560px)/2),3vw)}[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;align-items:baseline;gap:16px;padding-top:20px}.top strong{font:var(--dw) 22px/1 var(--display);letter-spacing:var(--dt);margin-right:auto}.top a{font-size:16px;text-underline-offset:4px}
+.ask{padding-block:clamp(26px,3.6vw,56px) clamp(20px,2.4vw,36px)}
+.ask h1{font-size:clamp(calc(34px*var(--ds)),calc(4.7vw*var(--ds)),calc(76px*var(--ds)));max-width:15em;min-height:1em}
+.ask form{display:flex;gap:10px;margin-top:clamp(20px,2.2vw,34px);max-width:980px}
+.ask input{flex:1;min-height:60px;padding:0 20px;font-size:19px;background:var(--panel,#fff);color:var(--pink,#111);border:2px solid var(--ink);border-radius:var(--r)}.ask input::placeholder{color:inherit;opacity:.62}
+.btn{min-height:48px;padding:0 20px;border:2px solid transparent;border-radius:var(--r);background:var(--field);color:var(--on);font-weight:600;cursor:pointer;transition:transform .15s ease-out}.btn:active{transform:scale(.97)}.btn:disabled{opacity:.6;cursor:progress}.ask .btn{min-height:60px;padding-inline:28px;font-size:18px;white-space:nowrap}
+.btn.line{background:none;color:inherit;border-color:currentColor}
+.try{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px;font-size:16px}.try button{border:0;background:none;padding:0;min-height:44px;text-decoration:underline;text-underline-offset:5px;cursor:pointer}
+#say{min-height:26px;margin-top:6px;font-size:16px}
+@media(max-width:640px){.ask form{flex-direction:column}.ask .btn{width:100%}}
+</style>
+<header class="top w"><strong>Goldbeater</strong><a href="#connect">Connect it to Claude Code</a></header>
+<section class="ask w">
+<h1 id="title">One sentence in, a whole brand out</h1>
+<form id="f"><label class="sr" for="idea">What are you making?</label><input id="idea" autocomplete="off" maxlength="600" placeholder="A late-night ramen counter with twelve stools"><button class="btn" id="go">Make the brand</button></form>
+<div class="try" id="try"></div>
+<p id="say" role="status"></p>
+</section>
+
+<style>
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 28px;align-items:end;padding-bottom:18px}
+#looks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}#looks button{position:relative;height:74px;padding:0;border:2px solid var(--ink);border-radius:var(--r);overflow:hidden;cursor:pointer;background:none}#looks svg{position:absolute;inset:0;width:100%;height:100%}#looks span{position:absolute;left:0;bottom:0;padding:2px 9px 3px;font-size:14px;font-weight:600}#looks [aria-pressed=true]{outline:3px solid var(--ink);outline-offset:3px}
+.tools{display:flex;gap:8px;align-items:center}.tools .btn{white-space:nowrap}#color{width:48px;height:48px;padding:3px;border:2px solid var(--ink);border-radius:var(--r);background:none;cursor:pointer}
+@media(max-width:980px){.ctl{grid-template-columns:minmax(0,1fr)}.tools{flex-wrap:wrap}}@media(max-width:640px){#looks{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section class="ctl w" aria-label="Change the brand"><div id="looks"></div>
+<div class="tools"><label class="sr" for="color">Lead colour</label><input type="color" id="color" title="Lead colour"><button class="btn line" id="reset" hidden>Use its own colour</button><button class="btn line" id="art">New artwork</button></div></section>
+
+<style>
+.stage{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px}.stage>*{grid-column:span 2}.stage>:first-child,.stage>.side{grid-column:auto/span 4}.stage>.side{grid-column:auto/span 2}
+.out{display:grid;gap:4px;align-content:start}.stage>:first-child{grid-template-rows:auto 1fr;align-content:stretch}.out>div:first-child{display:flex;align-items:center;gap:8px 14px;justify-content:space-between}.out h2{font:600 17px/1.3 var(--body);letter-spacing:0}.out .open{border:0;background:none;min-height:44px;padding:0;text-decoration:underline;text-underline-offset:5px;cursor:pointer;font-size:16px}
+.view{position:relative;overflow:hidden;background:var(--soft);border-radius:var(--r);box-shadow:0 0 0 1.5px var(--ink),0 30px 60px -34px rgb(0 0 0/.6)}#v-site{aspect-ratio:1440/1010}@media(min-width:901px){#v-site{aspect-ratio:auto}}.view iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:var(--bg)}
+.view.hit{animation:hit .5s cubic-bezier(.2,.8,.2,1)}@keyframes hit{0%{transform:scale(.965)}100%{transform:none}}
+.side{display:grid;gap:18px}
+#rd{background:#fff;color:#1f2328;height:100%;overflow:auto;font:16px/1.55 system-ui,sans-serif}#rd img{display:block;width:100%}#rd h3{font-size:25px;line-height:1.2;margin:18px 22px 6px}#rd h4{font-size:18px;margin:18px 22px 6px;padding-bottom:5px;border-bottom:1px solid #d1d9e0}#rd p,#rd ul{margin:0 22px 10px}#rd ul{padding-left:20px}#rd pre{margin:0 22px 12px;padding:12px 14px;background:#f1f3f5;border-radius:6px;overflow-x:auto;font:14px/1.5 ui-monospace,Menlo,monospace}
+@media(max-width:900px){.stage>*,.stage>:first-child,.stage>.side{grid-column:1/-1}}@media(min-width:561px) and (max-width:900px){.stage>.out:not(:first-child){grid-column:span 3}.side{grid-template-columns:1fr 1fr}}
+</style>
+<main class="stage w">
+<section class="out"><div><h2>Website</h2><button class="open" data-o="site">Open full size</button></div><div class="view" id="v-site"></div></section>
+<div class="side">
+<section class="out"><div><h2>Dashboard</h2><button class="open" data-o="dashboard">Open full size</button></div><div class="view" id="v-dashboard" style="aspect-ratio:1440/960"></div></section>
+<section class="out"><div><h2>GitHub README</h2><button class="open" data-o="readme">Open full size</button></div><div class="view" id="v-readme" style="aspect-ratio:1440/900"><div id="rd" tabindex="0" aria-label="README preview"></div></div></section>
+</div>
+<section class="out"><div><h2>Working app</h2><button class="open" data-o="app">Open full size</button></div><div class="view" id="v-app" style="aspect-ratio:1440/960"></div></section>
+<section class="out"><div><h2>Document</h2><button class="open" data-o="doc">Open full size</button></div><div class="view" id="v-doc" style="aspect-ratio:1440/960"></div></section>
+<section class="out"><div><h2>Physics game</h2><button class="open" data-o="game">Play full size</button></div><div class="view" id="v-game" style="aspect-ratio:1440/960"></div></section>
+</main>
+
+<style>
+.take{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:26px 0}.take p{flex-basis:100%;font-size:16px;color:var(--mut)}
+.proof{margin-top:clamp(48px,6vw,92px);padding-block:clamp(40px,5vw,76px);background:var(--field);color:var(--on);transition:background-color .5s ease-out,color .5s ease-out;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px 5vw}
+.proof h2{font-size:clamp(calc(30px*var(--ds)),calc(3.3vw*var(--ds)),calc(54px*var(--ds)))}.proof dl{display:grid;gap:18px;margin-top:30px}.proof dt{font-size:16px}.proof dd{height:34px;display:flex;align-items:center;gap:12px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.proof dd i{height:100%;background:currentColor;min-width:3px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.proof pre{margin:0;max-height:430px;overflow:auto;padding:18px 20px;border:1.5px solid currentColor;border-radius:var(--r);font:14px/1.6 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.proof small{display:block;margin-top:20px;font-size:15px;max-width:34em}
+.con{padding-block:clamp(48px,6vw,92px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px 5vw}.con h2{font-size:clamp(calc(28px*var(--ds)),calc(3vw*var(--ds)),calc(48px*var(--ds)))}.con p{max-width:34em;margin-top:16px}.code{display:grid;gap:10px;justify-items:start}.code pre{width:100%;margin:0;padding:18px 20px;overflow-x:auto;background:var(--soft);border-radius:var(--r);font:15px/1.6 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:var(--bg);color:var(--ink)}dialog[open]{display:flex;flex-direction:column}.bar{display:flex;gap:8px;align-items:center;padding:8px 14px;border-bottom:1.5px solid var(--ink)}.bar strong{margin-right:auto;font-size:17px}.bar .btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.full{flex:1;position:relative;display:grid;justify-items:center;background:var(--soft)}.full iframe{border:0;width:100%;height:100%;background:var(--bg)}
+@media(max-width:560px){.view{aspect-ratio:4/5!important}.proof dd i{max-width:46%}}@media(max-width:860px){.proof,.con{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="take w"><button class="btn" id="zip" hidden>Download all files</button><button class="btn line" id="csvb">Use my own CSV</button><input type="file" id="csv" accept=".csv,text/csv" hidden><p id="note"></p></section>
+<section class="proof w"><div><h2>The model writes words. The tool does the rest.</h2><dl><div><dt>The words for this brand</dt><dd><i id="b1"></i><span id="n1"></span></dd></div><div><dt>What the tool built from it</dt><dd><i id="b2"></i><span id="n2"></span></dd></div></dl><small>Token counts are estimates at four characters each. The tool’s side counts the text of all six files, not the images.</small></div><pre id="json" tabindex="0" aria-label="The words behind this brand"></pre></section>
+<section class="con w" id="connect"><div><h2>Take this brand into Claude Code</h2><p>Install the Goldbeater plugin, then paste this in any project. Claude writes the words, and the tool makes files that match what you see here.</p></div><div class="code"><pre id="cmd"></pre><button class="btn" id="copy">Copy</button></div></section>
+<dialog id="dlg" aria-label="Full size preview"><div class="bar"><strong id="dt"></strong><button class="btn line" id="dw" aria-pressed="true">Desktop</button><button class="btn line" id="dp" aria-pressed="false">Phone</button><button class="btn line" id="dx">Close</button></div><div class="full" id="df"></div></dialog>
+<script type="module" src="studio.js"></script>
+</body>
+</html>
