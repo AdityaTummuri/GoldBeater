@@ -107,6 +107,7 @@ test('tablets keep columns for steps and prices, phones stack them', () => {
 });
 test('faults seen on screen stay fixed', () => {
   const rule = (h, sel) => [...h.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter((m) => m[1].trim().split(',').includes(sel)).map((m) => m[2]).join(';');
+  assert.match(rule(make('alloy', full), '.lead li .art'), /grid-area:1\/1\/2\/2;/, 'out of the flow, an open grid area reaches over the text to the end of the card');
   assert.match(rule(make('alloy', full), '.lead li .art'), /position:absolute/, 'a canvas in the flow makes the lead card taller each time it is measured');
   assert.match(rule(make('signal', { hero: full.hero, list: { title: 'Places', items: [{ title: 'A', price: '$1' }, { title: 'B', price: '$2' }] } }), '.l-stubs li'), /justify-content:flex-start/, 'ticket names start on one line');
   for (const art of [1, 2]) { const h = make('lagoon', { hero: full.hero }, 'Tally', { art }); if (h.includes('class="hero tower"')) assert.match(rule(h, '.tower .copy'), /order:3;align-self:auto/, 'on tablets the words start at the margin'); }

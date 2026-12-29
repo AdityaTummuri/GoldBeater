@@ -7,6 +7,7 @@ DIST = os.path.abspath(sys.argv[1]); O = os.path.join(os.path.abspath(sys.argv[2
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 S = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=DIST)); threading.Thread(target=S.serve_forever, daemon=True).start(); URL = f'http://localhost:{S.server_port}/'
+if os.environ.get('CI'): from playwright.sync_api import Page; wait = Page.wait_for_timeout; Page.wait_for_timeout = lambda g, ms: wait(g, ms * 3)  # no graphics card there
 fails = []
 def ok(c, name, info=''):
     print(('ok   ' if c else 'FAIL ') + name, '' if c else info)

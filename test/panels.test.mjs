@@ -90,5 +90,5 @@ test('dashboard: one style of decimals within a column, and no figure is rounded
   const list = (V, unit) => [...board({ breakdown: { title: 'x', unit, items: V.map((value, i) => ({ name: 'n' + i, value })) } }).matchAll(/<\/span><b>([^<]*)<\/b><i/g)].map((m) => m[1]); assert.deepEqual(list([12.46, 3, 2.75], ''), ['12.46', '3.00', '2.75']); assert.deepEqual(list([5, 3], ''), ['5', '3']); assert.deepEqual(list([1250000, 12500000], ''), ['1.25M', '12.50M']);
 });
 test('fades between the artwork and its ground carry fine grain, on screen only', () => {
-  for (const look of looks) { assert.match(css(board({}, look)), /\.ha::after\{[^}]*feTurbulence/); const c = css(paper(TWO, look)); assert.match(c, /\.ca::after\{[^}]*feTurbulence/); assert.doesNotMatch(c.split('@media print')[1], /feTurbulence/); }
+  for (const look of looks) { assert.match(css(board({}, look)), /\.ha::before\{[^}]*feTurbulence[\s\S]*?mask:linear-gradient\(90deg,#0000,#000 50%\)/, 'grain that starts at full strength draws an upright line through the header'); const c = css(paper(TWO, look)); assert.match(c, /\.ca::after\{[^}]*feTurbulence/); assert.doesNotMatch(c.split('@media print')[1], /feTurbulence/); }
 });

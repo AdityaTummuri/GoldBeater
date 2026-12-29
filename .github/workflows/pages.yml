@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [samples, languages, scenes, motion, studio]
+        part: [samples, languages, motion, studio, porcelain, oxblood, signal, lagoon, alloy, velvet]
     env:
       PART: ${{ matrix.part }}
     steps:
@@ -40,9 +40,9 @@ jobs:
             samples) node test/samples.mjs "$T"; photograph
               python3 tools/text-over-art.py "$T"/*/{index,app,dashboard,document}.html | tee shots/contrast.txt; if grep -v " OK$" shots/contrast.txt; then exit 1; fi ;;
             languages) node test/langs.mjs "$T"; rm -rf "$T"/{tables,odd-*,art-2}; rm -f "$T"/*.html; photograph ;;
-            scenes) python3 tools/scenes.py shots frames; python3 tools/scenes.py shots/second frames --second; python3 tools/scenes.py shots/manners manners ;;
             motion) python3 tools/motion.py shots transitions,open,scroll,buttons,safe,narrow,sound,audio ;;
             studio) node studio/build.mjs "$T"; python3 tools/studio.py "$T" shots | tee shots/studio.txt; if grep "^FAIL" shots/studio.txt; then exit 1; fi ;;
+            *) python3 tools/scenes.py shots frames --looks $PART --times 1; python3 tools/scenes.py shots/second frames --looks $PART --times 1 --second --sizes 1440x900,390x844 ;;
           esac
       - uses: actions/upload-artifact@v7
         if: always()
