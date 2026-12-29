@@ -36,7 +36,7 @@ These are the names `moves` stores and accepts.
 | `shape` | sharp soft round hairline slab cut leaf ticket double |
 | `texture` | none grain ledger dots columns pinstripe linen arcs |
 | `art` | letters flow survey blocks weave sunprint silk reeded contour liquid halftone overprint nap rings rays tiles bars storm stars embers waves |
-| `motion` | still rise slide rule settle unmask highlight roll drift |
+| `motion` | still rise slide rule settle unmask roll drift |
 | `flow` | story offer proof guide slow |
 | `nav` | bar split stack rail pill mast band ruled dock |
 | `hero` | split poster stage ledge corridor frame index figure billboard cover offset spine plaque proscenium |
