@@ -69,3 +69,38 @@ test('the eight looks each have their own type and words', () => {
   const all = Object.values(LOOKS); assert.equal(all.length, 8); for (const k of ['artC', 'glyph', 'say']) assert.equal(new Set(all.map((l) => l[k])).size, 8, k);
   const old = all.slice(0, 6).flatMap((l) => l.fits.split(' ')); assert.deepEqual([...LOOKS.orchard.fits.split(' '), ...LOOKS.velvet.fits.split(' ')].filter((w) => old.includes(w)), ['portfolio'], 'a word in two looks goes to the earlier one');
 });
+
+// ---- layouts that differ below the first screen
+const ALL = Object.entries(LOOKS).map(([id, l]) => ({ ...l, id })), make = (look, c, name = 'Tally', more) => { const b = { name, look, ...more }; return site(resolve(b), b, c); }, body = (h) => h.slice(h.indexOf('<body'));
+const full = {
+  hero: { title: 'Bread before six', cta: { label: 'See prices' } }, features: { title: 'What we do every single morning', items: [{ title: 'One', text: 'A' }, { title: 'Two', text: 'B' }, { title: 'Three', text: 'C' }] },
+  steps: { title: 'Steps', items: [{ title: 'Ask', text: 'a' }, { title: 'Wait', text: 'b' }, { title: 'Go', text: 'c' }] }, plans: { title: 'Prices', items: [{ name: 'A', price: '$1' }, { name: 'B', price: '$2', featured: true }, { name: 'C', price: '$3' }] },
+  faq: [{ q: 'Do you?', a: 'Yes.' }, { q: 'Can I?', a: 'Yes.' }], visit: { address: '1 High Street', hours: [{ days: 'Monday', time: '9 to 5' }] }, close: { title: 'Come in' },
+};
+test('each look has two first screens: the name picks one and art flips it', () => {
+  const cls = (h) => /class="hero ([\w ]+)"/.exec(h)[1], all = new Set();
+  for (const l of ALL) {
+    const seen = [1, 2].map((art) => cls(make(l.id, { hero: full.hero }, 'Tally', { art }))); assert.notEqual(seen[0], seen[1], l.id); seen.forEach((s) => all.add(s));
+    const names = new Set('Ada Bee Cid Dot Eli Fay Gus Hal'.split(' ').map((n) => cls(make(l.id, { hero: full.hero }, n)))); assert.equal(names.size, 2, `${l.id}: eight names should reach both`);
+  }
+  assert.equal(all.size, 2 * ALL.length);
+});
+test('questions, visit and footer differ from look to look', () => {
+  const of = (k) => new Set(ALL.map((l) => l[k])); assert.ok(of('foot').size >= 4); assert.ok(of('visit').size >= 4); assert.ok(of('faq').size >= 6);
+  for (const l of ALL) { const h = make(l.id, full); assert.match(h, /id="questions"/); assert.match(h, /id="visit"/); assert.match(h, /<footer/); }
+});
+test('the last button goes where the first one goes, in every look', () => {
+  for (const l of ALL) { const h = body(make(l.id, { hero: full.hero, plans: full.plans, close: full.close })), end = h.slice(h.indexOf('id="contact"')); assert.match(end, /<a class="b[^>]*href="#prices"/, l.id); }
+});
+test('the menu never says Details, and a short section title names itself', () => {
+  for (const l of ALL) {
+    assert.doesNotMatch(body(make(l.id, full)), />Details</, l.id);
+    assert.match(body(make(l.id, { ...full, features: { ...full.features, title: 'The night' } })), /href="#details">The night</, l.id);
+  }
+});
+test('tablets keep columns for steps and prices, phones stack them', () => {
+  for (const l of ALL) {
+    const h = make(l.id, full), at = (w, first) => { const i = h.indexOf(`@media(max-width:${w}px){${first}`); assert.ok(i > 0, l.id); return h.slice(i, h.indexOf('\n@media', i + 1)); };
+    assert.match(at(860, 'h1'), /\.steps ol\{grid-template-columns:repeat\(var\(--t\)/, l.id); assert.doesNotMatch(at(860, 'h1'), /\.pg\{grid-template-columns:minmax\(0,1fr\)/, l.id); assert.match(at(640, '.steps'), /\.steps ol,\.pg\{grid-template-columns:minmax\(0,1fr\)\}/, l.id);
+  }
+});

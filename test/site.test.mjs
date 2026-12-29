@@ -25,7 +25,7 @@ test('a button never leads to the section that holds it, or to nothing', () => {
   }
   const end = (c) => hrefs(part(build('alloy', c), 'id="contact"'));
   assert.deepEqual(end({ hero, close, visit: { address: 'x', email: 'a@b.co' } }), ['mailto:a@b.co']); assert.deepEqual(end({ hero, close, visit: { phone: '+1 (555) 01' } }), ['tel:+155501']);
-  assert.deepEqual(end({ hero, close, plans }), []); assert.deepEqual(end({ hero: { title: 'Hi', cta: { label: 'x', url: 'https://e.co' } }, plans }), ['https://e.co']);
+  assert.deepEqual(end({ hero, close, plans }), ['#prices'], 'the last button goes where the first one goes'); assert.deepEqual(end({ hero, close }), []); assert.deepEqual(end({ hero: { title: 'Hi', cta: { label: 'x', url: 'https://e.co' } }, plans }), ['https://e.co']);
   assert.deepEqual(hrefs(part(build('alloy', { hero, plans, visit: { address: 'x' } }), 'id="prices"')), ['#visit']);
 });
 test('two hero buttons go to two places, matched to their words', () => {
