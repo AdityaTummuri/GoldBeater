@@ -98,7 +98,7 @@ test('the phone menu works without script, and motion never hides words', () => 
 });
 test('one labelled sound switch in the footer, off until it is pressed, and none in a game', () => {
   for (const look of looks) {
-    const html = build(look, SAMPLES[look].site), foot = html.slice(html.indexOf('<footer')); assert.equal(html.split(' data-gm-sound ').length, 2, look); assert.match(foot, /<button class="gm-s" type="button" role="switch" aria-checked="false" data-gm-sound hidden>Sound<\/button><\/footer>/, look);
+    const html = build(look, SAMPLES[look].site), foot = html.slice(html.indexOf('<footer')); assert.equal(html.split(' data-gm-sound ').length, 2, look); assert.match(foot, /<button class="gm-s" type="button" role="switch" aria-checked="false" data-gm-sound hidden>Sound<\/button>(?:<\/div>)?<\/footer>/, look);
     assert.match(html, /@keyframes gm-set/); assert.doesNotMatch(html, /"bed":\[\]/, 'the same switch plays the quiet bed'); assert.doesNotMatch(html, /@keyframes (?:lift|rise|unroll|unveil)/, look); const g = game(resolve({ look }), { name: 'T' }, {}); assert.match(g, /@view-transition/); assert.doesNotMatch(g, /data-gm-sound/);
   }
 });

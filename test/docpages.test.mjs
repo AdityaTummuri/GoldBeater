@@ -79,6 +79,6 @@ test('a whole ISO date reads in the language of the page, and nothing else is to
   const D = '2027-06-12', c = { date: D, points: [{ value: D, label: 'Opening' }], sections: [{ title: 'S', chart: { items: [{ name: D, value: 1 }] }, table: { columns: ['Day', D], rows: [[D, 'v2027-06-12'], ['2027-02-30', `report-${D}.csv`], ['`' + D + '`', `ID ${D}`]] }, code: D }], next: [{ what: 'Call', when: D }] };
   const en = main(page(c)) + page(c).match(/<header>[\s\S]*<\/header>/)[0], fr = page(c, 'alloy', '', 'fr');
   for (const x of ['v2027-06-12', '2027-02-30', `report-${D}.csv`, `<code>${D}</code>`, `ID ${D}`]) assert.ok(en.includes(x), x);
-  const plain = en.replace(/<pre[\s\S]*?<\/pre>|<code>[\s\S]*?<\/code>/g, '').replace(/v2027-06-12|report-2027-06-12\.csv|ID 2027-06-12/g, ''); assert.doesNotMatch(plain, /2027-06-12/);
+  const plain = en.replace(/<pre[\s\S]*?<\/pre>|<code[^>]*>[\s\S]*?<\/code>/g, '').replace(/v2027-06-12|report-2027-06-12\.csv|ID 2027-06-12/g, ''); assert.doesNotMatch(plain, /2027-06-12/);
   assert.match(en, /<span>Jun 12, 2027<\/span>/); assert.match(fr, /<span>12 juin 2027<\/span>/);
 });

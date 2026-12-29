@@ -19,8 +19,8 @@ test('no rounded panel keeps its words closer than 20 px to its edge', () => {
     for (const rule of s.match(/[^{}]+\{[^{}]*border-radius:var\(--br\)[^{}]*\}/g) || []) assert.doesNotMatch(rule, /padding[^;}]*var\(--g\) - var\(--in\)/, `${look} ${rule}`);
   }
 });
-test('the sound switch under a footer panel stands on the text margin', () => {
-  const h = page('lagoon', FULL); assert.match(css(h), /footer \.gm-s\{margin-inline-start:calc\(var\(--g\) - var\(--in\)\)\}/);
+test('the sound switch of a footer panel stands inside the panel', () => {
+  const h = page('lagoon', FULL); assert.match(h, /data-gm-sound hidden>Sound<\/button><\/div><\/footer>/);
 });
 test('a short title keeps its phrase together without adding markup', () => {
   for (const look of Object.keys(LOOKS)) {

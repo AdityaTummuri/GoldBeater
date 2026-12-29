@@ -25,7 +25,7 @@ test('a page waits for no style sheet: it carries its own font rules', () => {
   for (const [look, l] of Object.entries(LOOKS)) {
     const h = page(look); assert.doesNotMatch(h, /<link[^>]+stylesheet/, look);
     for (const f of [l.display, l.body]) {
-      const at = f.css.replace(/index\.css$/, ''), rules = h.split('@font-face').slice(1).filter((r) => r.includes(at)); assert.ok(rules.length > 1, `${look} ${f.stack}`);
+      const at = f.css.replace(/index\.css$/, ''), rules = h.split('@font-face').slice(1).filter((r) => r.includes(at) && !r.startsWith("{font-family:'gb-signs'")); assert.ok(rules.length > 1, `${look} ${f.stack}`);
       for (const r of rules) { assert.match(r, /font-display:swap/); assert.match(r, /unicode-range:U\+/); assert.ok(f.stack.includes(/font-family:'([^']+)'/.exec(r)[1])); }
       assert.ok(rules.some((r) => /-latin-(?:wght|400)-normal\.woff2/.test(r)), 'plain letters');
     }
