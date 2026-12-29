@@ -1,6 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { call } from '../lib/tools.mjs';
 import { resolve, LOOKS } from '../lib/looks.mjs';
 import * as A from '../lib/app.mjs';
 import * as D from '../lib/doc.mjs';
@@ -32,9 +36,9 @@ test('doc text: fenced and inline code', () => {
   assert.match(main(page({ sections: [{ title: 'S', code: { lang: 'js', code: 'if (a < 1) {\n    b("x");\n}' } }] })), /if \(a &lt; 1\) \{\n {4}b\(&quot;x&quot;\);\n\}/);
 });
 test('doc text: single line breaks stay, wrapped prose does not', () => {
-  const h = main(page({ sections: [{ title: 'Pay', text: 'Account 12345678\nSort code 00-00-00\nReference INV-014' }] })); assert.match(h, /<p>Account 12345678<br>Sort code 00-00-00<br>Reference INV-014<\/p>/);
+  const h = main(page({ sections: [{ title: 'Pay', text: 'Account 12345678\nSort code 00-00-00\nReference INV-014' }] })); assert.match(h, /<p>Account 12345678\nSort code 00-00-00\nReference INV-014<\/p>/); assert.match(page({}), /main p,main li,footer\{white-space:pre-line\}/);
   const w = main(page({ sections: [{ title: 'W', text: 'This sentence was wrapped by an editor at a fixed column width and then\ncarries on over here.' }] })); assert.match(w, /width and then carries on/);
-  assert.match(main(page({ sections: [{ title: 'N', note: 'One\nTwo' }] })), /One<br>Two/);
+  assert.match(main(page({ sections: [{ title: 'N', note: 'One\nTwo' }] })), /One\nTwo/);
 });
 test('doc text: numbered lists, headings and links', () => {
   const h = main(page({ sections: [{ title: 'S', text: '### Steps\n1. One\n2. Two\n- Dot\n12. March was wet.\n[Guide](https://a.b/c?d=1&e=2) [bad](javascript:alert(1)) [bad2](data:text/html,x)' }] }));
@@ -97,4 +101,27 @@ test('app and doc: nothing a field holds can become markup or script', () => {
 });
 test('doc: the press cover art shows with a white, black or yellow brand colour', () => {
   for (const color of ['#ffffff', '#000000', '#ffff00', '#cf1020']) { const [a, b] = page({}, resolve({ look: 'press', color })).match(/data-c="([^"]+)"/)[1].split(','); assert.ok(contrast(a, b) >= 1.6, `${color}: ${a} ${b}`); }
+});
+// The same promises, kept through make(): the shaping and tidying steps run before the renderers.
+const made = (kind, content) => { const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gb-docapp-')), said = call('make', { dir, kind, content }); return { said, html: fs.readFileSync(path.join(dir, kind === 'doc' ? 'document.html' : 'app.html'), 'utf8') }; };
+test('through make: a chart gap is shown as no data, and code, breaks and their fields arrive', () => {
+  const { said, html } = made('doc', { title: 'T', sections: [{ title: 'A', chart: { title: 'C', unit: '$', items: [{ name: 'EU', value: '1.2M' }, { name: 'Gone', value: null }, { name: 'Dash', value: 'n/a' }] } }, { title: 'B', text: 'Run:\n\n```sh\npump --dsn "x" \'y\'\n```\nCheck `a "b"`.', code: '<div class="a">\n    "kept"\n</div>', note: 'One\nTwo' }, { title: 'P', text: 'Account 12345678\nSort code 00-00-00' }], footer: 'Mill Lane\nHarrow' }), h = main(html);
+  for (const n of ['Gone', 'Dash']) assert.match(h, new RegExp(`<div><span>${n}</span><p><b class="none"[^>]*>no data</b>`)); assert.match(h, /EU<\/span><p><i class="top"[^>]*\*1\.0000\)/);
+  assert.match(h, /<code>pump --dsn &quot;x&quot; &#39;y&#39;<\/code><\/pre>/); assert.match(h, /<code>a &quot;b&quot;<\/code>/); assert.match(h, /<code>&lt;div class=&quot;a&quot;&gt;\n {4}&quot;kept&quot;\n&lt;\/div&gt;<\/code>/);
+  assert.match(h, /Account 12345678\nSort code/); assert.match(h, /One\nTwo/); assert.match(body(html), /Mill Lane\nHarrow/); assert.doesNotMatch(said, /Not used|not shown/);
+  assert.match(main(made('doc', { title: 'T', sections: [{ code: 'only code' }] }).html), /<code>only code<\/code>/); assert.match(call('slots', { kind: 'doc' }), /"code"/);
+});
+test('through make: app amounts, unit, dates and statuses', () => {
+  const { said, html } = made('app', { item: 'client', fields: ['Who', { name: 'Owed', type: 'money' }, { name: 'Due', type: 'date' }, { name: 'Status', type: 'status', options: ['Paid', 'Overdue'] }], rows: [['a', '(50)', '31/05/2026', 'Overdue'], ['b', '1.234,56 €', 'May 31, 2026', 'Paid'], ['c', '', '', '']] }), s = seed(html);
+  assert.deepEqual(s.SEED.map((r) => r[1]), [-50, 1234.56, '']); assert.deepEqual(s.SEED.map((r) => r[2]), ['2026-05-31', '2026-05-31', '']); assert.equal(s.U, '€'); assert.doesNotMatch(said, /Not used/);
+});
+test('through make: hostile words in every new place stay words', () => {
+  for (const x of [X, '```' + X, '`' + X + '`', '[a](javascript:alert(1))', '<!--<script>', '\n```\n</code></pre>' + X]) {
+    const h = made('doc', { title: x, sections: [{ title: x, text: x, code: { lang: x, code: x }, note: x, chart: { unit: x, items: [{ name: x, value: x }] }, table: [[x, x]] }], next: [x], footer: x }).html; assert.equal((h.match(/<script/gi) || []).length, 1, x); assert.doesNotMatch(body(h), /<img|<!--|href="javascript/i, x);
+    const a = made('app', { title: x, item: x, unit: x, fields: [{ name: x }, { name: 'S', type: 'status', options: [x] }], rows: [[x, x]] }).html; assert.equal((a.match(/<script/gi) || []).length, 1, x); assert.doesNotMatch(body(a), /<img|<!--/i, x); new vm.Script(a.match(/<script>([\s\S]*)<\/script>/)[1]);
+  }
+});
+test('inline code opens only where code can start', () => {
+  const h = (text) => main(page({ sections: [{ title: 'S', text }] }));
+  for (const t of ['Run `x` now', '(`x`)', '\u4f7f\u7528`x`\u547d\u4ee4', 'the `x`s']) assert.match(h(t), /<code>x<\/code>/, t); for (const t of ['${a}`+b+`', 'word`x`']) assert.doesNotMatch(h(t), /<code>/, t);
 });
