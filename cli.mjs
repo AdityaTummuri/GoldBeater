@@ -1,20 +1,25 @@
 #!/usr/bin/env node
 // Command line: the same four tools without an agent.
-import fs from 'node:fs';
 import { call } from './lib/tools.mjs';
+import { decode, load, place, plainly } from './lib/files.mjs';
 
-const [cmd, ...rest] = process.argv.slice(2), a = { _: [] };
-for (let i = 0; i < rest.length; i++) { const m = rest[i].match(/^--([\w-]+)(?:=(.*))?$/); if (!m) a._.push(rest[i]); else a[m[1]] = m[2] ?? (rest[i + 1] && !rest[i + 1].startsWith('--') ? rest[++i] : true); }
+const [cmd, ...rest] = process.argv.slice(2), a = Object.create(null), files = [], FLAGS = ['fix', 'overwrite', 'help'];
+for (let i = 0; i < rest.length; i++) { const m = rest[i].match(/^--([\w-]+)(?:=([\s\S]*))?$/); if (!m) files.push(rest[i]); else a[m[1]] = m[2] ?? (!FLAGS.includes(m[1]) && rest[i + 1] !== undefined && !rest[i + 1].startsWith('--') ? rest[++i] : true); }
 const help = `goldbeater brand --name "Name" --what "What it is" [--look press] [--color #0a5] [--dir .]
 goldbeater slots site|dashboard|readme
 goldbeater make site|dashboard|readme|all [content.json] [--set '{"hero.title":"New"}'] [--overwrite] [--dir .]
-goldbeater check file [--fix] [--min 80]`;
+goldbeater check file... [--fix] [--min 80]`;
+const words = (k) => { if (a[k] === true) throw new Error(`--${k} needs a value.`); return a[k]; };
 try {
-  const dir = a.dir || '.'; let out;
-  if (cmd === 'brand') out = call('brand', { ...a, dir });
-  else if (cmd === 'slots') out = call('slots', { kind: a._[0] });
-  else if (cmd === 'make') out = call('make', { dir, kind: a._[0], ...(a._[1] && { content: fs.readFileSync(a._[1], 'utf8') }), ...(a.set && { set: a.set }), overwrite: !!a.overwrite });
-  else if (cmd === 'check') { out = call('check', { path: a._[0], fix: !!a.fix }); if (a.min && +out.match(/: (\d+)\/100/)[1] < +a.min) process.exitCode = 2; }
-  else out = help;
+  const dir = words('dir') || '.'; let out;
+  if (cmd === 'brand') { for (const k of ['name', 'what', 'look', 'color', 'art', 'allow']) words(k); out = call('brand', { ...a, dir }); }
+  else if (cmd === 'slots') out = call('slots', { kind: files[0] });
+  else if (cmd === 'make') {
+    let content; if (files[1]) { const raw = load(place(files[1], 'The content file'), files[1]); if (!raw) throw new Error(`Cannot find ${files[1]}.`); content = decode(raw, files[1]); if (!content.trim()) throw new Error(`${files[1]} is empty.`); }
+    out = call('make', { dir, kind: files[0], content, set: words('set'), overwrite: !!a.overwrite });
+  } else if (cmd === 'check') {
+    if (!files.length) throw new Error('Name at least one file to check.'); const min = a.min === undefined ? 0 : +words('min'); if (!Number.isFinite(min)) throw new Error('--min needs a number, such as 80.');
+    const done = files.map((f) => { try { const r = call('check', { path: f, fix: !!a.fix }); if (+r.match(/: (\d+)\/100/)[1] < min) process.exitCode ||= 2; return r; } catch (e) { process.exitCode = 1; return e.message; } }); out = done.join('\n\n');
+  } else { out = help; if (cmd && !['help', '--help', '-h'].includes(cmd)) { console.error(`There is no command called "${cmd}".`); process.exitCode = 1; } }
   console.log(out);
-} catch (e) { console.error(e.message); process.exitCode = 1; }
+} catch (e) { console.error(plainly(e)); process.exitCode = 1; }
