@@ -1,0 +1,35 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import { app, chip, late, tone } from '../lib/app.mjs';
+import { LOOKS, resolve } from '../lib/looks.mjs';
+import { contrast, rgb } from '../lib/color.mjs';
+
+const looks = Object.keys(LOOKS), ODD = ['', '#ffff00', '#000000', '#ffffff', '#cf1020', '#7a1fa2'], css = (h) => h.match(/<style>([\s\S]*?)<\/style>/)[1], vars = (h, n) => h.match(new RegExp(`--${n}:(#[0-9a-f]{6})`))[1];
+const page = (c, look = 'alloy', color = '') => app(resolve({ look, color }), { name: 'Test' }, c);
+
+// Runs the app's own script against a small stand-in for the browser and returns the elements it filled.
+function run(html) {
+  const ids = {}, el = (x = {}) => ({ dataset: {}, style: {}, classList: { toggle() {} }, innerHTML: '', textContent: '', value: '', className: '', contains: () => false, addEventListener() {}, setAttribute() {}, removeAttribute() {}, focus() {}, querySelector: () => el(), querySelectorAll: () => [], ...x });
+  const heads = [...html.matchAll(/<th role="columnheader" scope="col" data-i="(\d+)" class="([^"]*)"/g)].map(([, i, className]) => el({ dataset: { i }, className }));
+  const document = { getElementById: (i) => (ids[i] ??= el()), body: el(), documentElement: { lang: 'en', dir: '' }, querySelector: (s) => heads.find((h) => s === `#head th[data-i="${h.dataset.i}"]`) || null, querySelectorAll: (s) => (s === '#head th' ? heads : []) };
+  vm.runInNewContext(html.match(/<script>\n([\s\S]*?)\n<\/script>/)[1].replace(/\n\{const FX=[\s\S]*$/, ''), { document, localStorage: { getItem: () => null, setItem() {} }, matchMedia: () => ({ matches: false }), addEventListener() {}, innerWidth: 1440, Event: class {}, dispatchEvent() {} });
+  return ids;
+}
+const bills = (rows) => ({ title: 'Invoices', item: 'invoice', fields: [{ name: 'Client' }, { name: 'Status', type: 'status', options: ['Draft', 'Sent', 'Overdue', 'Paid'] }, { name: 'Amount', type: 'money' }, { name: 'Due', type: 'date' }], rows });
+
+test('app: late follows from the date, never on drafts, finished rows or dates it cannot read', () => {
+  for (const [due, s, want] of [['2026-01-01', 'Sent', true], ['2026-01-01', 'Draft', false], ['2026-01-01', 'Paid', false], ['2026-01-01', 'Sold', false], ['2027-01-01', 'Sent', false], ['', 'Sent', false], ['05/06/2020', 'Sent', false]]) assert.equal(late(due, s, '2026-06-01'), want, `${due} ${s}`);
+  const { list, figs } = run(page(bills([['A', 'Draft', 1, '2020-01-01'], ['B', 'Sent', 2, '2020-01-01'], ['C', 'Overdue', 4, '2020-01-01'], ['D', 'Paid', 8, '2020-01-01'], ['E', 'Sent', 16, '2999-01-01']])));
+  assert.equal(list.innerHTML.match(/class="late"/g).length, 2); assert.match(figs.innerHTML, /<dt>need attention, \$6<\/dt><dd>2</);
+});
+test('app: a sold thing is finished, a soldering job is not', () => { assert.equal(tone('Sold'), 'q'); assert.equal(tone('Sold to Mara'), 'q'); assert.equal(tone('Soldering'), 'r'); assert.equal(tone('Unsold'), 'r'); });
+test('app: new is filled, under way outlined, finished plain, problems strongest, in every look and colour', () => {
+  const O = ['Confirmed', 'New', 'Blocked', 'Done']; assert.deepEqual(O.map((o) => chip(o, O)), ['r', 'n', 's', 'q']); assert.deepEqual(['Asked', 'Confirmed'].map((o) => chip(o, ['Asked', 'Confirmed'])), ['n', 'r']);
+  assert.match(run(page(bills([['A', 'Draft', 1, '']]))).list.innerHTML, /pill t-n/);
+  for (const look of looks) for (const color of ODD) {
+    const h = page(bills([['A', 'Sent', 1, '']]), look, color), [fresh, hot] = ['fresh', 'hot'].map((n) => vars(h, n)), at = `${look} ${color} ${fresh} ${hot}`;
+    assert.ok(Math.hypot(...rgb(fresh).map((v, i) => v - rgb(hot)[i])) >= 60, at); assert.ok(contrast(fresh, vars(h, 'fresh-ink')) >= 4.5 && contrast(hot, vars(h, 'hot-ink')) >= 4.5, at);
+    assert.ok(contrast(fresh, vars(h, 'paper')) >= 2.4 && contrast(vars(h, 'quiet'), vars(h, 'paper')) >= 4.5, at);
+  }
+});
