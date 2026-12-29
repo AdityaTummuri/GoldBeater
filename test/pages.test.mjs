@@ -50,3 +50,7 @@ test('visit cards stand on the page margin where nothing else is inset', () => {
   assert.match(css(site('orchard', { ...FULL, visit: { address: 'x' } })), /section\.visit\{padding-inline:var\(--g\)\}/);
   assert.doesNotMatch(css(site('lagoon', { ...FULL, visit: { address: 'x' } })), /section\.visit\{/);
 });
+test('a translated page keeps the look\'s own rules, so its price signs stay readable', async () => {
+  const { tongue } = await import('../lib/words.mjs'), { resolve } = await import('../lib/looks.mjs'), own = resolve({ look: 'oxblood' }).css;
+  assert.match(own, /gb-signs/); for (const lang of ['de', 'nl', 'vi', 'el', 'ja']) assert.ok(tongue(resolve({ look: 'oxblood' }), lang).css.includes(own), lang);
+});
