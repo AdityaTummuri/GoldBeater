@@ -108,7 +108,7 @@ test('picks a fitting look', () => { for (const [w, l] of [['a wine bar', 'oxblo
 test('MCP server speaks the protocol', async () => {
   const p = spawn('node', [new URL('../server.mjs', import.meta.url).pathname]); let out = ''; p.stdout.on('data', (d) => (out += d)); const dir = tmp();
   for (const m of [{ id: 1, method: 'initialize', params: { protocolVersion: '2025-06-18' } }, { method: 'notifications/initialized' }, { id: 2, method: 'tools/list' }, { id: 3, method: 'tools/call', params: { name: 'make', arguments: { dir, kind: 'site', content: { hero: { title: 'Hi' } } } } }, { id: 4, method: 'tools/call', params: { name: 'make', arguments: { dir, kind: 'x' } } }, { id: 5, method: 'nope' }, { id: 6, method: 'ping', params: null }]) p.stdin.write(JSON.stringify({ jsonrpc: '2.0', ...m }) + '\n');
-  p.stdin.write('not json\n'); await new Promise((r) => setTimeout(r, 700)); p.kill(); const m = out.trim().split('\n').map((l) => JSON.parse(l)), by = (i) => m.find((x) => x.id === i);
+  p.stdin.write('not json\n'); const end = Date.now() + 30000; while (out.split('\n').length < 8 && Date.now() < end) await new Promise((r) => setTimeout(r, 20)); await new Promise((r) => setTimeout(r, 50)); p.kill(); const m = out.trim().split('\n').map((l) => JSON.parse(l)), by = (i) => m.find((x) => x.id === i);
   assert.equal(by(1).result.protocolVersion, '2025-06-18'); assert.equal(by(2).result.tools.length, 4); assert.match(by(3).result.content[0].text, /Made index.html/); assert.equal(by(4).result.isError, true); assert.equal(by(5).error.code, -32601); assert.equal(m.length, 7); assert.deepEqual(by(6).result, {});
   assert.ok(JSON.stringify(TOOLS).length / 4 < 900, 'tool list stays small');
 });
