@@ -1,5 +1,5 @@
 name: pages
-# Photographs every sample page in a real browser on GitHub's machines. Pictures and logs are kept as a download.
+# Photographs and tries every kind of page in a real browser on GitHub's machines. Pictures and logs are kept as a download.
 on:
   push:
     branches: [main]
@@ -13,6 +13,12 @@ jobs:
   look:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [samples, languages, scenes, motion, studio]
+    env:
+      PART: ${{ matrix.part }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -20,24 +26,27 @@ jobs:
           node-version: 22
       - run: sudo apt-get update -q && sudo apt-get install -yq fonts-noto-core fonts-noto-cjk
       - run: npm ci --prefix tools && pip install playwright pillow numpy
-      - run: node test/samples.mjs "$RUNNER_TEMP/samples" && node studio/build.mjs "$RUNNER_TEMP/studio"
-      - name: Pictures at three widths
+      - name: Look
         run: |
-          mkdir -p shots
-          for w in 1440 820 390; do
-            python3 tools/shot.py shots $w 900 full "$RUNNER_TEMP"/samples/*/{index,app,dashboard,document}.html
-            python3 tools/shot.py shots $w 900 view "$RUNNER_TEMP"/samples/*/game.html
-          done | tee shots/log.txt
-          if grep -E "overflow [1-9]|errors \[[^]]|MISSING" shots/log.txt; then exit 1; fi
-      - name: Contrast of text over artwork
-        if: always()
-        run: python3 tools/text-over-art.py "$RUNNER_TEMP"/samples/*/{index,dashboard,document}.html | tee shots/contrast.txt; if grep -v " OK$" shots/contrast.txt; then exit 1; fi
-      - name: Every studio control
-        if: always()
-        run: python3 tools/studio.py "$RUNNER_TEMP/studio" shots/studio | tee shots/studio.txt; if grep "^FAIL" shots/studio.txt; then exit 1; fi
+          mkdir -p shots; T="$RUNNER_TEMP/pages"
+          photograph() {
+            for w in 1440 820 390; do
+              python3 tools/shot.py shots $w 900 full "$T"/*/{index,app,dashboard,document}.html
+              python3 tools/shot.py shots $w 900 view "$T"/*/game.html
+            done | tee shots/log.txt
+            if grep -E "overflow [1-9]|errors \[[^]]|MISSING" shots/log.txt; then exit 1; fi
+          }
+          case $PART in
+            samples) node test/samples.mjs "$T"; photograph
+              python3 tools/text-over-art.py "$T"/*/{index,app,dashboard,document}.html | tee shots/contrast.txt; if grep -v " OK$" shots/contrast.txt; then exit 1; fi ;;
+            languages) node test/langs.mjs "$T"; rm -rf "$T"/{tables,odd-*,art-2}; rm -f "$T"/*.html; photograph ;;
+            scenes) python3 tools/scenes.py shots frames; python3 tools/scenes.py shots/second frames --second; python3 tools/scenes.py shots/manners manners ;;
+            motion) python3 tools/motion.py shots transitions,open,scroll,buttons,safe,narrow,sound,audio ;;
+            studio) node studio/build.mjs "$T"; python3 tools/studio.py "$T" shots | tee shots/studio.txt; if grep "^FAIL" shots/studio.txt; then exit 1; fi ;;
+          esac
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: pages
+          name: ${{ matrix.part }}
           path: shots
           retention-days: 7
