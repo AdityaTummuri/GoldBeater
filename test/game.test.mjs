@@ -135,3 +135,9 @@ test('a stone as dark as the ground gets an edge', () => {
 test('a framed picture leaves room around its lettering', () => {
   for (const [look, h] of [['velvet', 54], ['alloy', 46]]) { const p = open(page({ words: ['The gods'] }, { look })); assert.equal(p.G.shape(0).h, h, look); }
 });
+test('a title that names boats or bills draws them, in the looks that would not', () => {
+  for (const [look, title] of [['lagoon', 'Stack the kayaks'], ['alloy', 'Stack the invoices']]) {
+    const of = (t) => draw(page({ title: t, words: ['Paid'] }, { look }), 'Paid').text;
+    assert.notEqual(of(title), of('Stack the pieces'), look); assert.equal(of('Stack the plates'), of('Stack the pieces'), look);
+  }
+});

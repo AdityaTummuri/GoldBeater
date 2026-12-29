@@ -7,7 +7,7 @@ import vm from 'node:vm';
 import { call } from '../lib/tools.mjs';
 import { fromCsv, parseCsv, dashboard, fmt } from '../lib/dashboard.mjs';
 import { LOOKS, resolve, workLook } from '../lib/looks.mjs';
-import { contrast, hex } from '../lib/color.mjs';
+import { contrast, ensure, hex } from '../lib/color.mjs';
 
 const from = (text, c = {}) => fromCsv({ csv: 'dir/a.csv', ...c }, text);
 const total = (d) => d.series.lines[0].values, page = (c, look = 'alloy', color = '') => dashboard(resolve({ look, color }), { name: 'Test' }, { title: 'T', ...c });
@@ -181,4 +181,28 @@ test('the reply says when refunds are in the totals', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gb-')); fs.writeFileSync(path.join(dir, 's.csv'), 'date,status,amount\n2026-01-05,Paid,10\n2026-02-05,Refunded,20\n2026-02-06,Paid,20\n');
   assert.match(call('make', { dir, kind: 'dashboard', content: { csv: 's.csv', unit: '$' } }), /Confirm[\s\S]*still include 1 Refunded \(\$20\)/);
   assert.match(call('slots', { kind: 'dashboard' }), /rows cannot be filtered/);
+});
+
+// Faults from the design review of 30 December
+const GROUPS = 'date,g,v\n2026-09-05,a,19\n2026-09-05,b,9\n2026-10-05,a,11\n';
+test('gridlines of a full-width chart stop at the page margin', () => {
+  const { svg } = draw(page({ series: { labels: ['a', 'b'], lines: [{ name: 'x', values: [1, 2] }] } }, 'velvet'), 1440), xs = [...svg.matchAll(/<line x1="([\d.]+)" x2="([\d.]+)"/g)];
+  assert.ok(xs.length); for (const [, a, b] of xs) assert.ok(+a >= 20 && +b <= 1420, `${a} ${b}`);
+});
+test('a strip that a shared scale would press flat gets its own', () => {
+  const lines = [{ name: 'Total', values: [200, 260, 200] }, { name: 'dips', values: [4, 12, 4] }, { name: 'near', values: [11, 12, 10] }, { name: 'rest', values: [10, 90, 10] }];
+  const { svg } = draw(page({ series: { labels: ['a', 'b', 'c'], lines } }), 800), ticks = [...svg.matchAll(/<text x="[^"]*" y="[^"]*" text-anchor="(?:start|end)">([^<]*)</g)].map((m) => m[1]);
+  assert.ok(ticks.includes('12') && ticks.includes('90'), String(ticks));
+});
+test('the stock hues come in only after the brand colours', () => {
+  const h = page({ series: { labels: ['a', 'b'], lines: [{ name: 'x', values: [1, 2] }] } }, 'velvet'), l = workLook(resolve({ look: 'velvet' })), stock = ['#c2410c', '#0e7490', '#be185d', '#4d7c0f', '#1d4ed8', '#a16207', '#7e22ce', '#e8a33d', '#5eb8d6', '#f08fb0'].map((x) => ensure(x, l.bg, 4.5));
+  const s = [1, 2, 3, 4, 5].map((i) => h.match(new RegExp(`--series-${i}:(#[0-9a-f]{6})`))[1]); assert.ok(s.filter((x) => stock.includes(x)).length <= 1, String(s));
+});
+test('a sparkline that is mostly lone points stands on a baseline', () => {
+  const h = page({ table: { columns: ['g', 'v'], rows: [['gaps', 1], ['line', 2]], trends: [[5, null, 6, null, 5], [1, 2, 3, 4, 5]] } }), [a, b] = h.match(/<svg class="sp"[\s\S]*?<\/svg>/g);
+  assert.match(a, /class="z"/); assert.doesNotMatch(b, /class="z"/);
+});
+test('a group missing from the last period is named beside the change', () => {
+  const d = from(GROUPS); assert.equal(d.kpis[1].change, '-60.7% on Sep 2026 (b: no data)');
+  assert.doesNotMatch(from('date,g,v\n2026-09-05,a,19\n2026-10-05,a,11\n').kpis[1].change, /no data/);
 });
