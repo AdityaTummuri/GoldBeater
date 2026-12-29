@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [samples, languages, photos, motion, studio, porcelain, oxblood, signal, lagoon, alloy, velvet]
+        part: [samples, languages, photos, backdrops, motion, studio, porcelain, oxblood, signal, lagoon, alloy, velvet]
     env:
       PART: ${{ matrix.part }}
     steps:
@@ -41,6 +41,8 @@ jobs:
               python3 tools/text-over-art.py "$T"/*/{index,app,dashboard,document}.html | tee shots/contrast.txt; if grep -v " OK$" shots/contrast.txt; then exit 1; fi ;;
             languages) node test/langs.mjs "$T"; rm -rf "$T"/{tables,odd-*,art-2}; rm -f "$T"/*.html; photograph ;;
             photos) python3 tools/photos.py "$T"; photograph
+              python3 tools/text-over-art.py "$T"/*/index.html | tee shots/contrast.txt; if grep -v " OK$" shots/contrast.txt; then exit 1; fi ;;
+            backdrops) node tools/backdrops.mjs "$T"; photograph
               python3 tools/text-over-art.py "$T"/*/index.html | tee shots/contrast.txt; if grep -v " OK$" shots/contrast.txt; then exit 1; fi ;;
             motion) python3 tools/motion.py shots transitions,open,scroll,buttons,safe,narrow,sound,audio ;;
             studio) node studio/build.mjs "$T"; python3 tools/studio.py "$T" shots | tee shots/studio.txt; if grep "^FAIL" shots/studio.txt; then exit 1; fi ;;
