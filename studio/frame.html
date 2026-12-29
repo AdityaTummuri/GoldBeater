@@ -1,6 +1,22 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Preview</title></head>
-<body><script>
-addEventListener('message', (e) => { if (e.source !== parent || typeof e.data?.html !== 'string') return; document.open(); document.write(e.data.html); document.close(); }, { once: true });
-parent.postMessage({ frame: 'ready' }, '*');
-</script></body></html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- Shows one generated page. The studio opens this file in a sandbox without allow-same-origin, so whatever the page
+holds has no way to the studio, its storage or the network. Opened any other way, it shows nothing. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/matter-js@0.20.0/; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/; font-src https://cdn.jsdelivr.net/npm/; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Preview</title></head>
+<body><script>{
+  const up = (m) => parent.postMessage(m, '*');
+  const show = ({ html, y }) => {
+    document.open(); document.write(html); document.close(); // this clears old listeners, so the ones below come after
+    addEventListener('click', (e) => { const a = e.target.closest?.('a[href]'), u = a && a.getAttribute('href'); if (a && u[0] !== '#') { e.preventDefault(); up({ frame: 'link', url: u }); } }, true);
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && !e.defaultPrevented) up({ frame: 'esc' }); });
+    let t; addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => up({ frame: 'y', y: scrollY }), 80); }, { passive: true });
+    const done = () => { if (y) scrollTo({ top: y, behavior: 'instant' }); up({ frame: 'drawn' }); }; if (document.readyState === 'complete') done(); else addEventListener('load', done, { once: true });
+  };
+  if (self.origin === 'null' && parent !== self) {
+    // Generated pages keep records and scores in localStorage. Here they get a memory that ends with the preview.
+    const m = new Map(); try { Object.defineProperty(self, 'localStorage', { value: { getItem: (k) => m.get(String(k)) ?? null, setItem: (k, v) => void m.set(String(k), String(v)), removeItem: (k) => void m.delete(String(k)) } }); } catch {}
+    addEventListener('message', function once(e) { if (e.source !== parent || typeof e.data?.html !== 'string') return; removeEventListener('message', once); show({ html: e.data.html, y: +e.data.y || 0 }); });
+    up({ frame: 'ready' });
+  }
+}</script></body></html>
