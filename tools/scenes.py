@@ -66,7 +66,7 @@ def frames(b, a):
                 for i, t in enumerate(float(x) for x in a.times.split(',')):
                     if ok and look in SCENES:
                         g.evaluate(f'__until={round(t / 0.06)}')
-                        try: g.wait_for_function("__frames>=__until||!document.querySelector('canvas[data-on]')", timeout=90000)
+                        try: g.wait_for_function("__frames>=__until||!document.querySelector('canvas[data-on]')", polling=200, timeout=90000)  # not on animation frames: CLOCK holds those
                         except Exception: g.said.append('TIMED OUT ' + str(g.evaluate("[__frames,__until,document.hidden,document.querySelectorAll('canvas[data-on]').length]")))
                         ok = bool(g.query_selector('canvas[data-on]')); g.wait_for_timeout(120)
                     n = f'{a.out}/{look}-{tag}-{w}-{i}.png'; g.screenshot(path=n); shots.append(n)
