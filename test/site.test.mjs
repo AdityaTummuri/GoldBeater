@@ -1,6 +1,7 @@
 // Website renderer and living artwork.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import vm from 'node:vm';
 import { site } from '../lib/site.mjs';
 import { LOOKS, resolve, turn } from '../lib/looks.mjs';
@@ -52,4 +53,45 @@ test('brand-art starts when it is added late, and stops and frees its context wh
   b.off(c); b.on(c); await null; await null; assert.equal(b.log.lost, 0, 'a move is not a removal'); assert.equal(c.kids.length, 1);
   b.off(c); await null; await null; assert.equal(b.log.lost, 1); assert.equal(b.log.frames.size, 0, 'no frames left running');
   const d = b.log.draws; b.on(a); assert.ok(b.log.draws > d, 'it can come back'); assert.equal(b.log.contexts, 2);
+});
+test('every look names structure that exists, and no two looks share a page', () => {
+  const src = fs.readFileSync(new URL('../lib/site.mjs', import.meta.url), 'utf8'), block = (n) => src.slice(src.indexOf(`const ${n} = {`), src.indexOf('\n};', src.indexOf(`const ${n} = {`)));
+  for (const [set, key] of [['HEROES', 'hero'], ['FEATURES', 'features'], ['LISTS', 'list'], ['FAQS', 'faq'], ['ENDS', 'end'], ['NAVS', 'nav']]) for (const look of looks) assert.match(block(set), new RegExp(`\\n  (?:get )?${LOOKS[look][key]}(?::|\\()`), `${look} ${key}`);
+  for (const key of ['hero', 'features', 'list', 'end']) assert.equal(new Set(looks.map((k) => LOOKS[k][key])).size, looks.length, key);
+});
+test('the inverted section is readable in every look and colour, and its best plan stands out', () => {
+  for (const look of looks) for (const color of COLORS) {
+    const l = resolve({ look, color }), t = turn(l), at = `${look} ${color}`;
+    for (const [a, b] of [['ink', 'bg'], ['mut', 'bg'], ['link', 'bg'], ['on', 'field'], ['on-block', 'block']]) assert.ok(contrast(t[a], t[b]) >= 4.4, `${at} ${a} on ${b} ${contrast(t[a], t[b]).toFixed(2)}`);
+    assert.ok(contrast(t.block, t.bg) >= 2, `${at} best plan on its ground`); assert.ok(contrast(l.onBlock, l.block) >= 4.4, `${at} block`);
+  }
+  const plans = [{ name: 'A', price: '$1' }, { name: 'B', price: '$2', best: true }], html = (c) => build('oxblood', { hero: { title: 'x' }, ...c });
+  assert.match(html({ plans }), /class="plans band flip"/); assert.doesNotMatch(html({ plans, list: [{ name: 'a' }] }), /class="plans band flip"/);
+});
+test('a pale brand colour keeps the large areas and leaves buttons readable', () => {
+  const html = build('press', { hero: { title: 'x', cta: { label: 'Go', url: '#a' } }, quote: { text: 'q' } }, { color: '#ffff00' });
+  assert.match(html, /--block:#ffff00/); assert.match(html, /--field:#0a0a0a/);
+  for (const color of ['#000000', '#ffffff', '#ffff00', '#7a1fa2']) { const [a, b] = resolve({ look: 'press', color }).artC; assert.ok(contrast(a, b) >= 1.2, `halftone shows in ${color}`); }
+});
+test('thin pages, odd shapes and long pages all build', () => {
+  for (const look of looks) {
+    const bare = build(look, { hero: { title: 'Only a hero' } }); assert.doesNotMatch(bare, /id="contact"|class="menu"|<p><\/p>/, look);
+    const odd = build(look, { hero: { title: 'Odd' }, features: ['One', 2, null, { title: 'Three' }], steps: [null], list: [{ title: 'Empty', items: [] }, { title: 'A', items: ['x', { name: 'y', price: 3 }] }, { title: 'A', items: ['z'] }], plans: [null], faq: ['?'], visit: { hours: ['Mon'] }, close: { title: 'End' } });
+    assert.doesNotMatch(odd.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ''), /undefined|\bnull\b|\[object|NaN/, look); assert.doesNotMatch(odd, /NaN|undefined(?:px|vw|em)/); assert.match(odd, /id="a"[\s\S]*id="a-2"/);
+    const ids = [...odd.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]); assert.equal(new Set(ids).size, ids.length, `${look} ids`);
+    for (const t of ['守る庭を作る', 'حديقة الحي', 'Donaudampfschifffahrtsgesellschaft', '']) assert.match(build(look, { hero: { title: t } }), /--s:min\(\d+(?:\.\d+)?vw,\d+(?:\.\d+)?svh,\d+px\)/, `${look} ${t}`);
+  }
+});
+test('a headline is set larger when it is shorter, and always inside its column', () => {
+  const vw = (t) => +build('signal', { hero: { title: t } }).match(/--s:min\(([\d.]+)vw/)[1];
+  assert.ok(vw('Lights on') > vw('Forty kilometres after midnight')); assert.ok(vw('Forty kilometres after midnight') > vw('Everything the neighbourhood association needs to run its community garden'));
+});
+test('the phone menu works without script, and motion never hides words', () => {
+  for (const look of looks) {
+    const html = build(look, SAMPLES[look].site); assert.match(html, /<details class="menu"><summary>Menu<\/summary><nav aria-label="Menu">(<a href="#[\w-]+">)/);
+    const css = html.match(/<style>([\s\S]*?)<\/style>/)[1], frames = [...css.matchAll(/@keyframes [\w-]+\{(?:[^{}]*\{[^}]*\})+\}/g)].map((m) => m[0]);
+    for (const f of frames) assert.doesNotMatch(f, /opacity|visibility|display/, look); if (frames.length) assert.ok(css.indexOf('@keyframes') > css.indexOf('prefers-reduced-motion:no-preference'));
+    const mine = css.slice(css.indexOf('body{--g'), css.indexOf('@media (prefers-reduced-motion:reduce)')); assert.doesNotMatch(mine, /(?:margin|padding|border)-(?:left|right)|[;{](?:left|right):|text-align:(?:left|right)/, `${look} uses logical sides`);
+    assert.equal(check(html, 'html').found.filter((x) => x.sev).length, 0, look);
+  }
 });
