@@ -1,0 +1,44 @@
+{
+ "brief": "clocks",
+ "arm": "alone",
+ "repeat": 1,
+ "smoke": false,
+ "provider": "codex",
+ "asked": {
+  "model": "gpt-6.3-astra",
+  "effort": "medium"
+ },
+ "date": "2026-12-29",
+ "wallSeconds": 384.9,
+ "mostAtOnceHere": 3,
+ "exit": 0,
+ "timedOut": false,
+ "model": "gpt-6.3-astra",
+ "client": "Codex CLI",
+ "result": "success",
+ "turns": 1,
+ "costUSD": null,
+ "counted": "Codex usage from turn.completed. Its input figure includes cached tokens, which are split out here. output includes reasoning. File text is not counted apart, so content is null.",
+ "tokens": {
+  "input": 29428,
+  "cacheRead": 382267,
+  "cacheWrite": 0,
+  "output": 11775,
+  "session": 423470,
+  "thinking": 1027,
+  "content": null
+ },
+ "requests": null,
+ "tools": {
+  "command_execution": 15,
+  "exec": 24,
+  "view_image": 6
+ },
+ "filesMade": [
+  {
+   "file": "index.html",
+   "bytes": 1993306
+  }
+ ],
+ "startedBrowser": 6
+}

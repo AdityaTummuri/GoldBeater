@@ -1,0 +1,96 @@
+{
+ "brief": "boats",
+ "arm": "goldbeater",
+ "repeat": 1,
+ "smoke": false,
+ "provider": "claude",
+ "asked": {
+  "model": "opus",
+  "effort": "medium"
+ },
+ "date": "2026-12-29",
+ "wallSeconds": 199.4,
+ "mostAtOnceHere": 1,
+ "exit": null,
+ "timedOut": false,
+ "closedAfterEnd": true,
+ "model": "claude-opus-5-6",
+ "client": "Claude Code 2.1.358",
+ "result": "success",
+ "turns": 14,
+ "apiSeconds": 73.3,
+ "costUSD": 0.2951106,
+ "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+ "tokens": {
+  "input": 16,
+  "cacheRead": 159013,
+  "cacheWrite": 19643,
+  "output": 5305,
+  "session": 183977,
+  "thinking": 660,
+  "content": 2757,
+  "repliesAddUp": true
+ },
+ "contentCharacters": 4764,
+ "requests": 8,
+ "tools": {
+  "Bash": 4,
+  "mcp__goldbeater__make": 2,
+  "mcp__goldbeater__slots": 1,
+  "Grep": 4,
+  "mcp__goldbeater__check": 2
+ },
+ "startedBrowser": 0,
+ "loaded": {
+  "plugins": [
+   "goldbeater"
+  ],
+  "mcp": [
+   "goldbeater: connected"
+  ]
+ },
+ "noBrowserRule": true,
+ "newChromeCrashReports": 0,
+ "filesMade": [
+  {
+   "file": ".goldbeater/backup/23b691ad7e036fd9-dashboard.html",
+   "bytes": 32597
+  },
+  {
+   "file": ".goldbeater/backup/ab502c913dc33ad4-dashboard.json",
+   "bytes": 114
+  },
+  {
+   "file": ".goldbeater/dashboard.json",
+   "bytes": 1952
+  },
+  {
+   "file": ".goldbeater/made.json",
+   "bytes": 69
+  },
+  {
+   "file": ".goldbeater/site.json",
+   "bytes": 1846
+  },
+  {
+   "file": "DESIGN.md",
+   "bytes": 2071
+  },
+  {
+   "file": "dashboard.html",
+   "bytes": 30827
+  },
+  {
+   "file": "design.tokens.json",
+   "bytes": 2016
+  },
+  {
+   "file": "index.html",
+   "bytes": 52836
+  }
+ ],
+ "goldbeater": {
+  "load": "plugin",
+  "commit": "366c544"
+ }
+}

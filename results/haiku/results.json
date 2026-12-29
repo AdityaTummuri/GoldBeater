@@ -1,0 +1,8739 @@
+[
+ {
+  "label": "haiku",
+  "at": "haiku/alone/r1/wine",
+  "brief": "wine",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "haiku",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 74.8,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-haiku-5-5",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 6,
+  "apiSeconds": 68.6,
+  "costUSD": 0.01436307,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 6,
+   "cacheRead": 57007,
+   "cacheWrite": 24447,
+   "output": 17806,
+   "session": 99266,
+   "thinking": 4047,
+   "content": 11822,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 27500,
+  "requests": 3,
+  "tools": {
+   "Write": 2,
+   "Edit": 3
+  },
+  "filesMade": [
+   {
+    "file": "document.html",
+    "bytes": 11049
+   },
+   {
+    "file": "index.html",
+    "bytes": 15875
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 36,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 3
+ },
+ {
+  "label": "haiku",
+  "at": "haiku/alone/r1/boats",
+  "brief": "boats",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "haiku",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 132.8,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-haiku-5-5",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 19,
+  "apiSeconds": 112.5,
+  "costUSD": 0.025373620000000006,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 26,
+   "cacheRead": 389422,
+   "cacheWrite": 42939,
+   "output": 25778,
+   "session": 458165,
+   "thinking": 8024,
+   "content": 14268,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 31938,
+  "requests": 13,
+  "tools": {
+   "Bash": 8,
+   "Read": 2,
+   "Glob": 1,
+   "Skill": 1,
+   "Write": 5
+  },
+  "filesMade": [
+   {
+    "file": "dashboard.html",
+    "bytes": 16606
+   },
+   {
+    "file": "index.html",
+    "bytes": 13267
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 33,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 5
+ },
+ {
+  "label": "haiku",
+  "at": "haiku/alone/r1/dental",
+  "brief": "dental",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "haiku",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 117.3,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-haiku-5-5",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 15,
+  "apiSeconds": 103.2,
+  "costUSD": 0.021302869999999998,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 14,
+   "cacheRead": 204027,
+   "cacheWrite": 32751,
+   "output": 25422,
+   "session": 262214,
+   "thinking": 6809,
+   "content": 15132,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 35752,
+  "requests": 7,
+  "tools": {
+   "Bash": 2,
+   "Write": 2,
+   "Edit": 9,
+   "Grep": 1
+  },
+  "filesMade": [
+   {
+    "file": "app.html",
+    "bytes": 19761
+   },
+   {
+    "file": "index.html",
+    "bytes": 14907
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 25,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 1
+ },
+ {
+  "label": "haiku",
+  "at": "haiku/alone/r1/ledger",
+  "brief": "ledger",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "haiku",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 72.5,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-haiku-5-5",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 10,
+  "apiSeconds": 68.1,
+  "costUSD": 0.014111420000000001,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 14,
+   "cacheRead": 152922,
+   "cacheWrite": 23099,
+   "output": 15922,
+   "session": 191957,
+   "thinking": 3654,
+   "content": 10078,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 24476,
+  "requests": 7,
+  "tools": {
+   "Bash": 1,
+   "Glob": 1,
+   "Write": 2,
+   "Edit": 5
+  },
+  "filesMade": [
+   {
+    "file": "README.md",
+    "bytes": 2755
+   },
+   {
+    "file": "index.html",
+    "bytes": 21266
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 27,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 6
+ },
+ {
+  "label": "haiku",
+  "at": "haiku/alone/r1/race",
+  "brief": "race",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "haiku",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 170.5,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-haiku-5-5",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 10,
+  "apiSeconds": 166.4,
+  "costUSD": 0.03016208,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 18,
+   "cacheRead": 237638,
+   "cacheWrite": 44542,
+   "output": 37751,
+   "session": 319949,
+   "thinking": 18150,
+   "content": 16645,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 38612,
+  "requests": 9,
+  "tools": {
+   "Bash": 1,
+   "Glob": 1,
+   "Write": 3,
+   "Edit": 4
+  },
+  "filesMade": [
+   {
+    "file": "document.html",
+    "bytes": 9084
+   },
+   {
+    "file": "game.html",
+    "bytes": 16548
+   },
+   {
+    "file": "index.html",
+    "bytes": 12749
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 32,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "haiku",
+  "at": "haiku/alone/r1/perfume",
+  "brief": "perfume",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "haiku",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 129.2,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-haiku-5-5",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 6,
+  "apiSeconds": 121.7,
+  "costUSD": 0.023462200000000002,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 10,
+   "cacheRead": 138540,
+   "cacheWrite": 37929,
+   "output": 28980,
+   "session": 205459,
+   "thinking": 15619,
+   "content": 11357,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 24755,
+  "requests": 5,
+  "tools": {
+   "Bash": 2,
+   "Write": 1,
+   "Edit": 2
+  },
+  "filesMade": [
+   {
+    "file": "index.html",
+    "bytes": 24393
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 12,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 1
+ },
+ {
+  "label": "haiku",
+  "at": "haiku/alone/r1/clocks",
+  "brief": "clocks",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "haiku",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 241.4,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-haiku-5-5",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 3,
+  "apiSeconds": 240.1,
+  "costUSD": 0.04123385,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 6,
+   "cacheRead": 93295,
+   "cacheWrite": 62244,
+   "output": 55703,
+   "session": 211248,
+   "thinking": 35704,
+   "content": 18369,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 40110,
+  "requests": 3,
+  "tools": {
+   "Write": 1,
+   "Bash": 1
+  },
+  "filesMade": [
+   {
+    "file": "index.html",
+    "bytes": 39831
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 11,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 2
+ },
+ {
+  "label": "haiku",
+  "at": "haiku/alone/r2/wine",
+  "brief": "wine",
+  "arm": "alone",
+  "repeat": 2,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "haiku",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 64.5,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-haiku-5-5",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 8,
+  "apiSeconds": 62.1,
+  "costUSD": 0.013332610000000002,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 12,
+   "cacheRead": 118481,
+   "cacheWrite": 22008,
+   "output": 15490,
+   "session": 155991,
+   "thinking": 3510,
+   "content": 9981,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 23128,
+  "requests": 6,
+  "tools": {
+   "Glob": 1,
+   "Write": 2,
+   "Edit": 4
+  },
+  "filesMade": [
+   {
+    "file": "document.html",
+    "bytes": 8338
+   },
+   {
+    "file": "index.html",
+    "bytes": 14311
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 36,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 2
+ },
+ {
+  "label": "haiku",
+  "at": "haiku/alone/r2/boats",
+  "brief": "boats",
+  "arm": "alone",
+  "repeat": 2,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "haiku",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 212.5,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-haiku-5-5",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 19,
+  "apiSeconds": 187.7,
+  "costUSD": 0.04091737,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 24,
+   "cacheRead": 594637,
+   "cacheWrite": 66658,
+   "output": 43274,
+   "session": 704593,
+   "thinking": 24735,
+   "content": 14393,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 32864,
+  "requests": 12,
+  "tools": {
+   "Bash": 6,
+   "Skill": 1,
+   "Read": 3,
+   "Write": 2,
+   "Edit": 5
+  },
+  "filesMade": [
+   {
+    "file": "dashboard.html",
+    "bytes": 20673
+   },
+   {
+    "file": "index.html",
+    "bytes": 10957
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 33,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "haiku",
+  "at": "haiku/alone/r2/dental",
+  "brief": "dental",
+  "arm": "alone",
+  "repeat": 2,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "haiku",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 132.7,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-haiku-5-5",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 10,
+  "apiSeconds": 119.1,
+  "costUSD": 0.02478915,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 14,
+   "cacheRead": 188045,
+   "cacheWrite": 37459,
+   "output": 30831,
+   "session": 256349,
+   "thinking": 9097,
+   "content": 19017,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 47912,
+  "requests": 7,
+  "tools": {
+   "Bash": 3,
+   "Write": 2,
+   "Edit": 4
+  },
+  "filesMade": [
+   {
+    "file": "app.html",
+    "bytes": 27599
+   },
+   {
+    "file": "index.html",
+    "bytes": 18957
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 25,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 1
+ },
+ {
+  "label": "haiku",
+  "at": "haiku/alone/r2/ledger",
+  "brief": "ledger",
+  "arm": "alone",
+  "repeat": 2,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "haiku",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 99.2,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-haiku-5-5",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 13,
+  "apiSeconds": 84.4,
+  "costUSD": 0.0174294,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 16,
+   "cacheRead": 213580,
+   "cacheWrite": 27080,
+   "output": 19752,
+   "session": 260428,
+   "thinking": 6595,
+   "content": 10195,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 24818,
+  "requests": 8,
+  "tools": {
+   "Bash": 2,
+   "Write": 2,
+   "Edit": 8
+  },
+  "filesMade": [
+   {
+    "file": "README.md",
+    "bytes": 2279
+   },
+   {
+    "file": "index.html",
+    "bytes": 21877
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 27,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 2
+ },
+ {
+  "label": "haiku",
+  "at": "haiku/alone/r2/race",
+  "brief": "race",
+  "arm": "alone",
+  "repeat": 2,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "haiku",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 196,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-haiku-5-5",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 11,
+  "apiSeconds": 192.1,
+  "costUSD": 0.03410748,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 16,
+   "cacheRead": 192938,
+   "cacheWrite": 48740,
+   "output": 44857,
+   "session": 286551,
+   "thinking": 21043,
+   "content": 20098,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 45365,
+  "requests": 8,
+  "tools": {
+   "Bash": 1,
+   "Glob": 1,
+   "Write": 3,
+   "Edit": 5
+  },
+  "filesMade": [
+   {
+    "file": "document.html",
+    "bytes": 7505
+   },
+   {
+    "file": "game.html",
+    "bytes": 22735
+   },
+   {
+    "file": "index.html",
+    "bytes": 12391
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 32,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "haiku",
+  "at": "haiku/alone/r3/wine",
+  "brief": "wine",
+  "arm": "alone",
+  "repeat": 3,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "haiku",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 83.7,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-haiku-5-5",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 7,
+  "apiSeconds": 64.4,
+  "costUSD": 0.01352679,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 10,
+   "cacheRead": 94729,
+   "cacheWrite": 22725,
+   "output": 16067,
+   "session": 133531,
+   "thinking": 3972,
+   "content": 9971,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 23340,
+  "requests": 5,
+  "tools": {
+   "Bash": 1,
+   "Write": 2,
+   "Edit": 3
+  },
+  "filesMade": [
+   {
+    "file": "document.html",
+    "bytes": 8016
+   },
+   {
+    "file": "index.html",
+    "bytes": 14806
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 36,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "haiku",
+  "at": "haiku/alone/r3/boats",
+  "brief": "boats",
+  "arm": "alone",
+  "repeat": 3,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "haiku",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 126.9,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-haiku-5-5",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 19,
+  "apiSeconds": 102.3,
+  "costUSD": 0.02224368,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 16,
+   "cacheRead": 220328,
+   "cacheWrite": 35414,
+   "output": 25912,
+   "session": 281670,
+   "thinking": 7829,
+   "content": 13751,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 30669,
+  "requests": 8,
+  "tools": {
+   "Bash": 2,
+   "Skill": 1,
+   "Write": 2,
+   "Edit": 9,
+   "Grep": 3
+  },
+  "filesMade": [
+   {
+    "file": "dashboard.html",
+    "bytes": 16772
+   },
+   {
+    "file": "index.html",
+    "bytes": 12039
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 33,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "haiku",
+  "at": "haiku/alone/r3/dental",
+  "brief": "dental",
+  "arm": "alone",
+  "repeat": 3,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "haiku",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 101.2,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-haiku-5-5",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 7,
+  "apiSeconds": 84.9,
+  "costUSD": 0.0179138,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 10,
+   "cacheRead": 119200,
+   "cacheWrite": 28689,
+   "output": 21966,
+   "session": 169865,
+   "thinking": 6016,
+   "content": 13769,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 32703,
+  "requests": 5,
+  "tools": {
+   "Bash": 2,
+   "Write": 2,
+   "Edit": 2
+  },
+  "filesMade": [
+   {
+    "file": "app.html",
+    "bytes": 18396
+   },
+   {
+    "file": "index.html",
+    "bytes": 13615
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 25,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 2
+ },
+ {
+  "label": "haiku",
+  "at": "haiku/alone/r3/ledger",
+  "brief": "ledger",
+  "arm": "alone",
+  "repeat": 3,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "haiku",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 91.8,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-haiku-5-5",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 15,
+  "apiSeconds": 80.8,
+  "costUSD": 0.0170612,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 16,
+   "cacheRead": 203090,
+   "cacheWrite": 26886,
+   "output": 19303,
+   "session": 249295,
+   "thinking": 4320,
+   "content": 11402,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 28341,
+  "requests": 8,
+  "tools": {
+   "Bash": 2,
+   "Write": 2,
+   "Edit": 10
+  },
+  "filesMade": [
+   {
+    "file": "README.md",
+    "bytes": 3360
+   },
+   {
+    "file": "index.html",
+    "bytes": 23972
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 27,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 2
+ },
+ {
+  "label": "haiku",
+  "at": "haiku/alone/r3/race",
+  "brief": "race",
+  "arm": "alone",
+  "repeat": 3,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "haiku",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 163.9,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-haiku-5-5",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 9,
+  "apiSeconds": 161.4,
+  "costUSD": 0.03043151,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 18,
+   "cacheRead": 302931,
+   "cacheWrite": 44762,
+   "output": 36896,
+   "session": 384607,
+   "thinking": 16989,
+   "content": 17270,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 38928,
+  "requests": 9,
+  "tools": {
+   "Glob": 1,
+   "Write": 3,
+   "Edit": 1,
+   "Bash": 2,
+   "Read": 1
+  },
+  "filesMade": [
+   {
+    "file": "document.html",
+    "bytes": 7517
+   },
+   {
+    "file": "game.html",
+    "bytes": 16790
+   },
+   {
+    "file": "index.html",
+    "bytes": 13953
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 32,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "haiku",
+  "at": "haiku/goldbeater/r1/wine",
+  "brief": "wine",
+  "arm": "goldbeater",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "haiku",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 14.7,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-haiku-5-5",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 2,
+  "apiSeconds": 13.6,
+  "costUSD": 0.005787100000000001,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 4,
+   "cacheRead": 17730,
+   "cacheWrite": 20432,
+   "output": 3046,
+   "session": 41212,
+   "thinking": 1214,
+   "content": 1440,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 3052,
+  "requests": 2,
+  "tools": {
+   "mcp__goldbeater__make": 1
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/doc.json",
+    "bytes": 1876
+   },
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 68
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 1669
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2086
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 2006
+   },
+   {
+    "file": "document.html",
+    "bytes": 22733
+   },
+   {
+    "file": "index.html",
+    "bytes": 51187
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "89610e5"
+  },
+  "read": true,
+  "want": 36,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 1
+ },
+ {
+  "label": "haiku",
+  "at": "haiku/goldbeater/r1/boats",
+  "brief": "boats",
+  "arm": "goldbeater",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "haiku",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 18.8,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-haiku-5-5",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 3,
+  "apiSeconds": 17.6,
+  "costUSD": 0.00501971,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 6,
+   "cacheRead": 47401,
+   "cacheWrite": 13508,
+   "output": 3687,
+   "session": 64602,
+   "thinking": 2032,
+   "content": 1110,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 2209,
+  "requests": 3,
+  "tools": {
+   "Read": 1,
+   "mcp__goldbeater__make": 1
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/dashboard.json",
+    "bytes": 196
+   },
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 69
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 2307
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2113
+   },
+   {
+    "file": "dashboard.html",
+    "bytes": 32597
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 2016
+   },
+   {
+    "file": "index.html",
+    "bytes": 55294
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "89610e5"
+  },
+  "read": true,
+  "want": 33,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "haiku",
+  "at": "haiku/goldbeater/r1/dental",
+  "brief": "dental",
+  "arm": "goldbeater",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "haiku",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 18,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-haiku-5-5",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 2,
+  "apiSeconds": 16.7,
+  "costUSD": 0.00456775,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 4,
+   "cacheRead": 27445,
+   "cacheWrite": 11837,
+   "output": 3851,
+   "session": 43137,
+   "thinking": 2197,
+   "content": 1218,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 2392,
+  "requests": 2,
+  "tools": {
+   "mcp__goldbeater__make": 1
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/app.json",
+    "bytes": 1280
+   },
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 63
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 1771
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2114
+   },
+   {
+    "file": "app.html",
+    "bytes": 53049
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 1985
+   },
+   {
+    "file": "index.html",
+    "bytes": 51808
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "89610e5"
+  },
+  "read": true,
+  "want": 25,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 1
+ },
+ {
+  "label": "haiku",
+  "at": "haiku/goldbeater/r1/ledger",
+  "brief": "ledger",
+  "arm": "goldbeater",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "haiku",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 19.8,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-haiku-5-5",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 2,
+  "apiSeconds": 18.1,
+  "costUSD": 0.00474222,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 4,
+   "cacheRead": 27262,
+   "cacheWrite": 12006,
+   "output": 4136,
+   "session": 43408,
+   "thinking": 2055,
+   "content": 1684,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 4126,
+  "requests": 2,
+  "tools": {
+   "mcp__goldbeater__make": 1
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 153
+   },
+   {
+    "file": ".goldbeater/readme.json",
+    "bytes": 1685
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 2932
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2158
+   },
+   {
+    "file": "README.md",
+    "bytes": 1653
+   },
+   {
+    "file": "assets/banner-dark.svg",
+    "bytes": 22363
+   },
+   {
+    "file": "assets/banner-light.svg",
+    "bytes": 22363
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 2020
+   },
+   {
+    "file": "index.html",
+    "bytes": 54117
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "89610e5"
+  },
+  "read": true,
+  "want": 27,
+  "lost": [
+   "Small firms and bookkeepers"
+  ],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "haiku",
+  "at": "haiku/goldbeater/r1/race",
+  "brief": "race",
+  "arm": "goldbeater",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "haiku",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 27.8,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-haiku-5-5",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 2,
+  "apiSeconds": 26.6,
+  "costUSD": 0.0061195500000000005,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 4,
+   "cacheRead": 27225,
+   "cacheWrite": 13782,
+   "output": 6181,
+   "session": 47192,
+   "thinking": 3763,
+   "content": 1834,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 3878,
+  "requests": 2,
+  "tools": {
+   "mcp__goldbeater__make": 1
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/doc.json",
+    "bytes": 1972
+   },
+   {
+    "file": ".goldbeater/game.json",
+    "bytes": 168
+   },
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 99
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 2344
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2183
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 1995
+   },
+   {
+    "file": "document.html",
+    "bytes": 23709
+   },
+   {
+    "file": "game.html",
+    "bytes": 48437
+   },
+   {
+    "file": "index.html",
+    "bytes": 53128
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "89610e5"
+  },
+  "read": true,
+  "want": 32,
+  "lost": [
+   "Closed to bikes 9am to 2pm"
+  ],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "haiku",
+  "at": "haiku/goldbeater/r1/perfume",
+  "brief": "perfume",
+  "arm": "goldbeater",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "haiku",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 19.7,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-haiku-5-5",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 3,
+  "apiSeconds": 18.6,
+  "costUSD": 0.00461829,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 6,
+   "cacheRead": 47099,
+   "cacheWrite": 11406,
+   "output": 3731,
+   "session": 62242,
+   "thinking": 2258,
+   "content": 892,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 1766,
+  "requests": 3,
+  "tools": {
+   "mcp__goldbeater__make": 2
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 33
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 1453
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2253
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 2021
+   },
+   {
+    "file": "index.html",
+    "bytes": 60118
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "89610e5"
+  },
+  "read": true,
+  "want": 12,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "haiku",
+  "at": "haiku/goldbeater/r1/clocks",
+  "brief": "clocks",
+  "arm": "goldbeater",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "haiku",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 20.4,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-haiku-5-5",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 3,
+  "apiSeconds": 19.2,
+  "costUSD": 0.004764869999999999,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 6,
+   "cacheRead": 47397,
+   "cacheWrite": 11564,
+   "output": 3955,
+   "session": 62922,
+   "thinking": 2452,
+   "content": 892,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 1608,
+  "requests": 3,
+  "tools": {
+   "mcp__goldbeater__make": 2
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 33
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 1581
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2115
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 2021
+   },
+   {
+    "file": "index.html",
+    "bytes": 57786
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "89610e5"
+  },
+  "read": true,
+  "want": 11,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "haiku",
+  "at": "haiku/goldbeater/r2/wine",
+  "brief": "wine",
+  "arm": "goldbeater",
+  "repeat": 2,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "haiku",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 108.2,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-haiku-5-5",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 2,
+  "apiSeconds": 102.5,
+  "costUSD": 0.0048427999999999995,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 4,
+   "cacheRead": 28340,
+   "cacheWrite": 10835,
+   "output": 4784,
+   "session": 43963,
+   "thinking": 2435,
+   "content": 1838,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 3932,
+  "requests": 2,
+  "tools": {
+   "mcp__goldbeater__make": 1
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/doc.json",
+    "bytes": 1896
+   },
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 68
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 2743
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2087
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 2006
+   },
+   {
+    "file": "document.html",
+    "bytes": 22730
+   },
+   {
+    "file": "index.html",
+    "bytes": 53236
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "366c544"
+  },
+  "read": true,
+  "want": 36,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 1
+ },
+ {
+  "label": "haiku",
+  "at": "haiku/goldbeater/r2/boats",
+  "brief": "boats",
+  "arm": "goldbeater",
+  "repeat": 2,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "haiku",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 113.8,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-haiku-5-5",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 4,
+  "apiSeconds": 108,
+  "costUSD": 0.00472365,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 8,
+   "cacheRead": 65165,
+   "cacheWrite": 10836,
+   "output": 3808,
+   "session": 79817,
+   "thinking": 1999,
+   "content": 964,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 1893,
+  "requests": 4,
+  "tools": {
+   "Bash": 1,
+   "Read": 1,
+   "mcp__goldbeater__make": 1
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/dashboard.json",
+    "bytes": 196
+   },
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 69
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 1928
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2071
+   },
+   {
+    "file": "dashboard.html",
+    "bytes": 32597
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 2016
+   },
+   {
+    "file": "index.html",
+    "bytes": 52773
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "366c544"
+  },
+  "read": true,
+  "want": 33,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "haiku",
+  "at": "haiku/goldbeater/r2/dental",
+  "brief": "dental",
+  "arm": "goldbeater",
+  "repeat": 2,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "haiku",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 33.4,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-haiku-5-5",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 2,
+  "apiSeconds": 27.8,
+  "costUSD": 0.0044822,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 4,
+   "cacheRead": 28660,
+   "cacheWrite": 10721,
+   "output": 4102,
+   "session": 43487,
+   "thinking": 2383,
+   "content": 1272,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 2599,
+  "requests": 2,
+  "tools": {
+   "mcp__goldbeater__make": 1
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/app.json",
+    "bytes": 1280
+   },
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 63
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 1940
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2117
+   },
+   {
+    "file": "app.html",
+    "bytes": 53048
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 1985
+   },
+   {
+    "file": "index.html",
+    "bytes": 51941
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "366c544"
+  },
+  "read": true,
+  "want": 25,
+  "lost": [
+   "Dr Imogen Vale",
+   "Dr Tomas Reyes",
+   "Hygienist Bea Lindqvist"
+  ],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 1
+ },
+ {
+  "label": "haiku",
+  "at": "haiku/goldbeater/r2/ledger",
+  "brief": "ledger",
+  "arm": "goldbeater",
+  "repeat": 2,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "haiku",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 26,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-haiku-5-5",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 2,
+  "apiSeconds": 20.3,
+  "costUSD": 0.00467139,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 4,
+   "cacheRead": 28279,
+   "cacheWrite": 11056,
+   "output": 4354,
+   "session": 43693,
+   "thinking": 2109,
+   "content": 1782,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 4437,
+  "requests": 2,
+  "tools": {
+   "mcp__goldbeater__make": 1
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 153
+   },
+   {
+    "file": ".goldbeater/readme.json",
+    "bytes": 2053
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 2889
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2158
+   },
+   {
+    "file": "README.md",
+    "bytes": 1992
+   },
+   {
+    "file": "assets/banner-dark.svg",
+    "bytes": 22363
+   },
+   {
+    "file": "assets/banner-light.svg",
+    "bytes": 22363
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 2020
+   },
+   {
+    "file": "index.html",
+    "bytes": 54056
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "366c544"
+  },
+  "read": true,
+  "want": 27,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "haiku",
+  "at": "haiku/goldbeater/r2/race",
+  "brief": "race",
+  "arm": "goldbeater",
+  "repeat": 2,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "haiku",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 28.5,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-haiku-5-5",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 2,
+  "apiSeconds": 27.2,
+  "costUSD": 0.0052076399999999995,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 4,
+   "cacheRead": 28204,
+   "cacheWrite": 11816,
+   "output": 5124,
+   "session": 45148,
+   "thinking": 2878,
+   "content": 1801,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 3872,
+  "requests": 2,
+  "tools": {
+   "mcp__goldbeater__make": 1
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/doc.json",
+    "bytes": 1971
+   },
+   {
+    "file": ".goldbeater/game.json",
+    "bytes": 203
+   },
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 99
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 2342
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2191
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 1995
+   },
+   {
+    "file": "document.html",
+    "bytes": 23899
+   },
+   {
+    "file": "game.html",
+    "bytes": 48682
+   },
+   {
+    "file": "index.html",
+    "bytes": 53059
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "366c544"
+  },
+  "read": true,
+  "want": 32,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "haiku",
+  "at": "haiku/goldbeater/r3/wine",
+  "brief": "wine",
+  "arm": "goldbeater",
+  "repeat": 3,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "haiku",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 38.6,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-haiku-5-5",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 2,
+  "apiSeconds": 32.9,
+  "costUSD": 0.0045100800000000005,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 4,
+   "cacheRead": 28338,
+   "cacheWrite": 10749,
+   "output": 4153,
+   "session": 43244,
+   "thinking": 2416,
+   "content": 1320,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 2749,
+  "requests": 2,
+  "tools": {
+   "mcp__goldbeater__make": 1
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/doc.json",
+    "bytes": 1493
+   },
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 68
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 1814
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2054
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 2006
+   },
+   {
+    "file": "document.html",
+    "bytes": 22312
+   },
+   {
+    "file": "index.html",
+    "bytes": 51831
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "366c544"
+  },
+  "read": true,
+  "want": 36,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "haiku",
+  "at": "haiku/goldbeater/r3/boats",
+  "brief": "boats",
+  "arm": "goldbeater",
+  "repeat": 3,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "haiku",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 21.6,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-haiku-5-5",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 4,
+  "apiSeconds": 20.2,
+  "costUSD": 0.00480646,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 8,
+   "cacheRead": 66996,
+   "cacheWrite": 12166,
+   "output": 3405,
+   "session": 82575,
+   "thinking": 1540,
+   "content": 984,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 1937,
+  "requests": 4,
+  "tools": {
+   "Bash": 1,
+   "Read": 1,
+   "mcp__goldbeater__make": 1
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/dashboard.json",
+    "bytes": 114
+   },
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 69
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 2033
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2113
+   },
+   {
+    "file": "dashboard.html",
+    "bytes": 32597
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 2016
+   },
+   {
+    "file": "index.html",
+    "bytes": 53013
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "366c544"
+  },
+  "read": true,
+  "want": 33,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "haiku",
+  "at": "haiku/goldbeater/r3/dental",
+  "brief": "dental",
+  "arm": "goldbeater",
+  "repeat": 3,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "haiku",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 224.3,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-haiku-5-5",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 2,
+  "apiSeconds": 218.6,
+  "costUSD": 0.00331316,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 4,
+   "cacheRead": 31426,
+   "cacheWrite": 7130,
+   "output": 3145,
+   "session": 41705,
+   "thinking": 1467,
+   "content": 1280,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 2530,
+  "requests": 2,
+  "tools": {
+   "mcp__goldbeater__make": 1
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/app.json",
+    "bytes": 1297
+   },
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 63
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 1820
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2185
+   },
+   {
+    "file": "app.html",
+    "bytes": 53052
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 1985
+   },
+   {
+    "file": "index.html",
+    "bytes": 51858
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "366c544"
+  },
+  "read": true,
+  "want": 25,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 2
+ },
+ {
+  "label": "haiku",
+  "at": "haiku/goldbeater/r3/ledger",
+  "brief": "ledger",
+  "arm": "goldbeater",
+  "repeat": 3,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "haiku",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 34.2,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-haiku-5-5",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 2,
+  "apiSeconds": 29.8,
+  "costUSD": 0.004734459999999999,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 4,
+   "cacheRead": 28276,
+   "cacheWrite": 11129,
+   "output": 4451,
+   "session": 43860,
+   "thinking": 1951,
+   "content": 1990,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 5032,
+  "requests": 2,
+  "tools": {
+   "mcp__goldbeater__make": 1
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 153
+   },
+   {
+    "file": ".goldbeater/readme.json",
+    "bytes": 2002
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 3691
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2158
+   },
+   {
+    "file": "README.md",
+    "bytes": 1908
+   },
+   {
+    "file": "assets/banner-dark.svg",
+    "bytes": 25535
+   },
+   {
+    "file": "assets/banner-light.svg",
+    "bytes": 25535
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 2020
+   },
+   {
+    "file": "index.html",
+    "bytes": 54931
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "366c544"
+  },
+  "read": true,
+  "want": 27,
+  "lost": [
+   "Small firms and bookkeepers"
+  ],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "haiku",
+  "at": "haiku/goldbeater/r3/race",
+  "brief": "race",
+  "arm": "goldbeater",
+  "repeat": 3,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "haiku",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 31.3,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-haiku-5-5",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 2,
+  "apiSeconds": 29.4,
+  "costUSD": 0.00511387,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 4,
+   "cacheRead": 28197,
+   "cacheWrite": 11590,
+   "output": 5027,
+   "session": 44818,
+   "thinking": 2890,
+   "content": 1628,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 3473,
+  "requests": 2,
+  "tools": {
+   "mcp__goldbeater__make": 1
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/doc.json",
+    "bytes": 1864
+   },
+   {
+    "file": ".goldbeater/game.json",
+    "bytes": 180
+   },
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 99
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 2025
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2102
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 1995
+   },
+   {
+    "file": "document.html",
+    "bytes": 23827
+   },
+   {
+    "file": "game.html",
+    "bytes": 48659
+   },
+   {
+    "file": "index.html",
+    "bytes": 52572
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "366c544"
+  },
+  "read": true,
+  "want": 32,
+  "lost": [
+   "Water at the 5 km turn and finish",
+   "Flat towpath beside the canal"
+  ],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "agy-gemini-4-hydrogen-medium",
+  "at": "models/agy-gemini-4-hydrogen-medium/alone/r1/wine",
+  "brief": "wine",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "agy",
+  "asked": {
+   "model": "gemini-4-hydrogen-medium",
+   "effort": "default"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 293.7,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "gemini-4-hydrogen-medium",
+  "client": "Antigravity CLI",
+  "result": "success",
+  "turns": 1,
+  "costUSD": null,
+  "counted": "Antigravity usage from the final result event. input excludes cacheRead, output includes thinking. Cache writes are not reported, and file text is not in the log, so content is null.",
+  "tokens": {
+   "input": 84211,
+   "cacheRead": 669407,
+   "cacheWrite": null,
+   "output": 33541,
+   "session": 787159,
+   "thinking": 5979,
+   "content": null
+  },
+  "requests": 16,
+  "tools": {
+   "run_command": 9,
+   "write_file": 4,
+   "manage_task": 1,
+   "read_file": 7,
+   "edit_file": 4
+  },
+  "filesMade": [
+   {
+    "file": "document.html",
+    "bytes": 13183
+   },
+   {
+    "file": "index.html",
+    "bytes": 20214
+   }
+  ],
+  "startedBrowser": 5,
+  "read": true,
+  "want": 36,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 1
+ },
+ {
+  "label": "agy-gemini-4-hydrogen-medium",
+  "at": "models/agy-gemini-4-hydrogen-medium/alone/r1/boats",
+  "brief": "boats",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "agy",
+  "asked": {
+   "model": "gemini-4-hydrogen-medium",
+   "effort": "default"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 237.3,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "gemini-4-hydrogen-medium",
+  "client": "Antigravity CLI",
+  "result": "success",
+  "turns": 1,
+  "costUSD": null,
+  "counted": "Antigravity usage from the final result event. input excludes cacheRead, output includes thinking. Cache writes are not reported, and file text is not in the log, so content is null.",
+  "tokens": {
+   "input": 71884,
+   "cacheRead": 506641,
+   "cacheWrite": null,
+   "output": 32526,
+   "session": 611051,
+   "thinking": 4522,
+   "content": null
+  },
+  "requests": 14,
+  "tools": {
+   "run_command": 9,
+   "read_file": 5,
+   "write_file": 2
+  },
+  "filesMade": [
+   {
+    "file": "dashboard.html",
+    "bytes": 30879
+   },
+   {
+    "file": "index.html",
+    "bytes": 37039
+   }
+  ],
+  "startedBrowser": 1,
+  "read": true,
+  "want": 33,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 5
+ },
+ {
+  "label": "agy-gemini-4-hydrogen-medium",
+  "at": "models/agy-gemini-4-hydrogen-medium/alone/r1/dental",
+  "brief": "dental",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "agy",
+  "asked": {
+   "model": "gemini-4-hydrogen-medium",
+   "effort": "default"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 152.3,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "gemini-4-hydrogen-medium",
+  "client": "Antigravity CLI",
+  "result": "success",
+  "turns": 1,
+  "costUSD": null,
+  "counted": "Antigravity usage from the final result event. input excludes cacheRead, output includes thinking. Cache writes are not reported, and file text is not in the log, so content is null.",
+  "tokens": {
+   "input": 47396,
+   "cacheRead": 129981,
+   "cacheWrite": null,
+   "output": 25435,
+   "session": 202812,
+   "thinking": 4228,
+   "content": null
+  },
+  "requests": 6,
+  "tools": {
+   "run_command": 3,
+   "write_file": 3
+  },
+  "filesMade": [
+   {
+    "file": "app.html",
+    "bytes": 32078
+   },
+   {
+    "file": "index.html",
+    "bytes": 23423
+   },
+   {
+    "file": "styles.css",
+    "bytes": 6697
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 25,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 5
+ },
+ {
+  "label": "agy-gemini-4-hydrogen-medium",
+  "at": "models/agy-gemini-4-hydrogen-medium/alone/r1/ledger",
+  "brief": "ledger",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "agy",
+  "asked": {
+   "model": "gemini-4-hydrogen-medium",
+   "effort": "default"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 84.7,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "gemini-4-hydrogen-medium",
+  "client": "Antigravity CLI",
+  "result": "success",
+  "turns": 1,
+  "costUSD": null,
+  "counted": "Antigravity usage from the final result event. input excludes cacheRead, output includes thinking. Cache writes are not reported, and file text is not in the log, so content is null.",
+  "tokens": {
+   "input": 34756,
+   "cacheRead": 58796,
+   "cacheWrite": null,
+   "output": 14615,
+   "session": 108167,
+   "thinking": 2592,
+   "content": null
+  },
+  "requests": 4,
+  "tools": {
+   "run_command": 2,
+   "write_file": 2
+  },
+  "filesMade": [
+   {
+    "file": "README.md",
+    "bytes": 2766
+   },
+   {
+    "file": "index.html",
+    "bytes": 34117
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 27,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 6
+ },
+ {
+  "label": "agy-gemini-4-hydrogen-medium",
+  "at": "models/agy-gemini-4-hydrogen-medium/alone/r1/race",
+  "brief": "race",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "agy",
+  "asked": {
+   "model": "gemini-4-hydrogen-medium",
+   "effort": "default"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 143.6,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "gemini-4-hydrogen-medium",
+  "client": "Antigravity CLI",
+  "result": "success",
+  "turns": 1,
+  "costUSD": null,
+  "counted": "Antigravity usage from the final result event. input excludes cacheRead, output includes thinking. Cache writes are not reported, and file text is not in the log, so content is null.",
+  "tokens": {
+   "input": 70316,
+   "cacheRead": 175791,
+   "cacheWrite": null,
+   "output": 31952,
+   "session": 278059,
+   "thinking": 3882,
+   "content": null
+  },
+  "requests": 7,
+  "tools": {
+   "run_command": 2,
+   "update_steps": 5,
+   "write_file": 3
+  },
+  "filesMade": [
+   {
+    "file": "document.html",
+    "bytes": 16117
+   },
+   {
+    "file": "game.html",
+    "bytes": 23440
+   },
+   {
+    "file": "index.html",
+    "bytes": 37849
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 32,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 3
+ },
+ {
+  "label": "agy-gemini-4-hydrogen-medium",
+  "at": "models/agy-gemini-4-hydrogen-medium/alone/r1/perfume",
+  "brief": "perfume",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "agy",
+  "asked": {
+   "model": "gemini-4-hydrogen-medium",
+   "effort": "default"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 112.2,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "gemini-4-hydrogen-medium",
+  "client": "Antigravity CLI",
+  "result": "success",
+  "turns": 1,
+  "costUSD": null,
+  "counted": "Antigravity usage from the final result event. input excludes cacheRead, output includes thinking. Cache writes are not reported, and file text is not in the log, so content is null.",
+  "tokens": {
+   "input": 62703,
+   "cacheRead": 119103,
+   "cacheWrite": null,
+   "output": 22234,
+   "session": 204040,
+   "thinking": 3499,
+   "content": null
+  },
+  "requests": 6,
+  "tools": {
+   "run_command": 3,
+   "write_file": 1,
+   "edit_file": 1
+  },
+  "filesMade": [
+   {
+    "file": "index.html",
+    "bytes": 51567
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 12,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 6
+ },
+ {
+  "label": "agy-gemini-4-hydrogen-medium",
+  "at": "models/agy-gemini-4-hydrogen-medium/alone/r1/clocks",
+  "brief": "clocks",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "agy",
+  "asked": {
+   "model": "gemini-4-hydrogen-medium",
+   "effort": "default"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 137.3,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "gemini-4-hydrogen-medium",
+  "client": "Antigravity CLI",
+  "result": "success",
+  "turns": 1,
+  "costUSD": null,
+  "counted": "Antigravity usage from the final result event. input excludes cacheRead, output includes thinking. Cache writes are not reported, and file text is not in the log, so content is null.",
+  "tokens": {
+   "input": 63161,
+   "cacheRead": 89524,
+   "cacheWrite": null,
+   "output": 24963,
+   "session": 177648,
+   "thinking": 3342,
+   "content": null
+  },
+  "requests": 5,
+  "tools": {
+   "run_command": 3,
+   "write_file": 1
+  },
+  "filesMade": [
+   {
+    "file": "index.html",
+    "bytes": 61320
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 11,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 5
+ },
+ {
+  "label": "agy-gemini-4-hydrogen-medium",
+  "at": "models/agy-gemini-4-hydrogen-medium/goldbeater/r1/wine",
+  "brief": "wine",
+  "arm": "goldbeater",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "agy",
+  "asked": {
+   "model": "gemini-4-hydrogen-medium",
+   "effort": "default"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 32.1,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "gemini-4-hydrogen-medium",
+  "client": "Antigravity CLI",
+  "result": "success",
+  "turns": 1,
+  "costUSD": null,
+  "counted": "Antigravity usage from the final result event. input excludes cacheRead, output includes thinking. Cache writes are not reported, and file text is not in the log, so content is null.",
+  "tokens": {
+   "input": 22484,
+   "cacheRead": 34348,
+   "cacheWrite": null,
+   "output": 4663,
+   "session": 61495,
+   "thinking": 2658,
+   "content": null
+  },
+  "requests": 3,
+  "tools": {
+   "read_file": 5,
+   "run_command": 1,
+   "call_mcp_tool": 1
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/doc.json",
+    "bytes": 2167
+   },
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 68
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 2359
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2050
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 2006
+   },
+   {
+    "file": "document.html",
+    "bytes": 23050
+   },
+   {
+    "file": "index.html",
+    "bytes": 52439
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "89610e5"
+  },
+  "read": true,
+  "want": 36,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "agy-gemini-4-hydrogen-medium",
+  "at": "models/agy-gemini-4-hydrogen-medium/goldbeater/r1/boats",
+  "brief": "boats",
+  "arm": "goldbeater",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "agy",
+  "asked": {
+   "model": "gemini-4-hydrogen-medium",
+   "effort": "default"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 26.3,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "gemini-4-hydrogen-medium",
+  "client": "Antigravity CLI",
+  "result": "success",
+  "turns": 1,
+  "costUSD": null,
+  "counted": "Antigravity usage from the final result event. input excludes cacheRead, output includes thinking. Cache writes are not reported, and file text is not in the log, so content is null.",
+  "tokens": {
+   "input": 21504,
+   "cacheRead": 35439,
+   "cacheWrite": null,
+   "output": 3526,
+   "session": 60469,
+   "thinking": 2056,
+   "content": null
+  },
+  "requests": 3,
+  "tools": {
+   "read_file": 5,
+   "run_command": 1,
+   "call_mcp_tool": 1
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/dashboard.json",
+    "bytes": 114
+   },
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 69
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 2272
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2088
+   },
+   {
+    "file": "dashboard.html",
+    "bytes": 32597
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 2016
+   },
+   {
+    "file": "index.html",
+    "bytes": 53064
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "89610e5"
+  },
+  "read": true,
+  "want": 33,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 1
+ },
+ {
+  "label": "agy-gemini-4-hydrogen-medium",
+  "at": "models/agy-gemini-4-hydrogen-medium/goldbeater/r1/dental",
+  "brief": "dental",
+  "arm": "goldbeater",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "agy",
+  "asked": {
+   "model": "gemini-4-hydrogen-medium",
+   "effort": "default"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 30.8,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "gemini-4-hydrogen-medium",
+  "client": "Antigravity CLI",
+  "result": "success",
+  "turns": 1,
+  "costUSD": null,
+  "counted": "Antigravity usage from the final result event. input excludes cacheRead, output includes thinking. Cache writes are not reported, and file text is not in the log, so content is null.",
+  "tokens": {
+   "input": 22711,
+   "cacheRead": 34500,
+   "cacheWrite": null,
+   "output": 4478,
+   "session": 61689,
+   "thinking": 2628,
+   "content": null
+  },
+  "requests": 3,
+  "tools": {
+   "read_file": 5,
+   "run_command": 1,
+   "call_mcp_tool": 1
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/app.json",
+    "bytes": 1290
+   },
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 63
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 1851
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2045
+   },
+   {
+    "file": "app.html",
+    "bytes": 53035
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 1985
+   },
+   {
+    "file": "index.html",
+    "bytes": 51861
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "89610e5"
+  },
+  "read": true,
+  "want": 25,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 1
+ },
+ {
+  "label": "agy-gemini-4-hydrogen-medium",
+  "at": "models/agy-gemini-4-hydrogen-medium/goldbeater/r1/ledger",
+  "brief": "ledger",
+  "arm": "goldbeater",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "agy",
+  "asked": {
+   "model": "gemini-4-hydrogen-medium",
+   "effort": "default"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 32.5,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "gemini-4-hydrogen-medium",
+  "client": "Antigravity CLI",
+  "result": "success",
+  "turns": 1,
+  "costUSD": null,
+  "counted": "Antigravity usage from the final result event. input excludes cacheRead, output includes thinking. Cache writes are not reported, and file text is not in the log, so content is null.",
+  "tokens": {
+   "input": 22836,
+   "cacheRead": 34306,
+   "cacheWrite": null,
+   "output": 4960,
+   "session": 62102,
+   "thinking": 2714,
+   "content": null
+  },
+  "requests": 3,
+  "tools": {
+   "read_file": 5,
+   "run_command": 1,
+   "call_mcp_tool": 1
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 153
+   },
+   {
+    "file": ".goldbeater/readme.json",
+    "bytes": 2307
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 3719
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2120
+   },
+   {
+    "file": "README.md",
+    "bytes": 2214
+   },
+   {
+    "file": "assets/banner-dark.svg",
+    "bytes": 25331
+   },
+   {
+    "file": "assets/banner-light.svg",
+    "bytes": 25331
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 2020
+   },
+   {
+    "file": "index.html",
+    "bytes": 54908
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "78d11da"
+  },
+  "read": true,
+  "want": 27,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 1
+ },
+ {
+  "label": "agy-gemini-4-hydrogen-medium",
+  "at": "models/agy-gemini-4-hydrogen-medium/goldbeater/r1/race",
+  "brief": "race",
+  "arm": "goldbeater",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "agy",
+  "asked": {
+   "model": "gemini-4-hydrogen-medium",
+   "effort": "default"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 30.1,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "gemini-4-hydrogen-medium",
+  "client": "Antigravity CLI",
+  "result": "success",
+  "turns": 1,
+  "costUSD": null,
+  "counted": "Antigravity usage from the final result event. input excludes cacheRead, output includes thinking. Cache writes are not reported, and file text is not in the log, so content is null.",
+  "tokens": {
+   "input": 22808,
+   "cacheRead": 34383,
+   "cacheWrite": null,
+   "output": 4855,
+   "session": 62046,
+   "thinking": 2770,
+   "content": null
+  },
+  "requests": 3,
+  "tools": {
+   "read_file": 5,
+   "run_command": 1,
+   "call_mcp_tool": 1
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/doc.json",
+    "bytes": 1998
+   },
+   {
+    "file": ".goldbeater/game.json",
+    "bytes": 231
+   },
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 99
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 2329
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2107
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 1995
+   },
+   {
+    "file": "document.html",
+    "bytes": 23641
+   },
+   {
+    "file": "game.html",
+    "bytes": 48501
+   },
+   {
+    "file": "index.html",
+    "bytes": 52357
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "78d11da"
+  },
+  "read": true,
+  "want": 32,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "agy-gemini-4-hydrogen-medium",
+  "at": "models/agy-gemini-4-hydrogen-medium/goldbeater/r1/perfume",
+  "brief": "perfume",
+  "arm": "goldbeater",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "agy",
+  "asked": {
+   "model": "gemini-4-hydrogen-medium",
+   "effort": "default"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 24.8,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "gemini-4-hydrogen-medium",
+  "client": "Antigravity CLI",
+  "result": "success",
+  "turns": 1,
+  "costUSD": null,
+  "counted": "Antigravity usage from the final result event. input excludes cacheRead, output includes thinking. Cache writes are not reported, and file text is not in the log, so content is null.",
+  "tokens": {
+   "input": 21187,
+   "cacheRead": 33077,
+   "cacheWrite": null,
+   "output": 2425,
+   "session": 56689,
+   "thinking": 1520,
+   "content": null
+  },
+  "requests": 3,
+  "tools": {
+   "read_file": 5,
+   "run_command": 1,
+   "call_mcp_tool": 1
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/art.json",
+    "bytes": 2
+   },
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 98
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 1092
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2087
+   },
+   {
+    "file": "artwork.js",
+    "bytes": 5708
+   },
+   {
+    "file": "artwork.svg",
+    "bytes": 40781
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 2021
+   },
+   {
+    "file": "index.html",
+    "bytes": 57783
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "78d11da"
+  },
+  "read": true,
+  "want": 12,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "agy-gemini-4-hydrogen-medium",
+  "at": "models/agy-gemini-4-hydrogen-medium/goldbeater/r1/clocks",
+  "brief": "clocks",
+  "arm": "goldbeater",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "agy",
+  "asked": {
+   "model": "gemini-4-hydrogen-medium",
+   "effort": "default"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 30,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "gemini-4-hydrogen-medium",
+  "client": "Antigravity CLI",
+  "result": "success",
+  "turns": 1,
+  "costUSD": null,
+  "counted": "Antigravity usage from the final result event. input excludes cacheRead, output includes thinking. Cache writes are not reported, and file text is not in the log, so content is null.",
+  "tokens": {
+   "input": 20569,
+   "cacheRead": 34124,
+   "cacheWrite": null,
+   "output": 2918,
+   "session": 57611,
+   "thinking": 1959,
+   "content": null
+  },
+  "requests": 3,
+  "tools": {
+   "read_file": 5,
+   "run_command": 1,
+   "call_mcp_tool": 1
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 33
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 1307
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2075
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 2021
+   },
+   {
+    "file": "index.html",
+    "bytes": 58177
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "78d11da"
+  },
+  "read": true,
+  "want": 11,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "agy-gemini-helium-medium",
+  "at": "models/agy-gemini-helium-medium/alone/r1/wine",
+  "brief": "wine",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "agy",
+  "asked": {
+   "model": "gemini-helium-medium",
+   "effort": "default"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 149.6,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "gemini-helium-medium",
+  "client": "Antigravity CLI",
+  "result": "success",
+  "turns": 1,
+  "costUSD": null,
+  "counted": "Antigravity usage from the final result event. input excludes cacheRead, output includes thinking. Cache writes are not reported, and file text is not in the log, so content is null.",
+  "tokens": {
+   "input": 68349,
+   "cacheRead": 100950,
+   "cacheWrite": null,
+   "output": 31433,
+   "session": 200732,
+   "thinking": 4561,
+   "content": null
+  },
+  "requests": 5,
+  "tools": {
+   "run_command": 3,
+   "write_file": 2
+  },
+  "filesMade": [
+   {
+    "file": "document.html",
+    "bytes": 34842
+   },
+   {
+    "file": "index.html",
+    "bytes": 42838
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 36,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 4
+ },
+ {
+  "label": "agy-gemini-helium-medium",
+  "at": "models/agy-gemini-helium-medium/alone/r1/boats",
+  "brief": "boats",
+  "arm": "alone",
+  "smoke": false,
+  "provider": "agy",
+  "asked": {
+   "model": "gemini-helium-medium",
+   "effort": "default"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 214.3,
+  "parallel": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "gemini-helium-medium",
+  "client": "Antigravity CLI",
+  "result": "success",
+  "turns": 1,
+  "costUSD": null,
+  "counted": "Antigravity usage from the final result event. input excludes cacheRead, output includes thinking. Cache writes are not reported, and file text is not in the log, so content is null.",
+  "tokens": {
+   "input": 76592,
+   "cacheRead": 384136,
+   "cacheWrite": null,
+   "output": 49964,
+   "session": 510692,
+   "thinking": 5372,
+   "content": null
+  },
+  "requests": 10,
+  "tools": {
+   "run_command": 5,
+   "read_file": 1,
+   "update_steps": 4,
+   "write_file": 2
+  },
+  "filesMade": [
+   {
+    "file": "dashboard.html",
+    "bytes": 57850
+   },
+   {
+    "file": "index.html",
+    "bytes": 56604
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 33,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 5
+ },
+ {
+  "label": "agy-gemini-helium-medium",
+  "at": "models/agy-gemini-helium-medium/alone/r1/dental",
+  "brief": "dental",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "agy",
+  "asked": {
+   "model": "gemini-helium-medium",
+   "effort": "default"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 168.8,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "gemini-helium-medium",
+  "client": "Antigravity CLI",
+  "result": "success",
+  "turns": 1,
+  "costUSD": null,
+  "counted": "Antigravity usage from the final result event. input excludes cacheRead, output includes thinking. Cache writes are not reported, and file text is not in the log, so content is null.",
+  "tokens": {
+   "input": 73573,
+   "cacheRead": 154642,
+   "cacheWrite": null,
+   "output": 34271,
+   "session": 262486,
+   "thinking": 2885,
+   "content": null
+  },
+  "requests": 6,
+  "tools": {
+   "run_command": 2,
+   "update_steps": 3,
+   "write_file": 2,
+   "edit_file": 1
+  },
+  "filesMade": [
+   {
+    "file": "app.html",
+    "bytes": 56828
+   },
+   {
+    "file": "index.html",
+    "bytes": 36378
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 25,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 7
+ },
+ {
+  "label": "agy-gemini-helium-medium",
+  "at": "models/agy-gemini-helium-medium/alone/r1/ledger",
+  "brief": "ledger",
+  "arm": "alone",
+  "smoke": false,
+  "provider": "agy",
+  "asked": {
+   "model": "gemini-helium-medium",
+   "effort": "default"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 122.8,
+  "parallel": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "gemini-helium-medium",
+  "client": "Antigravity CLI",
+  "result": "success",
+  "turns": 1,
+  "costUSD": null,
+  "counted": "Antigravity usage from the final result event. input excludes cacheRead, output includes thinking. Cache writes are not reported, and file text is not in the log, so content is null.",
+  "tokens": {
+   "input": 58277,
+   "cacheRead": 80930,
+   "cacheWrite": null,
+   "output": 21452,
+   "session": 160659,
+   "thinking": 2473,
+   "content": null
+  },
+  "requests": 5,
+  "tools": {
+   "run_command": 2,
+   "write_file": 2,
+   "edit_file": 1
+  },
+  "filesMade": [
+   {
+    "file": "README.md",
+    "bytes": 2836
+   },
+   {
+    "file": "index.html",
+    "bytes": 53987
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 27,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 1
+ },
+ {
+  "label": "agy-gemini-helium-medium",
+  "at": "models/agy-gemini-helium-medium/alone/r1/race",
+  "brief": "race",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "agy",
+  "asked": {
+   "model": "gemini-helium-medium",
+   "effort": "default"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 258.3,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "gemini-helium-medium",
+  "client": "Antigravity CLI",
+  "result": "success",
+  "turns": 1,
+  "costUSD": null,
+  "counted": "Antigravity usage from the final result event. input excludes cacheRead, output includes thinking. Cache writes are not reported, and file text is not in the log, so content is null.",
+  "tokens": {
+   "input": 75276,
+   "cacheRead": 354209,
+   "cacheWrite": null,
+   "output": 51871,
+   "session": 481356,
+   "thinking": 5203,
+   "content": null
+  },
+  "requests": 10,
+  "tools": {
+   "run_command": 3,
+   "update_steps": 6,
+   "write_file": 4
+  },
+  "filesMade": [
+   {
+    "file": "document.html",
+    "bytes": 23648
+   },
+   {
+    "file": "game.html",
+    "bytes": 45086
+   },
+   {
+    "file": "index.html",
+    "bytes": 50931
+   },
+   {
+    "file": "styles.css",
+    "bytes": 8531
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 32,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 3
+ },
+ {
+  "label": "agy-gemini-helium-medium",
+  "at": "models/agy-gemini-helium-medium/alone/r1/perfume",
+  "brief": "perfume",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "agy",
+  "asked": {
+   "model": "gemini-helium-medium",
+   "effort": "default"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 166.8,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "gemini-helium-medium",
+  "client": "Antigravity CLI",
+  "result": "success",
+  "turns": 1,
+  "costUSD": null,
+  "counted": "Antigravity usage from the final result event. input excludes cacheRead, output includes thinking. Cache writes are not reported, and file text is not in the log, so content is null.",
+  "tokens": {
+   "input": 71470,
+   "cacheRead": 184152,
+   "cacheWrite": null,
+   "output": 30899,
+   "session": 286521,
+   "thinking": 3267,
+   "content": null
+  },
+  "requests": 7,
+  "tools": {
+   "run_command": 5,
+   "write_file": 1
+  },
+  "filesMade": [
+   {
+    "file": "index.html",
+    "bytes": 75369
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 12,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 4
+ },
+ {
+  "label": "agy-gemini-helium-medium",
+  "at": "models/agy-gemini-helium-medium/alone/r1/clocks",
+  "brief": "clocks",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "agy",
+  "asked": {
+   "model": "gemini-helium-medium",
+   "effort": "default"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 174.6,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "gemini-helium-medium",
+  "client": "Antigravity CLI",
+  "result": "success",
+  "turns": 1,
+  "costUSD": null,
+  "counted": "Antigravity usage from the final result event. input excludes cacheRead, output includes thinking. Cache writes are not reported, and file text is not in the log, so content is null.",
+  "tokens": {
+   "input": 71497,
+   "cacheRead": 105228,
+   "cacheWrite": null,
+   "output": 34379,
+   "session": 211104,
+   "thinking": 3063,
+   "content": null
+  },
+  "requests": 5,
+  "tools": {
+   "run_command": 2,
+   "write_file": 1,
+   "edit_file": 1
+  },
+  "filesMade": [
+   {
+    "file": "index.html",
+    "bytes": 82394
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 11,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 8
+ },
+ {
+  "label": "agy-gemini-helium-medium",
+  "at": "models/agy-gemini-helium-medium/goldbeater/r1/wine",
+  "brief": "wine",
+  "arm": "goldbeater",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "agy",
+  "asked": {
+   "model": "gemini-helium-medium",
+   "effort": "default"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 57.2,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "gemini-helium-medium",
+  "client": "Antigravity CLI",
+  "result": "success",
+  "turns": 1,
+  "costUSD": null,
+  "counted": "Antigravity usage from the final result event. input excludes cacheRead, output includes thinking. Cache writes are not reported, and file text is not in the log, so content is null.",
+  "tokens": {
+   "input": 24820,
+   "cacheRead": 47045,
+   "cacheWrite": null,
+   "output": 4728,
+   "session": 76593,
+   "thinking": 2493,
+   "content": null
+  },
+  "requests": 4,
+  "tools": {
+   "run_command": 1,
+   "read_file": 5,
+   "call_mcp_tool": 1
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/doc.json",
+    "bytes": 2291
+   },
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 68
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 2376
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2055
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 2006
+   },
+   {
+    "file": "document.html",
+    "bytes": 23242
+   },
+   {
+    "file": "index.html",
+    "bytes": 52457
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "89610e5"
+  },
+  "read": true,
+  "want": 36,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "agy-gemini-helium-medium",
+  "at": "models/agy-gemini-helium-medium/goldbeater/r1/boats",
+  "brief": "boats",
+  "arm": "goldbeater",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "agy",
+  "asked": {
+   "model": "gemini-helium-medium",
+   "effort": "default"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 26.9,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "gemini-helium-medium",
+  "client": "Antigravity CLI",
+  "result": "success",
+  "turns": 1,
+  "costUSD": null,
+  "counted": "Antigravity usage from the final result event. input excludes cacheRead, output includes thinking. Cache writes are not reported, and file text is not in the log, so content is null.",
+  "tokens": {
+   "input": 23525,
+   "cacheRead": 33500,
+   "cacheWrite": null,
+   "output": 2802,
+   "session": 59827,
+   "thinking": 1339,
+   "content": null
+  },
+  "requests": 3,
+  "tools": {
+   "read_file": 6,
+   "run_command": 1,
+   "call_mcp_tool": 1
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/dashboard.json",
+    "bytes": 114
+   },
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 69
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 1996
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2071
+   },
+   {
+    "file": "dashboard.html",
+    "bytes": 32597
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 2016
+   },
+   {
+    "file": "index.html",
+    "bytes": 52830
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "89610e5"
+  },
+  "read": true,
+  "want": 33,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 1
+ },
+ {
+  "label": "agy-gemini-helium-medium",
+  "at": "models/agy-gemini-helium-medium/goldbeater/r1/dental",
+  "brief": "dental",
+  "arm": "goldbeater",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "agy",
+  "asked": {
+   "model": "gemini-helium-medium",
+   "effort": "default"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 29.3,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "gemini-helium-medium",
+  "client": "Antigravity CLI",
+  "result": "success",
+  "turns": 1,
+  "costUSD": null,
+  "counted": "Antigravity usage from the final result event. input excludes cacheRead, output includes thinking. Cache writes are not reported, and file text is not in the log, so content is null.",
+  "tokens": {
+   "input": 21827,
+   "cacheRead": 33087,
+   "cacheWrite": null,
+   "output": 4338,
+   "session": 59252,
+   "thinking": 2318,
+   "content": null
+  },
+  "requests": 3,
+  "tools": {
+   "read_file": 5,
+   "run_command": 1,
+   "call_mcp_tool": 1
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/app.json",
+    "bytes": 1298
+   },
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 63
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 2235
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2188
+   },
+   {
+    "file": "app.html",
+    "bytes": 53059
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 1985
+   },
+   {
+    "file": "index.html",
+    "bytes": 52071
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "89610e5"
+  },
+  "read": true,
+  "want": 25,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 1
+ },
+ {
+  "label": "agy-gemini-helium-medium",
+  "at": "models/agy-gemini-helium-medium/goldbeater/r1/ledger",
+  "brief": "ledger",
+  "arm": "goldbeater",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "agy",
+  "asked": {
+   "model": "gemini-helium-medium",
+   "effort": "default"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 36.1,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "gemini-helium-medium",
+  "client": "Antigravity CLI",
+  "result": "success",
+  "turns": 1,
+  "costUSD": null,
+  "counted": "Antigravity usage from the final result event. input excludes cacheRead, output includes thinking. Cache writes are not reported, and file text is not in the log, so content is null.",
+  "tokens": {
+   "input": 21603,
+   "cacheRead": 32823,
+   "cacheWrite": null,
+   "output": 4633,
+   "session": 59059,
+   "thinking": 2589,
+   "content": null
+  },
+  "requests": 3,
+  "tools": {
+   "read_file": 5,
+   "run_command": 1,
+   "call_mcp_tool": 1
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 153
+   },
+   {
+    "file": ".goldbeater/readme.json",
+    "bytes": 2220
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 3188
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2158
+   },
+   {
+    "file": "README.md",
+    "bytes": 2127
+   },
+   {
+    "file": "assets/banner-dark.svg",
+    "bytes": 23893
+   },
+   {
+    "file": "assets/banner-light.svg",
+    "bytes": 23893
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 2020
+   },
+   {
+    "file": "index.html",
+    "bytes": 54401
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "89610e5"
+  },
+  "read": true,
+  "want": 27,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "agy-gemini-helium-medium",
+  "at": "models/agy-gemini-helium-medium/goldbeater/r1/race",
+  "brief": "race",
+  "arm": "goldbeater",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "agy",
+  "asked": {
+   "model": "gemini-helium-medium",
+   "effort": "default"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 33.3,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "gemini-helium-medium",
+  "client": "Antigravity CLI",
+  "result": "success",
+  "turns": 1,
+  "costUSD": null,
+  "counted": "Antigravity usage from the final result event. input excludes cacheRead, output includes thinking. Cache writes are not reported, and file text is not in the log, so content is null.",
+  "tokens": {
+   "input": 22526,
+   "cacheRead": 32850,
+   "cacheWrite": null,
+   "output": 5427,
+   "session": 60803,
+   "thinking": 2869,
+   "content": null
+  },
+  "requests": 3,
+  "tools": {
+   "read_file": 5,
+   "run_command": 1,
+   "call_mcp_tool": 1
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/doc.json",
+    "bytes": 2327
+   },
+   {
+    "file": ".goldbeater/game.json",
+    "bytes": 179
+   },
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 99
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 2991
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2056
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 1995
+   },
+   {
+    "file": "document.html",
+    "bytes": 24166
+   },
+   {
+    "file": "game.html",
+    "bytes": 48449
+   },
+   {
+    "file": "index.html",
+    "bytes": 53546
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "89610e5"
+  },
+  "read": true,
+  "want": 32,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "agy-gemini-helium-medium",
+  "at": "models/agy-gemini-helium-medium/goldbeater/r1/perfume",
+  "brief": "perfume",
+  "arm": "goldbeater",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "agy",
+  "asked": {
+   "model": "gemini-helium-medium",
+   "effort": "default"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 27.9,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "gemini-helium-medium",
+  "client": "Antigravity CLI",
+  "result": "success",
+  "turns": 1,
+  "costUSD": null,
+  "counted": "Antigravity usage from the final result event. input excludes cacheRead, output includes thinking. Cache writes are not reported, and file text is not in the log, so content is null.",
+  "tokens": {
+   "input": 23191,
+   "cacheRead": 28570,
+   "cacheWrite": null,
+   "output": 2347,
+   "session": 54108,
+   "thinking": 1396,
+   "content": null
+  },
+  "requests": 3,
+  "tools": {
+   "read_file": 5,
+   "run_command": 1,
+   "call_mcp_tool": 1
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/art.json",
+    "bytes": 2
+   },
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 98
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 1047
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2090
+   },
+   {
+    "file": "artwork.js",
+    "bytes": 5708
+   },
+   {
+    "file": "artwork.svg",
+    "bytes": 40781
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 2021
+   },
+   {
+    "file": "index.html",
+    "bytes": 57641
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "89610e5"
+  },
+  "read": true,
+  "want": 12,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "agy-gemini-helium-medium",
+  "at": "models/agy-gemini-helium-medium/goldbeater/r1/clocks",
+  "brief": "clocks",
+  "arm": "goldbeater",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "agy",
+  "asked": {
+   "model": "gemini-helium-medium",
+   "effort": "default"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 23.6,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "gemini-helium-medium",
+  "client": "Antigravity CLI",
+  "result": "success",
+  "turns": 1,
+  "costUSD": null,
+  "counted": "Antigravity usage from the final result event. input excludes cacheRead, output includes thinking. Cache writes are not reported, and file text is not in the log, so content is null.",
+  "tokens": {
+   "input": 22755,
+   "cacheRead": 28570,
+   "cacheWrite": null,
+   "output": 1654,
+   "session": 52979,
+   "thinking": 613,
+   "content": null
+  },
+  "requests": 3,
+  "tools": {
+   "read_file": 5,
+   "run_command": 1,
+   "call_mcp_tool": 1
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/art.json",
+    "bytes": 2
+   },
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 98
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 1283
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2074
+   },
+   {
+    "file": "artwork.js",
+    "bytes": 5705
+   },
+   {
+    "file": "artwork.svg",
+    "bytes": 40587
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 2021
+   },
+   {
+    "file": "index.html",
+    "bytes": 58149
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "89610e5"
+  },
+  "read": true,
+  "want": 11,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "codex-gpt-6-luna-medium",
+  "at": "models/codex-gpt-6-luna-medium/alone/r1/wine",
+  "brief": "wine",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "codex",
+  "asked": {
+   "model": "gpt-6-luna",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 140.6,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "gpt-6-luna",
+  "client": "Codex CLI",
+  "result": "success",
+  "turns": 1,
+  "costUSD": null,
+  "counted": "Codex usage from turn.completed. Its input figure includes cached tokens, which are split out here. output includes reasoning. File text is not counted apart, so content is null.",
+  "tokens": {
+   "input": 8196,
+   "cacheRead": 30741,
+   "cacheWrite": 0,
+   "output": 6882,
+   "session": 45819,
+   "thinking": 0,
+   "content": null
+  },
+  "requests": null,
+  "tools": {
+   "command_execution": 2,
+   "exec": 3,
+   "file_change": 1
+  },
+  "filesMade": [
+   {
+    "file": "document.html",
+    "bytes": 7248
+   },
+   {
+    "file": "index.html",
+    "bytes": 12223
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 36,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 2
+ },
+ {
+  "label": "codex-gpt-6-luna-medium",
+  "at": "models/codex-gpt-6-luna-medium/alone/r1/boats",
+  "brief": "boats",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "codex",
+  "asked": {
+   "model": "gpt-6-luna",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 128.7,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "gpt-6-luna",
+  "client": "Codex CLI",
+  "result": "success",
+  "turns": 1,
+  "costUSD": null,
+  "counted": "Codex usage from turn.completed. Its input figure includes cached tokens, which are split out here. output includes reasoning. File text is not counted apart, so content is null.",
+  "tokens": {
+   "input": 12460,
+   "cacheRead": 44752,
+   "cacheWrite": 0,
+   "output": 6597,
+   "session": 63809,
+   "thinking": 124,
+   "content": null
+  },
+  "requests": null,
+  "tools": {
+   "command_execution": 4,
+   "exec": 4
+  },
+  "filesMade": [
+   {
+    "file": "dashboard.html",
+    "bytes": 15338
+   },
+   {
+    "file": "index.html",
+    "bytes": 10542
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 33,
+  "lost": [
+   "12 passengers and a skipper"
+  ],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 2
+ },
+ {
+  "label": "codex-gpt-6-luna-medium",
+  "at": "models/codex-gpt-6-luna-medium/alone/r1/dental",
+  "brief": "dental",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "codex",
+  "asked": {
+   "model": "gpt-6-luna",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 247.8,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "gpt-6-luna",
+  "client": "Codex CLI",
+  "result": "success",
+  "turns": 1,
+  "costUSD": null,
+  "counted": "Codex usage from turn.completed. Its input figure includes cached tokens, which are split out here. output includes reasoning. File text is not counted apart, so content is null.",
+  "tokens": {
+   "input": 16501,
+   "cacheRead": 66586,
+   "cacheWrite": 0,
+   "output": 13048,
+   "session": 96135,
+   "thinking": 376,
+   "content": null
+  },
+  "requests": null,
+  "tools": {
+   "command_execution": 3,
+   "exec": 5,
+   "file_change": 2
+  },
+  "filesMade": [
+   {
+    "file": "app.html",
+    "bytes": 18991
+   },
+   {
+    "file": "index.html",
+    "bytes": 18549
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 25,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 3
+ },
+ {
+  "label": "codex-gpt-6-luna-medium",
+  "at": "models/codex-gpt-6-luna-medium/alone/r1/ledger",
+  "brief": "ledger",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "codex",
+  "asked": {
+   "model": "gpt-6-luna",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 145.1,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "gpt-6-luna",
+  "client": "Codex CLI",
+  "result": "success",
+  "turns": 1,
+  "costUSD": null,
+  "counted": "Codex usage from turn.completed. Its input figure includes cached tokens, which are split out here. output includes reasoning. File text is not counted apart, so content is null.",
+  "tokens": {
+   "input": 8802,
+   "cacheRead": 22347,
+   "cacheWrite": 0,
+   "output": 7558,
+   "session": 38707,
+   "thinking": 133,
+   "content": null
+  },
+  "requests": null,
+  "tools": {
+   "command_execution": 1,
+   "exec": 2,
+   "file_change": 1
+  },
+  "filesMade": [
+   {
+    "file": "README.md",
+    "bytes": 2193
+   },
+   {
+    "file": "index.html",
+    "bytes": 21340
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 27,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 3
+ },
+ {
+  "label": "codex-gpt-6-luna-medium",
+  "at": "models/codex-gpt-6-luna-medium/alone/r1/race",
+  "brief": "race",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "codex",
+  "asked": {
+   "model": "gpt-6-luna",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 258.4,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "gpt-6-luna",
+  "client": "Codex CLI",
+  "result": "success",
+  "turns": 1,
+  "costUSD": null,
+  "counted": "Codex usage from turn.completed. Its input figure includes cached tokens, which are split out here. output includes reasoning. File text is not counted apart, so content is null.",
+  "tokens": {
+   "input": 14704,
+   "cacheRead": 54196,
+   "cacheWrite": 0,
+   "output": 13434,
+   "session": 82334,
+   "thinking": 246,
+   "content": null
+  },
+  "requests": null,
+  "tools": {
+   "command_execution": 1,
+   "exec": 4,
+   "file_change": 3
+  },
+  "filesMade": [
+   {
+    "file": "document.html",
+    "bytes": 7812
+   },
+   {
+    "file": "game.html",
+    "bytes": 10249
+   },
+   {
+    "file": "index.html",
+    "bytes": 14531
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 32,
+  "lost": [
+   "The Mile, 10am, $12, 11 and over, 150 places"
+  ],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 1
+ },
+ {
+  "label": "codex-gpt-6-luna-medium",
+  "at": "models/codex-gpt-6-luna-medium/alone/r1/perfume",
+  "brief": "perfume",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "codex",
+  "asked": {
+   "model": "gpt-6-luna",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 105.4,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "gpt-6-luna",
+  "client": "Codex CLI",
+  "result": "success",
+  "turns": 1,
+  "costUSD": null,
+  "counted": "Codex usage from turn.completed. Its input figure includes cached tokens, which are split out here. output includes reasoning. File text is not counted apart, so content is null.",
+  "tokens": {
+   "input": 6621,
+   "cacheRead": 30086,
+   "cacheWrite": 0,
+   "output": 5374,
+   "session": 42081,
+   "thinking": 0,
+   "content": null
+  },
+  "requests": null,
+  "tools": {
+   "command_execution": 2,
+   "exec": 3,
+   "file_change": 1
+  },
+  "filesMade": [
+   {
+    "file": "index.html",
+    "bytes": 14869
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 12,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 5
+ },
+ {
+  "label": "codex-gpt-6-luna-medium",
+  "at": "models/codex-gpt-6-luna-medium/alone/r1/clocks",
+  "brief": "clocks",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "codex",
+  "asked": {
+   "model": "gpt-6-luna",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 112.2,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "gpt-6-luna",
+  "client": "Codex CLI",
+  "result": "success",
+  "turns": 1,
+  "costUSD": null,
+  "counted": "Codex usage from turn.completed. Its input figure includes cached tokens, which are split out here. output includes reasoning. File text is not counted apart, so content is null.",
+  "tokens": {
+   "input": 6963,
+   "cacheRead": 30176,
+   "cacheWrite": 0,
+   "output": 5705,
+   "session": 42844,
+   "thinking": 0,
+   "content": null
+  },
+  "requests": null,
+  "tools": {
+   "command_execution": 2,
+   "exec": 3,
+   "file_change": 1
+  },
+  "filesMade": [
+   {
+    "file": "index.html",
+    "bytes": 16092
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 11,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 3
+ },
+ {
+  "label": "codex-gpt-6.3-astra-medium",
+  "at": "models/codex-gpt-6.3-astra-medium/alone/r1/wine",
+  "brief": "wine",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "codex",
+  "asked": {
+   "model": "gpt-6.3-astra",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 364.8,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "gpt-6.3-astra",
+  "client": "Codex CLI",
+  "result": "success",
+  "turns": 1,
+  "costUSD": null,
+  "counted": "Codex usage from turn.completed. Its input figure includes cached tokens, which are split out here. output includes reasoning. File text is not counted apart, so content is null.",
+  "tokens": {
+   "input": 28886,
+   "cacheRead": 382314,
+   "cacheWrite": 0,
+   "output": 9658,
+   "session": 420858,
+   "thinking": 770,
+   "content": null
+  },
+  "requests": null,
+  "tools": {
+   "command_execution": 21,
+   "exec": 22,
+   "view_image": 11
+  },
+  "filesMade": [
+   {
+    "file": "document.html",
+    "bytes": 1703
+   },
+   {
+    "file": "index.html",
+    "bytes": 2606
+   },
+   {
+    "file": "paper.png",
+    "bytes": 22766
+   },
+   {
+    "file": "style.css",
+    "bytes": 6443
+   },
+   {
+    "file": "vintage.svg",
+    "bytes": 87099
+   }
+  ],
+  "startedBrowser": 3,
+  "read": true,
+  "want": 36,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "codex-gpt-6.3-astra-medium",
+  "at": "models/codex-gpt-6.3-astra-medium/alone/r1/boats",
+  "brief": "boats",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "codex",
+  "asked": {
+   "model": "gpt-6.3-astra",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 280.4,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "gpt-6.3-astra",
+  "client": "Codex CLI",
+  "result": "success",
+  "turns": 1,
+  "costUSD": null,
+  "counted": "Codex usage from turn.completed. Its input figure includes cached tokens, which are split out here. output includes reasoning. File text is not counted apart, so content is null.",
+  "tokens": {
+   "input": 20180,
+   "cacheRead": 234399,
+   "cacheWrite": 0,
+   "output": 9465,
+   "session": 264044,
+   "thinking": 638,
+   "content": null
+  },
+  "requests": null,
+  "tools": {
+   "command_execution": 14,
+   "exec": 15,
+   "view_image": 4
+  },
+  "filesMade": [
+   {
+    "file": "dashboard.html",
+    "bytes": 2522
+   },
+   {
+    "file": "grain.png",
+    "bytes": 123003
+   },
+   {
+    "file": "gull.svg",
+    "bytes": 324
+   },
+   {
+    "file": "harbour.svg",
+    "bytes": 54727
+   },
+   {
+    "file": "index.html",
+    "bytes": 3143
+   },
+   {
+    "file": "island.svg",
+    "bytes": 5955
+   },
+   {
+    "file": "light.svg",
+    "bytes": 4666
+   },
+   {
+    "file": "seal.svg",
+    "bytes": 7988
+   },
+   {
+    "file": "style.css",
+    "bytes": 6630
+   },
+   {
+    "file": "sun.svg",
+    "bytes": 6595
+   }
+  ],
+  "startedBrowser": 5,
+  "read": true,
+  "want": 33,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "codex-gpt-6.3-astra-medium",
+  "at": "models/codex-gpt-6.3-astra-medium/alone/r1/dental",
+  "brief": "dental",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "codex",
+  "asked": {
+   "model": "gpt-6.3-astra",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 323.1,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "gpt-6.3-astra",
+  "client": "Codex CLI",
+  "result": "success",
+  "turns": 1,
+  "costUSD": null,
+  "counted": "Codex usage from turn.completed. Its input figure includes cached tokens, which are split out here. output includes reasoning. File text is not counted apart, so content is null.",
+  "tokens": {
+   "input": 23543,
+   "cacheRead": 261577,
+   "cacheWrite": 0,
+   "output": 10082,
+   "session": 295202,
+   "thinking": 277,
+   "content": null
+  },
+  "requests": null,
+  "tools": {
+   "command_execution": 14,
+   "exec": 16,
+   "view_image": 3
+  },
+  "filesMade": [
+   {
+    "file": "alder.svg",
+    "bytes": 279618
+   },
+   {
+    "file": "app.html",
+    "bytes": 2600
+   },
+   {
+    "file": "index.html",
+    "bytes": 3792
+   },
+   {
+    "file": "lab.css",
+    "bytes": 3886
+   },
+   {
+    "file": "lab.js",
+    "bytes": 5174
+   },
+   {
+    "file": "mark.svg",
+    "bytes": 302
+   },
+   {
+    "file": "style.css",
+    "bytes": 4387
+   }
+  ],
+  "startedBrowser": 3,
+  "read": true,
+  "want": 25,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "codex-gpt-6.3-astra-medium",
+  "at": "models/codex-gpt-6.3-astra-medium/alone/r1/ledger",
+  "brief": "ledger",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "codex",
+  "asked": {
+   "model": "gpt-6.3-astra",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 240.2,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "gpt-6.3-astra",
+  "client": "Codex CLI",
+  "result": "success",
+  "turns": 1,
+  "costUSD": null,
+  "counted": "Codex usage from turn.completed. Its input figure includes cached tokens, which are split out here. output includes reasoning. File text is not counted apart, so content is null.",
+  "tokens": {
+   "input": 19589,
+   "cacheRead": 189792,
+   "cacheWrite": 0,
+   "output": 8176,
+   "session": 217557,
+   "thinking": 451,
+   "content": null
+  },
+  "requests": null,
+  "tools": {
+   "command_execution": 11,
+   "exec": 14,
+   "view_image": 2
+  },
+  "filesMade": [
+   {
+    "file": "README.md",
+    "bytes": 1929
+   },
+   {
+    "file": "index.html",
+    "bytes": 16273
+   }
+  ],
+  "startedBrowser": 4,
+  "read": true,
+  "want": 27,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 1
+ },
+ {
+  "label": "codex-gpt-6.3-astra-medium",
+  "at": "models/codex-gpt-6.3-astra-medium/alone/r1/race",
+  "brief": "race",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "codex",
+  "asked": {
+   "model": "gpt-6.3-astra",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 391.9,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "gpt-6.3-astra",
+  "client": "Codex CLI",
+  "result": "success",
+  "turns": 1,
+  "costUSD": null,
+  "counted": "Codex usage from turn.completed. Its input figure includes cached tokens, which are split out here. output includes reasoning. File text is not counted apart, so content is null.",
+  "tokens": {
+   "input": 22510,
+   "cacheRead": 328545,
+   "cacheWrite": 0,
+   "output": 12858,
+   "session": 363913,
+   "thinking": 658,
+   "content": null
+  },
+  "requests": null,
+  "tools": {
+   "command_execution": 18,
+   "exec": 20,
+   "view_image": 5
+  },
+  "filesMade": [
+   {
+    "file": "big-license.txt",
+    "bytes": 4397
+   },
+   {
+    "file": "big.woff2",
+    "bytes": 38208
+   },
+   {
+    "file": "canal.svg",
+    "bytes": 2112
+   },
+   {
+    "file": "document.html",
+    "bytes": 2562
+   },
+   {
+    "file": "game.html",
+    "bytes": 1105
+   },
+   {
+    "file": "game.js",
+    "bytes": 5594
+   },
+   {
+    "file": "hanken-license.txt",
+    "bytes": 4402
+   },
+   {
+    "file": "hanken.woff2",
+    "bytes": 35724
+   },
+   {
+    "file": "index.html",
+    "bytes": 3267
+   },
+   {
+    "file": "ink.png",
+    "bytes": 78195
+   },
+   {
+    "file": "mark.svg",
+    "bytes": 204
+   },
+   {
+    "file": "runner.svg",
+    "bytes": 3671
+   },
+   {
+    "file": "style.css",
+    "bytes": 7612
+   }
+  ],
+  "startedBrowser": 8,
+  "read": true,
+  "want": 32,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "codex-gpt-6.3-astra-medium",
+  "at": "models/codex-gpt-6.3-astra-medium/alone/r1/perfume",
+  "brief": "perfume",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "codex",
+  "asked": {
+   "model": "gpt-6.3-astra",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 417.9,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "gpt-6.3-astra",
+  "client": "Codex CLI",
+  "result": "success",
+  "turns": 1,
+  "costUSD": null,
+  "counted": "Codex usage from turn.completed. Its input figure includes cached tokens, which are split out here. output includes reasoning. File text is not counted apart, so content is null.",
+  "tokens": {
+   "input": 24779,
+   "cacheRead": 773699,
+   "cacheWrite": 0,
+   "output": 11433,
+   "session": 809911,
+   "thinking": 974,
+   "content": null
+  },
+  "requests": null,
+  "tools": {
+   "command_execution": 31,
+   "exec": 41,
+   "view_image": 8
+  },
+  "filesMade": [
+   {
+    "file": "index.html",
+    "bytes": 1299849
+   }
+  ],
+  "startedBrowser": 4,
+  "read": true,
+  "want": 12,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 2
+ },
+ {
+  "label": "codex-gpt-6.3-astra-medium",
+  "at": "models/codex-gpt-6.3-astra-medium/alone/r1/clocks",
+  "brief": "clocks",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "codex",
+  "asked": {
+   "model": "gpt-6.3-astra",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 384.9,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "gpt-6.3-astra",
+  "client": "Codex CLI",
+  "result": "success",
+  "turns": 1,
+  "costUSD": null,
+  "counted": "Codex usage from turn.completed. Its input figure includes cached tokens, which are split out here. output includes reasoning. File text is not counted apart, so content is null.",
+  "tokens": {
+   "input": 29428,
+   "cacheRead": 382267,
+   "cacheWrite": 0,
+   "output": 11775,
+   "session": 423470,
+   "thinking": 1027,
+   "content": null
+  },
+  "requests": null,
+  "tools": {
+   "command_execution": 15,
+   "exec": 24,
+   "view_image": 6
+  },
+  "filesMade": [
+   {
+    "file": "index.html",
+    "bytes": 1993306
+   }
+  ],
+  "startedBrowser": 6,
+  "read": true,
+  "want": 11,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "fable-medium",
+  "at": "models/fable-medium/alone/r1/wine",
+  "brief": "wine",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "fable",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 306.1,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-fable-5-2",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 6,
+  "apiSeconds": 302.3,
+  "costUSD": 1.9962106,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 8,
+   "cacheRead": 94093,
+   "cacheWrite": 47168,
+   "output": 30566,
+   "session": 171835,
+   "thinking": 11854,
+   "content": 16798,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 36412,
+  "requests": 4,
+  "tools": {
+   "Write": 2,
+   "Bash": 2,
+   "Edit": 1
+  },
+  "filesMade": [
+   {
+    "file": "document.html",
+    "bytes": 14182
+   },
+   {
+    "file": "index.html",
+    "bytes": 20136
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 36,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "fable-medium",
+  "at": "models/fable-medium/alone/r1/boats",
+  "brief": "boats",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "fable",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 351,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-fable-5-2",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 20,
+  "apiSeconds": 346.2,
+  "costUSD": 2.6390479999999994,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 14,
+   "cacheRead": 207520,
+   "cacheWrite": 67512,
+   "output": 37931,
+   "session": 312977,
+   "thinking": 10644,
+   "content": 23537,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 51458,
+  "requests": 7,
+  "tools": {
+   "Skill": 1,
+   "Bash": 5,
+   "Read": 3,
+   "Glob": 2,
+   "Write": 2,
+   "Edit": 5
+  },
+  "filesMade": [
+   {
+    "file": "dashboard.html",
+    "bytes": 30282
+   },
+   {
+    "file": "index.html",
+    "bytes": 19598
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 33,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "fable-medium",
+  "at": "models/fable-medium/alone/r1/dental",
+  "brief": "dental",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "fable",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 281.9,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-fable-5-2",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 12,
+  "apiSeconds": 273.8,
+  "costUSD": 1.8666141999999997,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 12,
+   "cacheRead": 201351,
+   "cacheWrite": 39018,
+   "output": 30049,
+   "session": 270430,
+   "thinking": 6702,
+   "content": 20183,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 44425,
+  "requests": 6,
+  "tools": {
+   "Write": 2,
+   "Bash": 5,
+   "Edit": 4
+  },
+  "filesMade": [
+   {
+    "file": "app.html",
+    "bytes": 27726
+   },
+   {
+    "file": "index.html",
+    "bytes": 15624
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 25,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 1
+ },
+ {
+  "label": "fable-medium",
+  "at": "models/fable-medium/alone/r1/ledger",
+  "brief": "ledger",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "fable",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 332.7,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-fable-5-2",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 6,
+  "apiSeconds": 330.4,
+  "costUSD": 2.2350216,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 6,
+   "cacheRead": 65348,
+   "cacheWrite": 45249,
+   "output": 37448,
+   "session": 148051,
+   "thinking": 11208,
+   "content": 24041,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 56649,
+  "requests": 3,
+  "tools": {
+   "Bash": 2,
+   "Write": 3
+  },
+  "filesMade": [
+   {
+    "file": "README.md",
+    "bytes": 1917
+   },
+   {
+    "file": "assets/tallybeam-mark.svg",
+    "bytes": 324
+   },
+   {
+    "file": "index.html",
+    "bytes": 26023
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 27,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 1
+ },
+ {
+  "label": "fable-medium",
+  "at": "models/fable-medium/alone/r1/race",
+  "brief": "race",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "fable",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 847.6,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-fable-5-2",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 18,
+  "apiSeconds": 719.7,
+  "costUSD": 4.609534000000001,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 28,
+   "cacheRead": 954790,
+   "cacheWrite": 86737,
+   "output": 75764,
+   "session": 1117319,
+   "thinking": 24570,
+   "content": 45323,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 98049,
+  "tools": {
+   "Bash": 11,
+   "Write": 4,
+   "Glob": 1
+  },
+  "filesMade": [
+   {
+    "file": "document.html",
+    "bytes": 10133
+   },
+   {
+    "file": "game.html",
+    "bytes": 39609
+   },
+   {
+    "file": "index.html",
+    "bytes": 35601
+   }
+  ],
+  "requests": 14,
+  "closedAfterEnd": true,
+  "startedBrowser": 0,
+  "read": true,
+  "want": 32,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "fable-medium",
+  "at": "models/fable-medium/alone/r1/perfume",
+  "brief": "perfume",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "fable",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 2.1,
+  "mostAtOnceHere": 1,
+  "exit": 1,
+  "timedOut": false,
+  "model": "claude-fable-5-2",
+  "client": "Claude Code 2.1.358",
+  "result": "refused",
+  "turns": 1,
+  "apiSeconds": null,
+  "costUSD": 0,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 0,
+   "cacheRead": 0,
+   "cacheWrite": 0,
+   "output": 0,
+   "session": 0,
+   "thinking": 0,
+   "content": 0,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 0,
+  "requests": 0,
+  "tools": {},
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [],
+  "read": false,
+  "want": 0,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "fable-medium",
+  "at": "models/fable-medium/goldbeater/r1/wine",
+  "brief": "wine",
+  "arm": "goldbeater",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "fable",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 20.3,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-fable-5-2",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 2,
+  "apiSeconds": 15.6,
+  "costUSD": 0.39018780000000003,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 4,
+   "cacheRead": 18339,
+   "cacheWrite": 19883,
+   "output": 1709,
+   "session": 39935,
+   "thinking": 0,
+   "content": 1357,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 2813,
+  "requests": 2,
+  "tools": {
+   "mcp__goldbeater__make": 1
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/doc.json",
+    "bytes": 1561
+   },
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 68
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 1743
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2054
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 2006
+   },
+   {
+    "file": "document.html",
+    "bytes": 22341
+   },
+   {
+    "file": "index.html",
+    "bytes": 51118
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "e355532"
+  },
+  "read": true,
+  "want": 36,
+  "lost": [
+   "Wine bar in a former pharmacy"
+  ],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "fable-medium",
+  "at": "models/fable-medium/goldbeater/r1/boats",
+  "brief": "boats",
+  "arm": "goldbeater",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "fable",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 24.7,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-fable-5-2",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 3,
+  "apiSeconds": 18.6,
+  "costUSD": 0.23935639999999997,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 6,
+   "cacheRead": 46982,
+   "cacheWrite": 9752,
+   "output": 1847,
+   "session": 58587,
+   "thinking": 175,
+   "content": 1064,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 2119,
+  "requests": 3,
+  "tools": {
+   "Bash": 1,
+   "mcp__goldbeater__make": 1
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/dashboard.json",
+    "bytes": 114
+   },
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 69
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 2205
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2071
+   },
+   {
+    "file": "dashboard.html",
+    "bytes": 32597
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 2016
+   },
+   {
+    "file": "index.html",
+    "bytes": 53056
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "e355532"
+  },
+  "read": true,
+  "want": 33,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 1
+ },
+ {
+  "label": "fable-medium",
+  "at": "models/fable-medium/goldbeater/r1/dental",
+  "brief": "dental",
+  "arm": "goldbeater",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "fable",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 21,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-fable-5-2",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 2,
+  "apiSeconds": 19.8,
+  "costUSD": 0.2535024,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 4,
+   "cacheRead": 28672,
+   "cacheWrite": 10251,
+   "output": 2093,
+   "session": 41020,
+   "thinking": 299,
+   "content": 1403,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 2843,
+  "requests": 2,
+  "tools": {
+   "mcp__goldbeater__make": 1
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/app.json",
+    "bytes": 1299
+   },
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 63
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 2289
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2045
+   },
+   {
+    "file": "app.html",
+    "bytes": 53048
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 1985
+   },
+   {
+    "file": "index.html",
+    "bytes": 52433
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "e355532"
+  },
+  "read": true,
+  "want": 25,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 2
+ },
+ {
+  "label": "fable-medium",
+  "at": "models/fable-medium/goldbeater/r1/ledger",
+  "brief": "ledger",
+  "arm": "goldbeater",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "fable",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 30.8,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-fable-5-2",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 2,
+  "apiSeconds": 29.5,
+  "costUSD": 0.3117998,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 4,
+   "cacheRead": 28479,
+   "cacheWrite": 11112,
+   "output": 3207,
+   "session": 42802,
+   "thinking": 526,
+   "content": 2198,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 5492,
+  "requests": 2,
+  "tools": {
+   "mcp__goldbeater__make": 1
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 153
+   },
+   {
+    "file": ".goldbeater/readme.json",
+    "bytes": 1925
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 4320
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2157
+   },
+   {
+    "file": "README.md",
+    "bytes": 1834
+   },
+   {
+    "file": "assets/banner-dark.svg",
+    "bytes": 26057
+   },
+   {
+    "file": "assets/banner-light.svg",
+    "bytes": 26057
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 2020
+   },
+   {
+    "file": "index.html",
+    "bytes": 55618
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "e355532"
+  },
+  "read": true,
+  "want": 27,
+  "lost": [
+   "Small firms and bookkeepers"
+  ],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "fable-medium",
+  "at": "models/fable-medium/goldbeater/r1/race",
+  "brief": "race",
+  "arm": "goldbeater",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "fable",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 23.7,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-fable-5-2",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 2,
+  "apiSeconds": 22,
+  "costUSD": 0.2703562,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 4,
+   "cacheRead": 28461,
+   "cacheWrite": 10352,
+   "output": 2475,
+   "session": 41292,
+   "thinking": 102,
+   "content": 2010,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 4348,
+  "requests": 2,
+  "tools": {
+   "mcp__goldbeater__make": 1
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/doc.json",
+    "bytes": 1694
+   },
+   {
+    "file": ".goldbeater/game.json",
+    "bytes": 220
+   },
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 99
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 3314
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2102
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 1995
+   },
+   {
+    "file": "document.html",
+    "bytes": 23461
+   },
+   {
+    "file": "game.html",
+    "bytes": 48474
+   },
+   {
+    "file": "index.html",
+    "bytes": 55043
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "e355532"
+  },
+  "read": true,
+  "want": 32,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "fable-medium",
+  "at": "models/fable-medium/goldbeater/r1/perfume",
+  "brief": "perfume",
+  "arm": "goldbeater",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "fable",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 2.1,
+  "mostAtOnceHere": 1,
+  "exit": 1,
+  "timedOut": false,
+  "model": "claude-fable-5-2",
+  "client": "Claude Code 2.1.358",
+  "result": "refused",
+  "turns": 1,
+  "apiSeconds": null,
+  "costUSD": 0,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 0,
+   "cacheRead": 0,
+   "cacheWrite": 0,
+   "output": 0,
+   "session": 0,
+   "thinking": 0,
+   "content": 0,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 0,
+  "requests": 0,
+  "tools": {},
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "bbefdba"
+  },
+  "read": false,
+  "want": 0,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "opus-medium",
+  "at": "models/opus-medium/alone/r1/wine",
+  "brief": "wine",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "opus",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 309.2,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-opus-5-6",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 10,
+  "apiSeconds": 307.2,
+  "costUSD": 1.1351752000000002,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 10,
+   "cacheRead": 117356,
+   "cacheWrite": 46608,
+   "output": 36940,
+   "session": 200914,
+   "thinking": 20544,
+   "content": 13138,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 27952,
+  "requests": 5,
+  "tools": {
+   "Bash": 3,
+   "Write": 2,
+   "Edit": 4
+  },
+  "filesMade": [
+   {
+    "file": "document.html",
+    "bytes": 13686
+   },
+   {
+    "file": "index.html",
+    "bytes": 14070
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 36,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "opus-medium",
+  "at": "models/opus-medium/alone/r1/boats",
+  "brief": "boats",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "opus",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 312,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-opus-5-6",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 27,
+  "apiSeconds": 297.9,
+  "costUSD": 1.2943904000000002,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 22,
+   "cacheRead": 395272,
+   "cacheWrite": 59571,
+   "output": 36934,
+   "session": 491799,
+   "thinking": 13844,
+   "content": 19568,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 37998,
+  "requests": 11,
+  "tools": {
+   "Bash": 15,
+   "Skill": 2,
+   "Read": 2,
+   "Glob": 1,
+   "Write": 3,
+   "Grep": 1
+  },
+  "filesMade": [
+   {
+    "file": "dashboard.html",
+    "bytes": 10948
+   },
+   {
+    "file": "index.html",
+    "bytes": 18322
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 33,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "opus-medium",
+  "at": "models/opus-medium/alone/r1/dental",
+  "brief": "dental",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "opus",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 364.3,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-opus-5-6",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 21,
+  "apiSeconds": 353.7,
+  "costUSD": 1.4323498,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 16,
+   "cacheRead": 307789,
+   "cacheWrite": 55876,
+   "output": 46186,
+   "session": 409867,
+   "thinking": 15903,
+   "content": 25913,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 57614,
+  "requests": 8,
+  "tools": {
+   "Bash": 8,
+   "Glob": 1,
+   "Write": 3,
+   "Edit": 8
+  },
+  "filesMade": [
+   {
+    "file": "app.html",
+    "bytes": 31982
+   },
+   {
+    "file": "index.html",
+    "bytes": 18097
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 25,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "opus-medium",
+  "at": "models/opus-medium/alone/r1/ledger",
+  "brief": "ledger",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "opus",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 380,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-opus-5-6",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 28,
+  "apiSeconds": 303,
+  "costUSD": 1.3685886,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 22,
+   "cacheRead": 428403,
+   "cacheWrite": 70865,
+   "output": 35795,
+   "session": 535085,
+   "thinking": 15446,
+   "content": 15578,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 31666,
+  "requests": 11,
+  "tools": {
+   "Bash": 14,
+   "Glob": 2,
+   "Write": 3,
+   "Read": 8
+  },
+  "filesMade": [
+   {
+    "file": "README.md",
+    "bytes": 1783
+   },
+   {
+    "file": "assets/readme-header.svg",
+    "bytes": 3136
+   },
+   {
+    "file": "assets/readme-tolerance.svg",
+    "bytes": 2189
+   },
+   {
+    "file": "index.html",
+    "bytes": 29580
+   }
+  ],
+  "startedBrowser": 4,
+  "read": true,
+  "want": 27,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 1
+ },
+ {
+  "label": "opus-medium",
+  "at": "models/opus-medium/alone/r1/race",
+  "brief": "race",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "opus",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 884.2,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-opus-5-6",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 95,
+  "apiSeconds": 776.9,
+  "costUSD": 3.6364891999999998,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 48,
+   "cacheRead": 1862306,
+   "cacheWrite": 166757,
+   "output": 96489,
+   "session": 2125600,
+   "thinking": 37265,
+   "content": 46332,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 87126,
+  "requests": 24,
+  "tools": {
+   "Bash": 29,
+   "Glob": 2,
+   "Write": 21,
+   "Read": 33,
+   "Edit": 1
+  },
+  "filesMade": [
+   {
+    "file": "document.html",
+    "bytes": 22748
+   },
+   {
+    "file": "game.html",
+    "bytes": 32304
+   },
+   {
+    "file": "index.html",
+    "bytes": 33422
+   },
+   {
+    "file": "source/__pycache__/outlines.cpython-314.pyc",
+    "bytes": 15525
+   },
+   {
+    "file": "source/base.css",
+    "bytes": 2006
+   },
+   {
+    "file": "source/basin.ttf",
+    "bytes": 8920
+   },
+   {
+    "file": "source/build.py",
+    "bytes": 535
+   },
+   {
+    "file": "source/document.src.html",
+    "bytes": 6982
+   },
+   {
+    "file": "source/font.py",
+    "bytes": 13474
+   },
+   {
+    "file": "source/game.src.html",
+    "bytes": 16538
+   },
+   {
+    "file": "source/index.src.html",
+    "bytes": 17656
+   },
+   {
+    "file": "source/outlines.py",
+    "bytes": 6256
+   },
+   {
+    "file": "source/runner.js",
+    "bytes": 1890
+   },
+   {
+    "file": "source/specimen.png",
+    "bytes": 63052
+   }
+  ],
+  "startedBrowser": 11,
+  "read": true,
+  "want": 32,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "opus-medium",
+  "at": "models/opus-medium/alone/r1/perfume",
+  "brief": "perfume",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "opus",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 1030.4,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-opus-5-6",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 48,
+  "apiSeconds": 822.8,
+  "costUSD": 3.3312448,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 32,
+   "cacheRead": 1248204,
+   "cacheWrite": 132302,
+   "output": 101153,
+   "session": 1481691,
+   "thinking": 32675,
+   "content": 61868,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 105492,
+  "requests": 16,
+  "tools": {
+   "Bash": 24,
+   "Write": 10,
+   "Read": 12,
+   "Glob": 1
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": "_check/a.png",
+    "bytes": 1128897
+   },
+   {
+    "file": "_check/a.png.json",
+    "bytes": 2588
+   },
+   {
+    "file": "_check/e1.py",
+    "bytes": 3565
+   },
+   {
+    "file": "_check/e2.py",
+    "bytes": 3435
+   },
+   {
+    "file": "_check/e3.py",
+    "bytes": 1182
+   },
+   {
+    "file": "_check/last.py",
+    "bytes": 855
+   },
+   {
+    "file": "_check/layout.js",
+    "bytes": 4665
+   },
+   {
+    "file": "_check/r.js",
+    "bytes": 18784
+   },
+   {
+    "file": "_check/shots.js",
+    "bytes": 509
+   },
+   {
+    "file": "_check/t.py",
+    "bytes": 969
+   },
+   {
+    "file": "_check/w.png",
+    "bytes": 398681
+   },
+   {
+    "file": "_check/w_0.png",
+    "bytes": 264631
+   },
+   {
+    "file": "_check/w_0.png.json",
+    "bytes": 2581
+   },
+   {
+    "file": "_check/w_1.png",
+    "bytes": 119734
+   },
+   {
+    "file": "_check/w_1.png.json",
+    "bytes": 2654
+   },
+   {
+    "file": "_check/x0.png",
+    "bytes": 1296981
+   },
+   {
+    "file": "_check/x0_0.png",
+    "bytes": 1292015
+   },
+   {
+    "file": "_check/x0_0.png.json",
+    "bytes": 2588
+   },
+   {
+    "file": "_check/x1.png",
+    "bytes": 1346969
+   },
+   {
+    "file": "_check/x1_0.png",
+    "bytes": 616986
+   },
+   {
+    "file": "_check/x1_0.png.json",
+    "bytes": 2592
+   },
+   {
+    "file": "_check/x1_1.png",
+    "bytes": 702723
+   },
+   {
+    "file": "_check/x1_1.png.json",
+    "bytes": 2592
+   },
+   {
+    "file": "_check/x2.png",
+    "bytes": 1198922
+   },
+   {
+    "file": "_check/x2_0.png",
+    "bytes": 672327
+   },
+   {
+    "file": "_check/x2_0.png.json",
+    "bytes": 2615
+   },
+   {
+    "file": "_check/x2_1.png",
+    "bytes": 476961
+   },
+   {
+    "file": "_check/x2_1.png.json",
+    "bytes": 2616
+   },
+   {
+    "file": "_check/x3.png",
+    "bytes": 937755
+   },
+   {
+    "file": "_check/x3_0.png",
+    "bytes": 398176
+   },
+   {
+    "file": "_check/x3_0.png.json",
+    "bytes": 2592
+   },
+   {
+    "file": "_check/x3_1.png",
+    "bytes": 506259
+   },
+   {
+    "file": "_check/x3_1.png.json",
+    "bytes": 2592
+   },
+   {
+    "file": "_check/x4.png",
+    "bytes": 1082613
+   },
+   {
+    "file": "_check/x4_0.png",
+    "bytes": 1078901
+   },
+   {
+    "file": "_check/x4_0.png.json",
+    "bytes": 2591
+   },
+   {
+    "file": "_check/y1.png",
+    "bytes": 1026666
+   },
+   {
+    "file": "_check/y1_0.png",
+    "bytes": 501638
+   },
+   {
+    "file": "_check/y1_0.png.json",
+    "bytes": 2616
+   },
+   {
+    "file": "_check/y1_1.png",
+    "bytes": 484124
+   },
+   {
+    "file": "_check/y1_1.png.json",
+    "bytes": 2594
+   },
+   {
+    "file": "_check/y2.png",
+    "bytes": 1072413
+   },
+   {
+    "file": "_check/y2_0.png",
+    "bytes": 529785
+   },
+   {
+    "file": "_check/y2_0.png.json",
+    "bytes": 2594
+   },
+   {
+    "file": "_check/y2_1.png",
+    "bytes": 511545
+   },
+   {
+    "file": "_check/y2_1.png.json",
+    "bytes": 2594
+   },
+   {
+    "file": "_check/y3.png",
+    "bytes": 2157776
+   },
+   {
+    "file": "_check/y3_0.png",
+    "bytes": 510582
+   },
+   {
+    "file": "_check/y3_0.png.json",
+    "bytes": 2635
+   },
+   {
+    "file": "_check/y3_1.png",
+    "bytes": 510759
+   },
+   {
+    "file": "_check/y3_1.png.json",
+    "bytes": 2638
+   },
+   {
+    "file": "_check/y3_2.png",
+    "bytes": 589421
+   },
+   {
+    "file": "_check/y3_2.png.json",
+    "bytes": 2638
+   },
+   {
+    "file": "_check/y3_3.png",
+    "bytes": 440364
+   },
+   {
+    "file": "_check/y3_3.png.json",
+    "bytes": 2667
+   },
+   {
+    "file": "_check/z1.png",
+    "bytes": 2042026
+   },
+   {
+    "file": "_check/z1_0.png",
+    "bytes": 1156566
+   },
+   {
+    "file": "_check/z1_0.png.json",
+    "bytes": 2637
+   },
+   {
+    "file": "_check/z1_1.png",
+    "bytes": 324407
+   },
+   {
+    "file": "_check/z1_1.png.json",
+    "bytes": 2644
+   },
+   {
+    "file": "_check/z1_2.png",
+    "bytes": 438500
+   },
+   {
+    "file": "_check/z1_2.png.json",
+    "bytes": 2652
+   },
+   {
+    "file": "_check/z2.png",
+    "bytes": 1873781
+   },
+   {
+    "file": "_check/z2_0.png",
+    "bytes": 415615
+   },
+   {
+    "file": "_check/z2_0.png.json",
+    "bytes": 2652
+   },
+   {
+    "file": "_check/z2_1.png",
+    "bytes": 432446
+   },
+   {
+    "file": "_check/z2_1.png.json",
+    "bytes": 2652
+   },
+   {
+    "file": "_check/z2_2.png",
+    "bytes": 433292
+   },
+   {
+    "file": "_check/z2_2.png.json",
+    "bytes": 2652
+   },
+   {
+    "file": "_check/z2_3.png",
+    "bytes": 501435
+   },
+   {
+    "file": "_check/z2_3.png.json",
+    "bytes": 2669
+   },
+   {
+    "file": "_check/z3.png",
+    "bytes": 2725024
+   },
+   {
+    "file": "_check/z3_0.png",
+    "bytes": 1581896
+   },
+   {
+    "file": "_check/z3_0.png.json",
+    "bytes": 2415
+   },
+   {
+    "file": "_check/z3_1.png",
+    "bytes": 1042462
+   },
+   {
+    "file": "_check/z3_1.png.json",
+    "bytes": 2512
+   },
+   {
+    "file": "index.html",
+    "bytes": 49020
+   }
+  ],
+  "read": true,
+  "want": 12,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 1
+ },
+ {
+  "label": "opus-medium",
+  "at": "models/opus-medium/alone/r1/clocks",
+  "brief": "clocks",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "opus",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 1.9,
+  "mostAtOnceHere": 1,
+  "exit": 1,
+  "timedOut": false,
+  "model": "claude-opus-5-6",
+  "client": "Claude Code 2.1.358",
+  "result": "refused",
+  "turns": 1,
+  "apiSeconds": null,
+  "costUSD": 0,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 0,
+   "cacheRead": 0,
+   "cacheWrite": 0,
+   "output": 0,
+   "session": 0,
+   "thinking": 0,
+   "content": 0,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 0,
+  "requests": 0,
+  "tools": {},
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [],
+  "read": false,
+  "want": 0,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "opus-medium",
+  "at": "models/opus-medium/goldbeater/r1/wine",
+  "brief": "wine",
+  "arm": "goldbeater",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "opus",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 22.8,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-opus-5-6",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 2,
+  "apiSeconds": 18.4,
+  "costUSD": 0.2026364,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 4,
+   "cacheRead": 17182,
+   "cacheWrite": 19043,
+   "output": 2342,
+   "session": 38571,
+   "thinking": 204,
+   "content": 1664,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 3572,
+  "requests": 2,
+  "tools": {
+   "mcp__goldbeater__make": 1
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/doc.json",
+    "bytes": 1891
+   },
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 68
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 2276
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2054
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 2006
+   },
+   {
+    "file": "document.html",
+    "bytes": 22736
+   },
+   {
+    "file": "index.html",
+    "bytes": 52649
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "366c544"
+  },
+  "read": true,
+  "want": 36,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "opus-medium",
+  "at": "models/opus-medium/goldbeater/r1/boats",
+  "brief": "boats",
+  "arm": "goldbeater",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "opus",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 199.4,
+  "mostAtOnceHere": 1,
+  "exit": null,
+  "timedOut": false,
+  "closedAfterEnd": true,
+  "model": "claude-opus-5-6",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 14,
+  "apiSeconds": 73.3,
+  "costUSD": 0.2951106,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 16,
+   "cacheRead": 159013,
+   "cacheWrite": 19643,
+   "output": 5305,
+   "session": 183977,
+   "thinking": 660,
+   "content": 2757,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 4764,
+  "requests": 8,
+  "tools": {
+   "Bash": 4,
+   "mcp__goldbeater__make": 2,
+   "mcp__goldbeater__slots": 1,
+   "Grep": 4,
+   "mcp__goldbeater__check": 2
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/backup/23b691ad7e036fd9-dashboard.html",
+    "bytes": 32597
+   },
+   {
+    "file": ".goldbeater/backup/ab502c913dc33ad4-dashboard.json",
+    "bytes": 114
+   },
+   {
+    "file": ".goldbeater/dashboard.json",
+    "bytes": 1952
+   },
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 69
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 1846
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2071
+   },
+   {
+    "file": "dashboard.html",
+    "bytes": 30827
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 2016
+   },
+   {
+    "file": "index.html",
+    "bytes": 52836
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "366c544"
+  },
+  "read": true,
+  "want": 33,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "opus-medium",
+  "at": "models/opus-medium/goldbeater/r1/dental",
+  "brief": "dental",
+  "arm": "goldbeater",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "opus",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 18.8,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-opus-5-6",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 3,
+  "apiSeconds": 17.4,
+  "costUSD": 0.1349348,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 6,
+   "cacheRead": 45374,
+   "cacheWrite": 10362,
+   "output": 2147,
+   "session": 57889,
+   "thinking": 95,
+   "content": 1526,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 3016,
+  "requests": 3,
+  "tools": {
+   "mcp__goldbeater__make": 2
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/app.json",
+    "bytes": 1345
+   },
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 63
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 2260
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2045
+   },
+   {
+    "file": "app.html",
+    "bytes": 53050
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 1985
+   },
+   {
+    "file": "index.html",
+    "bytes": 52383
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "e355532"
+  },
+  "read": true,
+  "want": 25,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 1
+ },
+ {
+  "label": "opus-medium",
+  "at": "models/opus-medium/goldbeater/r1/ledger",
+  "brief": "ledger",
+  "arm": "goldbeater",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "opus",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 21.8,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-opus-5-6",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 2,
+  "apiSeconds": 20.6,
+  "costUSD": 0.13920680000000002,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 4,
+   "cacheRead": 26214,
+   "cacheWrite": 10476,
+   "output": 2507,
+   "session": 39201,
+   "thinking": 238,
+   "content": 1866,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 4582,
+  "requests": 2,
+  "tools": {
+   "mcp__goldbeater__make": 1
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 153
+   },
+   {
+    "file": ".goldbeater/readme.json",
+    "bytes": 1631
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 3587
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2079
+   },
+   {
+    "file": "README.md",
+    "bytes": 1592
+   },
+   {
+    "file": "assets/banner-dark.svg",
+    "bytes": 26057
+   },
+   {
+    "file": "assets/banner-light.svg",
+    "bytes": 26057
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 2020
+   },
+   {
+    "file": "index.html",
+    "bytes": 54907
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "e355532"
+  },
+  "read": true,
+  "want": 27,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 1
+ },
+ {
+  "label": "opus-medium",
+  "at": "models/opus-medium/goldbeater/r1/race",
+  "brief": "race",
+  "arm": "goldbeater",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "opus",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 62.9,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-opus-5-6",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 11,
+  "apiSeconds": 61.4,
+  "costUSD": 0.594475,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 14,
+   "cacheRead": 181875,
+   "cacheWrite": 53498,
+   "output": 6503,
+   "session": 241890,
+   "thinking": 1865,
+   "content": 2659,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 5325,
+  "requests": 7,
+  "tools": {
+   "mcp__goldbeater__make": 1,
+   "Bash": 1,
+   "Grep": 3,
+   "Read": 3,
+   "Edit": 2
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/doc.json",
+    "bytes": 1547
+   },
+   {
+    "file": ".goldbeater/game.json",
+    "bytes": 176
+   },
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 99
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 2749
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2102
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 1995
+   },
+   {
+    "file": "document.html",
+    "bytes": 24405
+   },
+   {
+    "file": "game.html",
+    "bytes": 48448
+   },
+   {
+    "file": "index.html",
+    "bytes": 53363
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "e355532"
+  },
+  "read": true,
+  "want": 32,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "opus-medium",
+  "at": "models/opus-medium/goldbeater/r1/perfume",
+  "brief": "perfume",
+  "arm": "goldbeater",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "opus",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 2.3,
+  "mostAtOnceHere": 1,
+  "exit": 1,
+  "timedOut": false,
+  "model": "claude-opus-5-6",
+  "client": "Claude Code 2.1.358",
+  "result": "refused",
+  "turns": 1,
+  "apiSeconds": null,
+  "costUSD": 0,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 0,
+   "cacheRead": 0,
+   "cacheWrite": 0,
+   "output": 0,
+   "session": 0,
+   "thinking": 0,
+   "content": 0,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 0,
+  "requests": 0,
+  "tools": {},
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "bbefdba"
+  },
+  "read": false,
+  "want": 0,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "sonnet-medium",
+  "at": "models/sonnet-medium/alone/r1/wine",
+  "brief": "wine",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "sonnet",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 97.6,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-sonnet-5-6",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 6,
+  "apiSeconds": 81.3,
+  "costUSD": 0.22492990000000002,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 10,
+   "cacheRead": 84599,
+   "cacheWrite": 21220,
+   "output": 13157,
+   "session": 118986,
+   "thinking": 3339,
+   "content": 8208,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 17873,
+  "requests": 5,
+  "tools": {
+   "Bash": 3,
+   "Write": 2
+  },
+  "filesMade": [
+   {
+    "file": "document.html",
+    "bytes": 7475
+   },
+   {
+    "file": "index.html",
+    "bytes": 9431
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 36,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "sonnet-medium",
+  "at": "models/sonnet-medium/alone/r1/boats",
+  "brief": "boats",
+  "arm": "alone",
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "sonnet",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 151.8,
+  "parallel": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-sonnet-5-6",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 19,
+  "apiSeconds": 146.2,
+  "costUSD": 0.3991712,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 18,
+   "cacheRead": 228512,
+   "cacheWrite": 38671,
+   "output": 22160,
+   "session": 289361,
+   "thinking": 4258,
+   "content": 15077,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 32257,
+  "requests": 9,
+  "tools": {
+   "Bash": 8,
+   "Skill": 1,
+   "Read": 1,
+   "Write": 4,
+   "Edit": 3
+  },
+  "filesMade": [
+   {
+    "file": "build.py",
+    "bytes": 1782
+   },
+   {
+    "file": "dashboard.html",
+    "bytes": 15380
+   },
+   {
+    "file": "index.html",
+    "bytes": 16114
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 33,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 1
+ },
+ {
+  "label": "sonnet-medium",
+  "at": "models/sonnet-medium/alone/r1/dental",
+  "brief": "dental",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "sonnet",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 154.9,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-sonnet-5-6",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 7,
+  "apiSeconds": 139.4,
+  "costUSD": 0.39159579999999994,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 10,
+   "cacheRead": 120178,
+   "cacheWrite": 33062,
+   "output": 24731,
+   "session": 177981,
+   "thinking": 4903,
+   "content": 17480,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 39761,
+  "requests": 5,
+  "tools": {
+   "Bash": 3,
+   "Write": 2,
+   "Grep": 1
+  },
+  "filesMade": [
+   {
+    "file": "app.html",
+    "bytes": 23426
+   },
+   {
+    "file": "index.html",
+    "bytes": 15339
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 25,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "sonnet-medium",
+  "at": "models/sonnet-medium/alone/r1/ledger",
+  "brief": "ledger",
+  "arm": "alone",
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "sonnet",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 126.1,
+  "parallel": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-sonnet-5-6",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 7,
+  "apiSeconds": 124.7,
+  "costUSD": 0.26615890000000003,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 10,
+   "cacheRead": 86309,
+   "cacheWrite": 23892,
+   "output": 16194,
+   "session": 126405,
+   "thinking": 4723,
+   "content": 9581,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 22094,
+  "requests": 5,
+  "tools": {
+   "Bash": 1,
+   "Glob": 1,
+   "Write": 3,
+   "Edit": 1
+  },
+  "filesMade": [
+   {
+    "file": "README.md",
+    "bytes": 1684
+   },
+   {
+    "file": "assets/banner.svg",
+    "bytes": 1128
+   },
+   {
+    "file": "index.html",
+    "bytes": 19261
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 27,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 1
+ },
+ {
+  "label": "sonnet-medium",
+  "at": "models/sonnet-medium/alone/r1/race",
+  "brief": "race",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "sonnet",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 314.1,
+  "mostAtOnceHere": 3,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-sonnet-5-6",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 44,
+  "apiSeconds": 285.5,
+  "costUSD": 0.8167015000000001,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 34,
+   "cacheRead": 734995,
+   "cacheWrite": 69996,
+   "output": 46315,
+   "session": 851340,
+   "thinking": 13967,
+   "content": 27920,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 54357,
+  "requests": 17,
+  "tools": {
+   "Bash": 27,
+   "Write": 9,
+   "Read": 4
+  },
+  "filesMade": [
+   {
+    "file": "document.html",
+    "bytes": 14538
+   },
+   {
+    "file": "game.html",
+    "bytes": 25032
+   },
+   {
+    "file": "index.html",
+    "bytes": 40837
+   },
+   {
+    "file": "src/brand.js",
+    "bytes": 6081
+   },
+   {
+    "file": "src/build.js",
+    "bytes": 18410
+   },
+   {
+    "file": "src/game-page.js",
+    "bytes": 4902
+   },
+   {
+    "file": "src/game.js",
+    "bytes": 11923
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 32,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "sonnet-medium",
+  "at": "models/sonnet-medium/alone/r1/perfume",
+  "brief": "perfume",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "sonnet",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 212.7,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-sonnet-5-6",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 7,
+  "apiSeconds": 208.6,
+  "costUSD": 0.5341268,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 12,
+   "cacheRead": 178508,
+   "cacheWrite": 43378,
+   "output": 34274,
+   "session": 256172,
+   "thinking": 10420,
+   "content": 21261,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 39114,
+  "requests": 6,
+  "tools": {
+   "Bash": 3,
+   "Write": 1,
+   "Edit": 1,
+   "Glob": 1
+  },
+  "filesMade": [
+   {
+    "file": "index.html",
+    "bytes": 38118
+   }
+  ],
+  "startedBrowser": 0,
+  "read": true,
+  "want": 12,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 2
+ },
+ {
+  "label": "sonnet-medium",
+  "at": "models/sonnet-medium/alone/r1/clocks",
+  "brief": "clocks",
+  "arm": "alone",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "sonnet",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 237.8,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-sonnet-5-6",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 14,
+  "apiSeconds": 234.1,
+  "costUSD": 0.6283161999999999,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 18,
+   "cacheRead": 378702,
+   "cacheWrite": 48865,
+   "output": 39495,
+   "session": 467080,
+   "thinking": 9677,
+   "content": 25623,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 52834,
+  "requests": 9,
+  "tools": {
+   "Write": 2,
+   "Bash": 3,
+   "Edit": 6,
+   "Grep": 1,
+   "Read": 1
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": "index.html",
+    "bytes": 44898
+   }
+  ],
+  "read": true,
+  "want": 11,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "sonnet-medium",
+  "at": "models/sonnet-medium/goldbeater/r1/wine",
+  "brief": "wine",
+  "arm": "goldbeater",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "sonnet",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 15.4,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-sonnet-5-6",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 2,
+  "apiSeconds": 14.2,
+  "costUSD": 0.1001438,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 4,
+   "cacheRead": 17538,
+   "cacheWrite": 19218,
+   "output": 2151,
+   "session": 38911,
+   "thinking": 289,
+   "content": 1481,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 3051,
+  "requests": 2,
+  "tools": {
+   "mcp__goldbeater__make": 1
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/doc.json",
+    "bytes": 1629
+   },
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 68
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 1983
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2054
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 2006
+   },
+   {
+    "file": "document.html",
+    "bytes": 22443
+   },
+   {
+    "file": "index.html",
+    "bytes": 52239
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "89610e5"
+  },
+  "read": true,
+  "want": 36,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "sonnet-medium",
+  "at": "models/sonnet-medium/goldbeater/r1/boats",
+  "brief": "boats",
+  "arm": "goldbeater",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "sonnet",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 23.3,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-sonnet-5-6",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 4,
+  "apiSeconds": 18.9,
+  "costUSD": 0.0802597,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 8,
+   "cacheRead": 67237,
+   "cacheWrite": 12050,
+   "output": 2532,
+   "session": 81827,
+   "thinking": 811,
+   "content": 1142,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 2180,
+  "requests": 4,
+  "tools": {
+   "Bash": 2,
+   "mcp__goldbeater__make": 1
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/dashboard.json",
+    "bytes": 123
+   },
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 69
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 2044
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2071
+   },
+   {
+    "file": "dashboard.html",
+    "bytes": 32660
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 2016
+   },
+   {
+    "file": "index.html",
+    "bytes": 52895
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "89610e5"
+  },
+  "read": true,
+  "want": 33,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "sonnet-medium",
+  "at": "models/sonnet-medium/goldbeater/r1/dental",
+  "brief": "dental",
+  "arm": "goldbeater",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "sonnet",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 12.5,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-sonnet-5-6",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 2,
+  "apiSeconds": 11.2,
+  "costUSD": 0.059293200000000004,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 4,
+   "cacheRead": 27072,
+   "cacheWrite": 9767,
+   "output": 1751,
+   "session": 38594,
+   "thinking": 136,
+   "content": 1229,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 2409,
+  "requests": 2,
+  "tools": {
+   "mcp__goldbeater__make": 1
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/app.json",
+    "bytes": 1279
+   },
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 63
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 1763
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2049
+   },
+   {
+    "file": "app.html",
+    "bytes": 53050
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 1985
+   },
+   {
+    "file": "index.html",
+    "bytes": 51738
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "89610e5"
+  },
+  "read": true,
+  "want": 25,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 1
+ },
+ {
+  "label": "sonnet-medium",
+  "at": "models/sonnet-medium/goldbeater/r1/ledger",
+  "brief": "ledger",
+  "arm": "goldbeater",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "sonnet",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 14.9,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-sonnet-5-6",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 2,
+  "apiSeconds": 13.6,
+  "costUSD": 0.0632017,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 4,
+   "cacheRead": 26897,
+   "cacheWrite": 9881,
+   "output": 2098,
+   "session": 38880,
+   "thinking": 174,
+   "content": 1555,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 3848,
+  "requests": 2,
+  "tools": {
+   "mcp__goldbeater__make": 1
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 153
+   },
+   {
+    "file": ".goldbeater/readme.json",
+    "bytes": 1328
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 2968
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2157
+   },
+   {
+    "file": "README.md",
+    "bytes": 1417
+   },
+   {
+    "file": "assets/banner-dark.svg",
+    "bytes": 26057
+   },
+   {
+    "file": "assets/banner-light.svg",
+    "bytes": 26057
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 2020
+   },
+   {
+    "file": "index.html",
+    "bytes": 54284
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "89610e5"
+  },
+  "read": true,
+  "want": 27,
+  "lost": [
+   "Small firms and bookkeepers"
+  ],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "sonnet-medium",
+  "at": "models/sonnet-medium/goldbeater/r1/race",
+  "brief": "race",
+  "arm": "goldbeater",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "sonnet",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 14.9,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-sonnet-5-6",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 2,
+  "apiSeconds": 13.7,
+  "costUSD": 0.0627134,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 4,
+   "cacheRead": 26854,
+   "cacheWrite": 9710,
+   "output": 2118,
+   "session": 38686,
+   "thinking": 350,
+   "content": 1414,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 2858,
+  "requests": 2,
+  "tools": {
+   "mcp__goldbeater__make": 1
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/art.json",
+    "bytes": 2
+   },
+   {
+    "file": ".goldbeater/doc.json",
+    "bytes": 1045
+   },
+   {
+    "file": ".goldbeater/game.json",
+    "bytes": 205
+   },
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 164
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 2068
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2102
+   },
+   {
+    "file": "artwork.js",
+    "bytes": 5183
+   },
+   {
+    "file": "artwork.svg",
+    "bytes": 17280
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 1995
+   },
+   {
+    "file": "document.html",
+    "bytes": 22679
+   },
+   {
+    "file": "game.html",
+    "bytes": 48469
+   },
+   {
+    "file": "index.html",
+    "bytes": 52653
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "89610e5"
+  },
+  "read": true,
+  "want": 32,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "sonnet-medium",
+  "at": "models/sonnet-medium/goldbeater/r1/perfume",
+  "brief": "perfume",
+  "arm": "goldbeater",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "sonnet",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 233.2,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-sonnet-5-6",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 11,
+  "apiSeconds": 223.9,
+  "costUSD": 0.6615607,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 18,
+   "cacheRead": 290087,
+   "cacheWrite": 59184,
+   "output": 39578,
+   "session": 388867,
+   "thinking": 7104,
+   "content": 29409,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 54388,
+  "requests": 9,
+  "tools": {
+   "mcp__goldbeater__make": 1,
+   "Bash": 5,
+   "mcp__goldbeater__check": 2,
+   "Read": 1,
+   "Write": 1
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/art.json",
+    "bytes": 2
+   },
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 98
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 1109
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2097
+   },
+   {
+    "file": "artwork.js",
+    "bytes": 5708
+   },
+   {
+    "file": "artwork.svg",
+    "bytes": 40781
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 2020
+   },
+   {
+    "file": "index.html",
+    "bytes": 26363
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "bdc3a6d"
+  },
+  "read": true,
+  "want": 12,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 0
+ },
+ {
+  "label": "sonnet-medium",
+  "at": "models/sonnet-medium/goldbeater/r1/clocks",
+  "brief": "clocks",
+  "arm": "goldbeater",
+  "repeat": 1,
+  "smoke": false,
+  "provider": "claude",
+  "asked": {
+   "model": "sonnet",
+   "effort": "medium"
+  },
+  "date": "2026-12-29",
+  "wallSeconds": 164.7,
+  "mostAtOnceHere": 1,
+  "exit": 0,
+  "timedOut": false,
+  "model": "claude-sonnet-5-6",
+  "client": "Claude Code 2.1.358",
+  "result": "success",
+  "turns": 14,
+  "apiSeconds": 144.8,
+  "costUSD": 0.4192745,
+  "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+  "tokens": {
+   "input": 18,
+   "cacheRead": 257925,
+   "cacheWrite": 35034,
+   "output": 25331,
+   "session": 318308,
+   "thinking": 3819,
+   "content": 18578,
+   "repliesAddUp": true
+  },
+  "contentCharacters": 38110,
+  "requests": 9,
+  "tools": {
+   "mcp__goldbeater__make": 1,
+   "Bash": 5,
+   "Read": 1,
+   "Write": 2,
+   "mcp__goldbeater__check": 2,
+   "Edit": 2
+  },
+  "startedBrowser": 0,
+  "noBrowserRule": true,
+  "newChromeCrashReports": 0,
+  "filesMade": [
+   {
+    "file": ".goldbeater/art.json",
+    "bytes": 2
+   },
+   {
+    "file": ".goldbeater/made.json",
+    "bytes": 98
+   },
+   {
+    "file": ".goldbeater/site.json",
+    "bytes": 1095
+   },
+   {
+    "file": "DESIGN.md",
+    "bytes": 2074
+   },
+   {
+    "file": "artwork.js",
+    "bytes": 5705
+   },
+   {
+    "file": "artwork.svg",
+    "bytes": 40587
+   },
+   {
+    "file": "design.tokens.json",
+    "bytes": 2021
+   },
+   {
+    "file": "goldbeater-version.html",
+    "bytes": 57893
+   },
+   {
+    "file": "index.html",
+    "bytes": 17505
+   }
+  ],
+  "goldbeater": {
+   "load": "plugin",
+   "commit": "bdc3a6d"
+  },
+  "read": true,
+  "want": 11,
+  "lost": [],
+  "broken": [],
+  "unsure": [],
+  "unopened": 0,
+  "notMade": [],
+  "findings": 1
+ }
+]

@@ -1,0 +1,52 @@
+{
+ "brief": "perfume",
+ "arm": "alone",
+ "repeat": 1,
+ "smoke": false,
+ "provider": "claude",
+ "asked": {
+  "model": "sonnet",
+  "effort": "medium"
+ },
+ "date": "2026-12-29",
+ "wallSeconds": 212.7,
+ "mostAtOnceHere": 1,
+ "exit": 0,
+ "timedOut": false,
+ "model": "claude-sonnet-5-6",
+ "client": "Claude Code 2.1.358",
+ "result": "success",
+ "turns": 7,
+ "apiSeconds": 208.6,
+ "costUSD": 0.5341268,
+ "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+ "tokens": {
+  "input": 12,
+  "cacheRead": 178508,
+  "cacheWrite": 43378,
+  "output": 34274,
+  "session": 256172,
+  "thinking": 10420,
+  "content": 21261,
+  "repliesAddUp": true
+ },
+ "contentCharacters": 39114,
+ "requests": 6,
+ "tools": {
+  "Bash": 3,
+  "Write": 1,
+  "Edit": 1,
+  "Glob": 1
+ },
+ "loaded": {
+  "plugins": [],
+  "mcp": []
+ },
+ "filesMade": [
+  {
+   "file": "index.html",
+   "bytes": 38118
+  }
+ ],
+ "startedBrowser": 0
+}

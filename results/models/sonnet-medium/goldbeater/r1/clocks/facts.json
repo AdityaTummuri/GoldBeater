@@ -1,0 +1,17 @@
+{
+ "brief": "clocks",
+ "arm": "goldbeater",
+ "model": "claude-sonnet-5-6",
+ "pages": {
+  "index.html": {
+   "made": true,
+   "readFrom": "jsdom",
+   "notSettled": [],
+   "facts": 11,
+   "shown": 11,
+   "onlyInCode": [],
+   "missing": [],
+   "scriptErrors": null
+  }
+ }
+}

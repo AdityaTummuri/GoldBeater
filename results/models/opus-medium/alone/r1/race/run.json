@@ -1,0 +1,105 @@
+{
+ "brief": "race",
+ "arm": "alone",
+ "repeat": 1,
+ "smoke": false,
+ "provider": "claude",
+ "asked": {
+  "model": "opus",
+  "effort": "medium"
+ },
+ "date": "2026-12-29",
+ "wallSeconds": 884.2,
+ "mostAtOnceHere": 1,
+ "exit": 0,
+ "timedOut": false,
+ "model": "claude-opus-5-6",
+ "client": "Claude Code 2.1.358",
+ "result": "success",
+ "turns": 95,
+ "apiSeconds": 776.9,
+ "costUSD": 3.6364891999999998,
+ "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+ "tokens": {
+  "input": 48,
+  "cacheRead": 1862306,
+  "cacheWrite": 166757,
+  "output": 96489,
+  "session": 2125600,
+  "thinking": 37265,
+  "content": 46332,
+  "repliesAddUp": true
+ },
+ "contentCharacters": 87126,
+ "requests": 24,
+ "tools": {
+  "Bash": 29,
+  "Glob": 2,
+  "Write": 21,
+  "Read": 33,
+  "Edit": 1
+ },
+ "loaded": {
+  "plugins": [],
+  "mcp": []
+ },
+ "filesMade": [
+  {
+   "file": "document.html",
+   "bytes": 22748
+  },
+  {
+   "file": "game.html",
+   "bytes": 32304
+  },
+  {
+   "file": "index.html",
+   "bytes": 33422
+  },
+  {
+   "file": "source/__pycache__/outlines.cpython-314.pyc",
+   "bytes": 15525
+  },
+  {
+   "file": "source/base.css",
+   "bytes": 2006
+  },
+  {
+   "file": "source/basin.ttf",
+   "bytes": 8920
+  },
+  {
+   "file": "source/build.py",
+   "bytes": 535
+  },
+  {
+   "file": "source/document.src.html",
+   "bytes": 6982
+  },
+  {
+   "file": "source/font.py",
+   "bytes": 13474
+  },
+  {
+   "file": "source/game.src.html",
+   "bytes": 16538
+  },
+  {
+   "file": "source/index.src.html",
+   "bytes": 17656
+  },
+  {
+   "file": "source/outlines.py",
+   "bytes": 6256
+  },
+  {
+   "file": "source/runner.js",
+   "bytes": 1890
+  },
+  {
+   "file": "source/specimen.png",
+   "bytes": 63052
+  }
+ ],
+ "startedBrowser": 11
+}

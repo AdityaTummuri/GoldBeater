@@ -1,0 +1,358 @@
+{
+ "brief": "perfume",
+ "arm": "alone",
+ "repeat": 1,
+ "smoke": false,
+ "provider": "claude",
+ "asked": {
+  "model": "opus",
+  "effort": "medium"
+ },
+ "date": "2026-12-29",
+ "wallSeconds": 1030.4,
+ "mostAtOnceHere": 1,
+ "exit": 0,
+ "timedOut": false,
+ "model": "claude-opus-5-6",
+ "client": "Claude Code 2.1.358",
+ "result": "success",
+ "turns": 48,
+ "apiSeconds": 822.8,
+ "costUSD": 3.3312448,
+ "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+ "tokens": {
+  "input": 32,
+  "cacheRead": 1248204,
+  "cacheWrite": 132302,
+  "output": 101153,
+  "session": 1481691,
+  "thinking": 32675,
+  "content": 61868,
+  "repliesAddUp": true
+ },
+ "contentCharacters": 105492,
+ "requests": 16,
+ "tools": {
+  "Bash": 24,
+  "Write": 10,
+  "Read": 12,
+  "Glob": 1
+ },
+ "startedBrowser": 0,
+ "loaded": {
+  "plugins": [],
+  "mcp": []
+ },
+ "noBrowserRule": true,
+ "newChromeCrashReports": 0,
+ "filesMade": [
+  {
+   "file": "_check/a.png",
+   "bytes": 1128897
+  },
+  {
+   "file": "_check/a.png.json",
+   "bytes": 2588
+  },
+  {
+   "file": "_check/e1.py",
+   "bytes": 3565
+  },
+  {
+   "file": "_check/e2.py",
+   "bytes": 3435
+  },
+  {
+   "file": "_check/e3.py",
+   "bytes": 1182
+  },
+  {
+   "file": "_check/last.py",
+   "bytes": 855
+  },
+  {
+   "file": "_check/layout.js",
+   "bytes": 4665
+  },
+  {
+   "file": "_check/r.js",
+   "bytes": 18784
+  },
+  {
+   "file": "_check/shots.js",
+   "bytes": 509
+  },
+  {
+   "file": "_check/t.py",
+   "bytes": 969
+  },
+  {
+   "file": "_check/w.png",
+   "bytes": 398681
+  },
+  {
+   "file": "_check/w_0.png",
+   "bytes": 264631
+  },
+  {
+   "file": "_check/w_0.png.json",
+   "bytes": 2581
+  },
+  {
+   "file": "_check/w_1.png",
+   "bytes": 119734
+  },
+  {
+   "file": "_check/w_1.png.json",
+   "bytes": 2654
+  },
+  {
+   "file": "_check/x0.png",
+   "bytes": 1296981
+  },
+  {
+   "file": "_check/x0_0.png",
+   "bytes": 1292015
+  },
+  {
+   "file": "_check/x0_0.png.json",
+   "bytes": 2588
+  },
+  {
+   "file": "_check/x1.png",
+   "bytes": 1346969
+  },
+  {
+   "file": "_check/x1_0.png",
+   "bytes": 616986
+  },
+  {
+   "file": "_check/x1_0.png.json",
+   "bytes": 2592
+  },
+  {
+   "file": "_check/x1_1.png",
+   "bytes": 702723
+  },
+  {
+   "file": "_check/x1_1.png.json",
+   "bytes": 2592
+  },
+  {
+   "file": "_check/x2.png",
+   "bytes": 1198922
+  },
+  {
+   "file": "_check/x2_0.png",
+   "bytes": 672327
+  },
+  {
+   "file": "_check/x2_0.png.json",
+   "bytes": 2615
+  },
+  {
+   "file": "_check/x2_1.png",
+   "bytes": 476961
+  },
+  {
+   "file": "_check/x2_1.png.json",
+   "bytes": 2616
+  },
+  {
+   "file": "_check/x3.png",
+   "bytes": 937755
+  },
+  {
+   "file": "_check/x3_0.png",
+   "bytes": 398176
+  },
+  {
+   "file": "_check/x3_0.png.json",
+   "bytes": 2592
+  },
+  {
+   "file": "_check/x3_1.png",
+   "bytes": 506259
+  },
+  {
+   "file": "_check/x3_1.png.json",
+   "bytes": 2592
+  },
+  {
+   "file": "_check/x4.png",
+   "bytes": 1082613
+  },
+  {
+   "file": "_check/x4_0.png",
+   "bytes": 1078901
+  },
+  {
+   "file": "_check/x4_0.png.json",
+   "bytes": 2591
+  },
+  {
+   "file": "_check/y1.png",
+   "bytes": 1026666
+  },
+  {
+   "file": "_check/y1_0.png",
+   "bytes": 501638
+  },
+  {
+   "file": "_check/y1_0.png.json",
+   "bytes": 2616
+  },
+  {
+   "file": "_check/y1_1.png",
+   "bytes": 484124
+  },
+  {
+   "file": "_check/y1_1.png.json",
+   "bytes": 2594
+  },
+  {
+   "file": "_check/y2.png",
+   "bytes": 1072413
+  },
+  {
+   "file": "_check/y2_0.png",
+   "bytes": 529785
+  },
+  {
+   "file": "_check/y2_0.png.json",
+   "bytes": 2594
+  },
+  {
+   "file": "_check/y2_1.png",
+   "bytes": 511545
+  },
+  {
+   "file": "_check/y2_1.png.json",
+   "bytes": 2594
+  },
+  {
+   "file": "_check/y3.png",
+   "bytes": 2157776
+  },
+  {
+   "file": "_check/y3_0.png",
+   "bytes": 510582
+  },
+  {
+   "file": "_check/y3_0.png.json",
+   "bytes": 2635
+  },
+  {
+   "file": "_check/y3_1.png",
+   "bytes": 510759
+  },
+  {
+   "file": "_check/y3_1.png.json",
+   "bytes": 2638
+  },
+  {
+   "file": "_check/y3_2.png",
+   "bytes": 589421
+  },
+  {
+   "file": "_check/y3_2.png.json",
+   "bytes": 2638
+  },
+  {
+   "file": "_check/y3_3.png",
+   "bytes": 440364
+  },
+  {
+   "file": "_check/y3_3.png.json",
+   "bytes": 2667
+  },
+  {
+   "file": "_check/z1.png",
+   "bytes": 2042026
+  },
+  {
+   "file": "_check/z1_0.png",
+   "bytes": 1156566
+  },
+  {
+   "file": "_check/z1_0.png.json",
+   "bytes": 2637
+  },
+  {
+   "file": "_check/z1_1.png",
+   "bytes": 324407
+  },
+  {
+   "file": "_check/z1_1.png.json",
+   "bytes": 2644
+  },
+  {
+   "file": "_check/z1_2.png",
+   "bytes": 438500
+  },
+  {
+   "file": "_check/z1_2.png.json",
+   "bytes": 2652
+  },
+  {
+   "file": "_check/z2.png",
+   "bytes": 1873781
+  },
+  {
+   "file": "_check/z2_0.png",
+   "bytes": 415615
+  },
+  {
+   "file": "_check/z2_0.png.json",
+   "bytes": 2652
+  },
+  {
+   "file": "_check/z2_1.png",
+   "bytes": 432446
+  },
+  {
+   "file": "_check/z2_1.png.json",
+   "bytes": 2652
+  },
+  {
+   "file": "_check/z2_2.png",
+   "bytes": 433292
+  },
+  {
+   "file": "_check/z2_2.png.json",
+   "bytes": 2652
+  },
+  {
+   "file": "_check/z2_3.png",
+   "bytes": 501435
+  },
+  {
+   "file": "_check/z2_3.png.json",
+   "bytes": 2669
+  },
+  {
+   "file": "_check/z3.png",
+   "bytes": 2725024
+  },
+  {
+   "file": "_check/z3_0.png",
+   "bytes": 1581896
+  },
+  {
+   "file": "_check/z3_0.png.json",
+   "bytes": 2415
+  },
+  {
+   "file": "_check/z3_1.png",
+   "bytes": 1042462
+  },
+  {
+   "file": "_check/z3_1.png.json",
+   "bytes": 2512
+  },
+  {
+   "file": "index.html",
+   "bytes": 49020
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "run": "models/sonnet-medium/alone/r1/clocks",
+    "date": "2026-12-29",
+    "why": "Stopped from outside at about 18:03, two minutes in, because browsers were crashing on this computer. Nothing from it is counted."
+  },
+  {
+    "run": "models/sonnet-medium/goldbeater/r1/perfume (first try)",
+    "date": "2026-12-29",
+    "why": "Finished, but set aside. The block on browsers wrongly refused ordinary page code, so the model wrote its page twice (533,845 session tokens, $0.783). It replaced the page that Goldbeater made with its own. The fault was fixed and the run was started again."
+  },
+  {
+    "run": "models/sonnet-medium/goldbeater/r1/clocks (first try)",
+    "date": "2026-12-29",
+    "why": "Finished, but set aside. The block on browsers wrongly refused ordinary page code, so the model wrote a large script twice (363,253 session tokens, $0.504). It added its own script and drawings on top of the page that Goldbeater made. The fault was fixed, but the usage limit was reached before a new run could start."
+  }
+]

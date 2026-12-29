@@ -1,0 +1,17 @@
+{
+ "brief": "perfume",
+ "arm": "alone",
+ "model": "gpt-6-luna",
+ "pages": {
+  "index.html": {
+   "made": true,
+   "readFrom": "browser",
+   "notSettled": [],
+   "facts": 12,
+   "shown": 12,
+   "onlyInCode": [],
+   "missing": [],
+   "scriptErrors": []
+  }
+ }
+}

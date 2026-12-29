@@ -1,0 +1,61 @@
+{
+ "brief": "race",
+ "arm": "alone",
+ "repeat": 3,
+ "smoke": false,
+ "provider": "claude",
+ "asked": {
+  "model": "haiku",
+  "effort": "medium"
+ },
+ "date": "2026-12-29",
+ "wallSeconds": 163.9,
+ "mostAtOnceHere": 3,
+ "exit": 0,
+ "timedOut": false,
+ "model": "claude-haiku-5-5",
+ "client": "Claude Code 2.1.358",
+ "result": "success",
+ "turns": 9,
+ "apiSeconds": 161.4,
+ "costUSD": 0.03043151,
+ "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+ "tokens": {
+  "input": 18,
+  "cacheRead": 302931,
+  "cacheWrite": 44762,
+  "output": 36896,
+  "session": 384607,
+  "thinking": 16989,
+  "content": 17270,
+  "repliesAddUp": true
+ },
+ "contentCharacters": 38928,
+ "requests": 9,
+ "tools": {
+  "Glob": 1,
+  "Write": 3,
+  "Edit": 1,
+  "Bash": 2,
+  "Read": 1
+ },
+ "loaded": {
+  "plugins": [],
+  "mcp": []
+ },
+ "filesMade": [
+  {
+   "file": "document.html",
+   "bytes": 7517
+  },
+  {
+   "file": "game.html",
+   "bytes": 16790
+  },
+  {
+   "file": "index.html",
+   "bytes": 13953
+  }
+ ],
+ "startedBrowser": 0
+}

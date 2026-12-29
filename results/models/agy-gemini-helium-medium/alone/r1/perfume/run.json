@@ -1,0 +1,43 @@
+{
+ "brief": "perfume",
+ "arm": "alone",
+ "repeat": 1,
+ "smoke": false,
+ "provider": "agy",
+ "asked": {
+  "model": "gemini-helium-medium",
+  "effort": "default"
+ },
+ "date": "2026-12-29",
+ "wallSeconds": 166.8,
+ "mostAtOnceHere": 3,
+ "exit": 0,
+ "timedOut": false,
+ "model": "gemini-helium-medium",
+ "client": "Antigravity CLI",
+ "result": "success",
+ "turns": 1,
+ "costUSD": null,
+ "counted": "Antigravity usage from the final result event. input excludes cacheRead, output includes thinking. Cache writes are not reported, and file text is not in the log, so content is null.",
+ "tokens": {
+  "input": 71470,
+  "cacheRead": 184152,
+  "cacheWrite": null,
+  "output": 30899,
+  "session": 286521,
+  "thinking": 3267,
+  "content": null
+ },
+ "requests": 7,
+ "tools": {
+  "run_command": 5,
+  "write_file": 1
+ },
+ "filesMade": [
+  {
+   "file": "index.html",
+   "bytes": 75369
+  }
+ ],
+ "startedBrowser": 0
+}

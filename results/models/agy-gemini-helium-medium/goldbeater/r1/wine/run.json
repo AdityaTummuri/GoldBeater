@@ -1,0 +1,74 @@
+{
+ "brief": "wine",
+ "arm": "goldbeater",
+ "repeat": 1,
+ "smoke": false,
+ "provider": "agy",
+ "asked": {
+  "model": "gemini-helium-medium",
+  "effort": "default"
+ },
+ "date": "2026-12-29",
+ "wallSeconds": 57.2,
+ "mostAtOnceHere": 1,
+ "exit": 0,
+ "timedOut": false,
+ "model": "gemini-helium-medium",
+ "client": "Antigravity CLI",
+ "result": "success",
+ "turns": 1,
+ "costUSD": null,
+ "counted": "Antigravity usage from the final result event. input excludes cacheRead, output includes thinking. Cache writes are not reported, and file text is not in the log, so content is null.",
+ "tokens": {
+  "input": 24820,
+  "cacheRead": 47045,
+  "cacheWrite": null,
+  "output": 4728,
+  "session": 76593,
+  "thinking": 2493,
+  "content": null
+ },
+ "requests": 4,
+ "tools": {
+  "run_command": 1,
+  "read_file": 5,
+  "call_mcp_tool": 1
+ },
+ "startedBrowser": 0,
+ "noBrowserRule": true,
+ "newChromeCrashReports": 0,
+ "filesMade": [
+  {
+   "file": ".goldbeater/doc.json",
+   "bytes": 2291
+  },
+  {
+   "file": ".goldbeater/made.json",
+   "bytes": 68
+  },
+  {
+   "file": ".goldbeater/site.json",
+   "bytes": 2376
+  },
+  {
+   "file": "DESIGN.md",
+   "bytes": 2055
+  },
+  {
+   "file": "design.tokens.json",
+   "bytes": 2006
+  },
+  {
+   "file": "document.html",
+   "bytes": 23242
+  },
+  {
+   "file": "index.html",
+   "bytes": 52457
+  }
+ ],
+ "goldbeater": {
+  "load": "plugin",
+  "commit": "89610e5"
+ }
+}

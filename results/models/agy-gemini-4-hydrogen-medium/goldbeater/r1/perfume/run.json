@@ -1,0 +1,78 @@
+{
+ "brief": "perfume",
+ "arm": "goldbeater",
+ "repeat": 1,
+ "smoke": false,
+ "provider": "agy",
+ "asked": {
+  "model": "gemini-4-hydrogen-medium",
+  "effort": "default"
+ },
+ "date": "2026-12-29",
+ "wallSeconds": 24.8,
+ "mostAtOnceHere": 1,
+ "exit": 0,
+ "timedOut": false,
+ "model": "gemini-4-hydrogen-medium",
+ "client": "Antigravity CLI",
+ "result": "success",
+ "turns": 1,
+ "costUSD": null,
+ "counted": "Antigravity usage from the final result event. input excludes cacheRead, output includes thinking. Cache writes are not reported, and file text is not in the log, so content is null.",
+ "tokens": {
+  "input": 21187,
+  "cacheRead": 33077,
+  "cacheWrite": null,
+  "output": 2425,
+  "session": 56689,
+  "thinking": 1520,
+  "content": null
+ },
+ "requests": 3,
+ "tools": {
+  "read_file": 5,
+  "run_command": 1,
+  "call_mcp_tool": 1
+ },
+ "startedBrowser": 0,
+ "noBrowserRule": true,
+ "newChromeCrashReports": 0,
+ "filesMade": [
+  {
+   "file": ".goldbeater/art.json",
+   "bytes": 2
+  },
+  {
+   "file": ".goldbeater/made.json",
+   "bytes": 98
+  },
+  {
+   "file": ".goldbeater/site.json",
+   "bytes": 1092
+  },
+  {
+   "file": "DESIGN.md",
+   "bytes": 2087
+  },
+  {
+   "file": "artwork.js",
+   "bytes": 5708
+  },
+  {
+   "file": "artwork.svg",
+   "bytes": 40781
+  },
+  {
+   "file": "design.tokens.json",
+   "bytes": 2021
+  },
+  {
+   "file": "index.html",
+   "bytes": 57783
+  }
+ ],
+ "goldbeater": {
+  "load": "plugin",
+  "commit": "78d11da"
+ }
+}

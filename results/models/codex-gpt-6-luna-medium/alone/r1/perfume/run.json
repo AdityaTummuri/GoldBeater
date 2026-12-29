@@ -1,0 +1,44 @@
+{
+ "brief": "perfume",
+ "arm": "alone",
+ "repeat": 1,
+ "smoke": false,
+ "provider": "codex",
+ "asked": {
+  "model": "gpt-6-luna",
+  "effort": "medium"
+ },
+ "date": "2026-12-29",
+ "wallSeconds": 105.4,
+ "mostAtOnceHere": 3,
+ "exit": 0,
+ "timedOut": false,
+ "model": "gpt-6-luna",
+ "client": "Codex CLI",
+ "result": "success",
+ "turns": 1,
+ "costUSD": null,
+ "counted": "Codex usage from turn.completed. Its input figure includes cached tokens, which are split out here. output includes reasoning. File text is not counted apart, so content is null.",
+ "tokens": {
+  "input": 6621,
+  "cacheRead": 30086,
+  "cacheWrite": 0,
+  "output": 5374,
+  "session": 42081,
+  "thinking": 0,
+  "content": null
+ },
+ "requests": null,
+ "tools": {
+  "command_execution": 2,
+  "exec": 3,
+  "file_change": 1
+ },
+ "filesMade": [
+  {
+   "file": "index.html",
+   "bytes": 14869
+  }
+ ],
+ "startedBrowser": 0
+}

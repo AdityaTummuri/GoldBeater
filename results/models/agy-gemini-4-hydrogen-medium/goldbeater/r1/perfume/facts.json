@@ -1,0 +1,17 @@
+{
+ "brief": "perfume",
+ "arm": "goldbeater",
+ "model": "gemini-4-hydrogen-medium",
+ "pages": {
+  "index.html": {
+   "made": true,
+   "readFrom": "jsdom",
+   "notSettled": [],
+   "facts": 12,
+   "shown": 12,
+   "onlyInCode": [],
+   "missing": [],
+   "scriptErrors": null
+  }
+ }
+}

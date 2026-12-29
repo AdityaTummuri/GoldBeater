@@ -1,0 +1,41 @@
+{
+ "brief": "race",
+ "arm": "goldbeater",
+ "model": "claude-haiku-5-5",
+ "pages": {
+  "index.html": {
+   "made": true,
+   "readFrom": "jsdom",
+   "notSettled": [],
+   "facts": 18,
+   "shown": 16,
+   "onlyInCode": [
+    "Flat towpath beside the canal"
+   ],
+   "missing": [
+    "Water at the 5 km turn and finish"
+   ],
+   "scriptErrors": null
+  },
+  "document.html": {
+   "made": true,
+   "readFrom": "jsdom",
+   "notSettled": [],
+   "facts": 13,
+   "shown": 13,
+   "onlyInCode": [],
+   "missing": [],
+   "scriptErrors": null
+  },
+  "game.html": {
+   "made": true,
+   "readFrom": "jsdom",
+   "notSettled": [],
+   "facts": 1,
+   "shown": 1,
+   "onlyInCode": [],
+   "missing": [],
+   "scriptErrors": null
+  }
+ }
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Which looks better made?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ececec;color:#1c1c1c;font:17px/1.5 system-ui,sans-serif}main{max-width:1500px;margin:0 auto;padding:20px}h1{font-size:26px;line-height:1.25;margin:0 0 6px}h1:focus{outline:0}p{margin:0 0 14px;max-width:70ch}
+button{font:inherit;cursor:pointer;border-radius:6px;border:1px solid #6b6b6b;background:#fff;color:inherit;min-height:48px;padding:8px 20px}button:hover{background:#f6f6f6}button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #1c1c1c;outline-offset:3px}.go{background:#1c1c1c;color:#fff;border-color:#1c1c1c}.go:hover{background:#3a3a3a}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}figure{margin:0;display:flex;flex-direction:column;gap:10px}.pic{padding:0;border:1px solid #bdbdbd;border-radius:0;display:block;width:100%;height:min(66vh,760px);overflow:hidden;background:#fff;cursor:zoom-in}.pic,.pic:hover{position:relative;background:#fff}.pic iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;pointer-events:none}.pick[aria-pressed=true]{background:#1c1c1c;color:#fff}
+.bar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:14px 0;min-height:48px}.warn{background:#fff;border:2px solid #1c1c1c;padding:12px 16px}
+dialog{width:min(1440px,100vw);max-width:none;height:100dvh;max-height:none;margin:auto;padding:0;border:0;background:#fff}dialog::backdrop{background:#000b}dialog[open]{display:flex;flex-direction:column}dialog iframe{flex:1;width:100%;border:0}dialog button{align-self:flex-end;margin:6px}
+textarea{width:100%;font:15px/1.5 ui-monospace,Menlo,monospace;padding:10px;border:1px solid #6b6b6b;border-radius:6px}table{border-collapse:collapse;margin:0 0 18px}td,th{text-align:left;padding:7px 18px 7px 0;border-bottom:1px solid #bdbdbd;vertical-align:top}td:nth-child(n+2){font-variant-numeric:tabular-nums}details{margin:26px 0}summary{cursor:pointer;min-height:44px}[hidden]{display:none!important}
+@media(max-width:700px){.two{gap:8px}.pic{height:56vh}main{padding:14px}}
+</style></head><body><main id="m"></main><dialog id="big" aria-label="Full-size page"><button type="button">Close</button></dialog>
+<script>
+'use strict';
+const D = /*DATA*/null, m = document.getElementById('m'), big = document.getElementById('big'), el = (t, a = {}, ...c) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) k === 'on' ? e.addEventListener('click', v) : k in e && k !== 'role' ? (e[k] = v) : e.setAttribute(k, v); e.append(...c); return e; };
+const rnd = (n) => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; }, mix = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const ready = D.pairs.every((p) => p.ready), keys = D.pairs.flatMap((p, i) => p.asks.map((a) => ({ i, name: `${p.say}: ${a[0]}` }))),
+  order = mix(D.pairs.map((p, i) => ({ p, i, flip: rnd(2) }))).flatMap((o, n) => o.p.asks.map((a, q) => ({ ...o, n, q, ask: a[1], k: keys.findIndex((k) => k.i === o.i) + q }))), picks = order.map(() => null); let at = -1;
+const show = (...c) => { m.replaceChildren(...c); const h = m.querySelector('h1'); h.tabIndex = -1; h.focus({ preventScroll: true }); scrollTo(0, 0); };
+const preview = () => (ready ? [] : [el('p', { className: 'warn' }, `Preview only. ${D.pairs.filter((p) => !p.ready).length} of ${D.pairs.length} pairs are still waiting for their second page, so this page gives no result yet.`)]);
+
+function start() { at = -1; show(el('h1', {}, 'Which looks better made?'), ...preview(), el('p', {}, `You will see ${D.pairs.length} pairs of pages. Both pages in a pair were made from the same instructions. Pick the one that looks better made to you. Two of the pairs have two questions each. There are no right answers.`), el('p', {}, 'Press a page to open it at full size, where you can scroll and use it. On a keyboard, press 1 or 2 to choose. Order and sides are shuffled each time. Stay online, because some pages load their typefaces from the internet.'), el('button', { type: 'button', className: 'go', on: () => { at = 0; pair(); } }, 'Start')); }
+const frame = (src, name) => { const f = el('iframe', { title: name }); f.setAttribute('sandbox', 'allow-scripts'); f.srcdoc = src; return f; };
+// A page is laid out at a normal screen width and shrunk to fit its half.
+const fit = () => { for (const f of m.querySelectorAll('.pic iframe')) { const b = f.parentElement, w = innerWidth < 700 ? 390 : 1440, k = b.clientWidth / w; f.style.cssText = `width:${w}px;height:${Math.ceil(b.clientHeight / k)}px;transform:scale(${k})`; } };
+addEventListener('resize', fit);
+function zoom(src, name) { big.querySelector('iframe')?.remove(); big.append(frame(src, name)); big.showModal(); }
+big.querySelector('button').onclick = () => big.close();
+big.onclose = () => big.querySelector('iframe')?.remove();
+function choose(side) { const o = order[at]; picks[at] = o.flip ? 1 - side : side; at++; at < order.length ? pair() : end(); }
+const inert = (f) => { f.inert = true; f.tabIndex = -1; return f; };
+function pair() {
+  const o = order[at], pages = o.flip ? [o.p.page[1], o.p.page[0]] : o.p.page, was = picks[at] === null ? -1 : o.flip ? 1 - picks[at] : picks[at];
+  show(el('h1', {}, o.ask), el('p', {}, o.p.say), ...preview(), el('div', { className: 'two' }, ...pages.map((src, s) => el('figure', {}, el('button', { type: 'button', className: 'pic', 'aria-label': `Open page ${s + 1} at full size`, on: () => zoom(src, `Page ${s + 1}`) }, inert(frame(src, `Page ${s + 1}`))), el('button', { type: 'button', className: 'pick', 'aria-pressed': String(was === s), on: () => choose(s) }, `Page ${s + 1}`)))),
+    el('div', { className: 'bar' }, el('span', { role: 'status' }, `Pair ${o.n + 1} of ${D.pairs.length}${o.p.asks.length > 1 ? `, question ${o.q + 1} of ${o.p.asks.length}` : ''}`), el('button', { type: 'button', on: () => { at--; at < 0 ? start() : pair(); } }, 'Back')));
+  fit();
+}
+addEventListener('keydown', (e) => { if (at < 0 || at >= order.length || big.open || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return; if (e.key === '1' || e.key === '2') choose(+e.key - 1); });
+
+// Read only from here on: which stored page came from which maker.
+const bytes = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const withAt = () => { const k = bytes(D.key), pad = bytes(D.pad); return [...k].map((b, i) => (String.fromCharCode((b ^ pad[i]) - 40 * (i % 3)) === '1' ? 0 : 1)); };
+const sum = (s) => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h.toString(36); };
+const table = (head, rows) => el('table', {}, el('thead', {}, el('tr', {}, ...head.map((x) => el('th', { scope: 'col' }, x)))), el('tbody', {}, ...rows.map((r) => el('tr', {}, ...r.map((x) => el('td', {}, String(x)))))));
+
+function end() {
+  if (!ready) return show(el('h1', {}, 'End of the preview'), ...preview(), el('p', {}, 'Rebuild the page when both sets of files exist. Nothing was counted.'), el('button', { type: 'button', on: start }, 'Back to the start'), combine());
+  const w = withAt(), got = keys.map(() => 0); order.forEach((o, n) => { got[o.k] = picks[n] === w[o.i] ? 1 : 0; });
+  const who = Array.from(crypto.getRandomValues(new Uint8Array(4)), (b) => b.toString(16).padStart(2, '0')).join(''), body = `blind-${D.build}-${who}-${got.join('')}`, line = `${body}-${sum(body)}`, n = got.reduce((a, b) => a + b, 0);
+  const box = el('textarea', { rows: 2, readOnly: true, value: line, 'aria-label': 'Your result line' }), said = el('span', { role: 'status' });
+  show(el('h1', {}, `You picked the Goldbeater version in ${n} of ${got.length} answers`), el('p', {}, 'In each pair, one page was made by Claude Haiku alone and the other by the same model using Goldbeater.'),
+    table(['Question', 'You picked'], keys.map((k, i) => [k.name, got[i] ? 'Goldbeater' : 'Haiku alone'])), el('p', {}, 'Send this line to the person who asked you:'), box,
+    el('div', { className: 'bar' }, el('span', {}, el('button', { type: 'button', className: 'go', on: async () => { box.select(); try { await navigator.clipboard.writeText(line); said.textContent = ' Copied'; } catch { said.textContent = document.execCommand('copy') ? ' Copied' : ' Select the line and copy it'; } } }, 'Copy result line'), said)), combine());
+}
+function combine() {
+  const box = el('textarea', { rows: 10, 'aria-label': 'Result lines, one per person' }), out = el('div', { role: 'status' });
+  const add = () => {
+    const seen = new Map(), bad = []; for (const l of box.value.split(/\s+/).filter(Boolean)) { const p = l.match(/^(blind-([0-9a-f]{8})-([0-9a-f]{8})-([01]+))-(\w+)$/); if (!p || sum(p[1]) !== p[5]) bad.push(`Not a whole result line: ${l.slice(0, 40)}`); else if (p[2] !== D.build || p[4].length !== keys.length) bad.push(`From another version of this page: ${l.slice(0, 40)}`); else if (seen.has(p[3])) bad.push(`Pasted twice, counted once: ${l.slice(0, 40)}`); else seen.set(p[3], p[4]); }
+    const r = [...seen.values()], N = r.length, K = keys.length, t = (s) => [...s].filter((c) => c === '1').length, all = r.reduce((a, s) => a + t(s), 0);
+    out.replaceChildren(...bad.map((b) => el('p', {}, b)), ...(N ? [el('p', {}, `${N} ${N === 1 ? 'person' : 'people'}. Goldbeater was picked ${all} times out of ${N * K} (${Math.round((100 * all) / (N * K))}%). ${r.filter((s) => t(s) * 2 > K).length} of ${N} picked it in more than half of the answers.`), table(['Question', 'Goldbeater', 'Haiku alone'], keys.map((k, i) => { const g = r.filter((s) => s[i] === '1').length; return [k.name, g, N - g]; }))] : [el('p', {}, 'No result lines yet.')]));
+  };
+  return el('details', {}, el('summary', {}, 'Combine results from several people'), el('p', {}, 'Paste one result line per person. Open this list only after taking the test yourself.'), box, el('p', {}, el('button', { type: 'button', on: add }, 'Add them up')), out);
+}
+start();
+</script></body></html>

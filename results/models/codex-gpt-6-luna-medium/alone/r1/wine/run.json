@@ -1,0 +1,48 @@
+{
+ "brief": "wine",
+ "arm": "alone",
+ "repeat": 1,
+ "smoke": false,
+ "provider": "codex",
+ "asked": {
+  "model": "gpt-6-luna",
+  "effort": "medium"
+ },
+ "date": "2026-12-29",
+ "wallSeconds": 140.6,
+ "mostAtOnceHere": 3,
+ "exit": 0,
+ "timedOut": false,
+ "model": "gpt-6-luna",
+ "client": "Codex CLI",
+ "result": "success",
+ "turns": 1,
+ "costUSD": null,
+ "counted": "Codex usage from turn.completed. Its input figure includes cached tokens, which are split out here. output includes reasoning. File text is not counted apart, so content is null.",
+ "tokens": {
+  "input": 8196,
+  "cacheRead": 30741,
+  "cacheWrite": 0,
+  "output": 6882,
+  "session": 45819,
+  "thinking": 0,
+  "content": null
+ },
+ "requests": null,
+ "tools": {
+  "command_execution": 2,
+  "exec": 3,
+  "file_change": 1
+ },
+ "filesMade": [
+  {
+   "file": "document.html",
+   "bytes": 7248
+  },
+  {
+   "file": "index.html",
+   "bytes": 12223
+  }
+ ],
+ "startedBrowser": 0
+}

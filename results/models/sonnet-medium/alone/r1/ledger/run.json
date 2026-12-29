@@ -1,0 +1,59 @@
+{
+ "brief": "ledger",
+ "arm": "alone",
+ "smoke": false,
+ "provider": "claude",
+ "asked": {
+  "model": "sonnet",
+  "effort": "medium"
+ },
+ "date": "2026-12-29",
+ "wallSeconds": 126.1,
+ "parallel": 1,
+ "exit": 0,
+ "timedOut": false,
+ "model": "claude-sonnet-5-6",
+ "client": "Claude Code 2.1.358",
+ "result": "success",
+ "turns": 7,
+ "apiSeconds": 124.7,
+ "costUSD": 0.26615890000000003,
+ "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+ "tokens": {
+  "input": 10,
+  "cacheRead": 86309,
+  "cacheWrite": 23892,
+  "output": 16194,
+  "session": 126405,
+  "thinking": 4723,
+  "content": 9581,
+  "repliesAddUp": true
+ },
+ "contentCharacters": 22094,
+ "requests": 5,
+ "tools": {
+  "Bash": 1,
+  "Glob": 1,
+  "Write": 3,
+  "Edit": 1
+ },
+ "loaded": {
+  "plugins": [],
+  "mcp": []
+ },
+ "filesMade": [
+  {
+   "file": "README.md",
+   "bytes": 1684
+  },
+  {
+   "file": "assets/banner.svg",
+   "bytes": 1128
+  },
+  {
+   "file": "index.html",
+   "bytes": 19261
+  }
+ ],
+ "startedBrowser": 0
+}

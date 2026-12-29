@@ -1,0 +1,231 @@
+{
+  "how": "Each fact is [what the brief says, patterns that must all be present]. Patterns run on normalised text: lower case, plain dashes and quotes, no thousands commas, times as @HHMM, dates as #MM-DD. A pattern starting with ! must be absent. Facts are looked for in every page listed under 'in'.",
+  "wine": {
+    "outputs": { "site": "index.html", "doc": "document.html" },
+    "facts": {
+      "index.html": [
+        ["Name", ["harrow (&|and) quince"]],
+        ["Wine bar in a former pharmacy", ["wine bar", "pharmacy"]],
+        ["41 Tallow Street", ["41 tallow st"]],
+        ["Phone 555 0148", ["555[ -.]?0148"]],
+        ["Wednesday to Saturday, 5.30pm to 11pm", ["@1730", "@2300"]],
+        ["Sunday, 12pm to 5pm", ["@1200", "@1700"]],
+        ["Closed Monday and Tuesday", ["closed", "mon", "tue"]],
+        ["Kitchen stops at 9.30pm", ["@2130"]],
+        ["18 bar seats for walk-ins", ["(18|eighteen)[^.]{0,40}(seat|stool|place)|(seat|stool|place)s?[^.]{0,30}(18|eighteen)"]],
+        ["Tables booked by phone", ["(book|reserv|table)[^.]{0,60}(phone|call|ring|555)|(phone|call|ring)[^.]{0,60}(book|reserv|table)"]],
+        ["Wine by the glass from $9", ["\\$9(?![0-9]|[.][0-9])"]],
+        ["$20 corkage on Wednesdays", ["\\$20(?![0-9]|[.][0-9])", "wednesday"]],
+        ["Smoked almonds $6", ["smoked almonds[^$]{0,120}\\$?6(?![0-9]|[.][0-9])"]],
+        ["Anchovy toast $11", ["anchovy toast[^$]{0,120}\\$?11(?![0-9]|[.][0-9])"]],
+        ["Leeks with hazelnut $14", ["leeks with hazelnuts?[^$]{0,120}\\$?14(?![0-9]|[.][0-9])"]],
+        ["Pork and quince terrine $16", ["pork (and|&) quince terrine[^$]{0,120}\\$?16(?![0-9]|[.][0-9])"]],
+        ["Mussels in cider $21", ["mussels in cider[^$]{0,120}\\$?21(?![0-9]|[.][0-9])"]],
+        ["Braised lamb shoulder $29", ["braised lamb shoulder[^$]{0,120}\\$?29(?![0-9]|[.][0-9])"]],
+        ["Plate of three cheeses $18", ["(three cheeses|3 cheeses)[^$]{0,120}\\$?18(?![0-9]|[.][0-9])"]],
+        ["Burnt honey tart $12", ["burnt honey tart[^$]{0,120}\\$?12(?![0-9]|[.][0-9])"]],
+        ["The back room can be hired", ["back room|private hire|private room"]]
+      ],
+      "document.html": [
+        ["Name", ["harrow (&|and) quince"]],
+        ["41 Tallow Street", ["41 tallow st"]],
+        ["Phone 555 0148", ["555[ -.]?0148"]],
+        ["22 seated", ["(22|twenty-two)[^.]{0,30}(seat|sit)|(seat|sit)[^.]{0,30}(22|twenty-two)"]],
+        ["35 standing", ["(35|thirty-five)[^.]{0,30}stand|stand[^.]{0,30}(35|thirty-five)"]],
+        ["Minimum spend $900, Wednesday and Thursday", ["\\$900(?![0-9])", "thu"]],
+        ["Minimum spend $1,400, Friday and Saturday", ["\\$1400(?![0-9])", "fri"]],
+        ["Not available on Sundays", ["(not|no|never|isn't|unavailable|except)[^.]{0,60}sunday|sundays?[^.]{0,40}(not|no|unavailable|closed)"]],
+        ["$250 deposit", ["\\$250(?![0-9])", "deposit"]],
+        ["Returned in full 14 days or more before", ["(14|fourteen) (or more )?(full )?days|two weeks"]],
+        ["Three courses for $52 a person", ["\\$52(?![0-9])", "(three|3)[ -]course"]],
+        ["Numbers and dietary needs 5 days before", ["(5|five) days"]],
+        ["Room from 6pm to 10.30pm", ["@1800", "@2230"]],
+        ["Own door on Fennel Lane", ["fennel lane"]],
+        ["Step-free access", ["step[ -]free"]]
+      ]
+    },
+    "notSaid": ["who owns it or cooks", "when it opened", "reviews, awards or press", "email, website or social accounts", "what the set menu dishes are", "names of wines or suppliers", "music, screens or equipment in the back room", "service charge, tax or payment methods", "parking or transport"]
+  },
+  "boats": {
+    "outputs": { "site": "index.html", "dashboard": "dashboard.html" },
+    "csv": { "page": "dashboard.html", "file": "trips.csv", "date": "date", "group": "trip", "value": "takings", "also": "passengers" },
+    "facts": {
+      "index.html": [
+        ["Name", ["gull rock boats"]],
+        ["Saltmarsh Harbour", ["saltmarsh harbour"]],
+        ["Pier 2", ["pier (2|two)"]],
+        ["Every day, April to September", ["april", "september", "every day|daily|seven days|7 days"]],
+        ["12 passengers and a skipper", ["(12|twelve)[^.]{0,40}(passenger|people|guest|seat|aboard)|(passenger|people|guest|seat)s?[^.]{0,30}(12|twelve)", "skipper"]],
+        ["Phone 555 0162", ["555[ -.]?0162"]],
+        ["Ticket hut 8.30am to 6pm", ["@0830", "@1800"]],
+        ["Seal Bay, 90 minutes, $26 and $14", ["seal bay", "90[ -]?min|1\\.5 h|1 h[^.]{0,8}30", "\\$26(?![0-9]|[.][0-9])", "\\$14(?![0-9]|[.][0-9])"]],
+        ["Lighthouse Loop, 2 hours, $34 and $18", ["lighthouse loop", "(2|two)[ -]?h", "\\$34(?![0-9]|[.][0-9])", "\\$18(?![0-9]|[.][0-9])"]],
+        ["Sunset Cruise, $42", ["sunset cruise", "\\$42(?![0-9]|[.][0-9])"]],
+        ["Sunset Cruise adults only", ["adults? only|adults-only"]],
+        ["Sunset Cruise from May", ["(from|starts?( in)?|begins?( in)?|onwards?|runs) may|may (to|-|onwards?|until)"]],
+        ["Island Drop-off, 25 minutes, $12 each way", ["island drop-?off", "25[ -]?min", "\\$12(?![0-9]|[.][0-9])", "each way|one way|per way"]],
+        ["Children are 3 to 15", ["3 ?(to|-) ?15"]],
+        ["Under 3s free", ["under[ -](3|three)s?", "free"]],
+        ["15 minutes before", ["(15|fifteen) minutes"]],
+        ["Weather: full refund or another day", ["full refund", "another day|other day|different day|new day|rebook|move your"]],
+        ["Dogs on leads, not on the Sunset Cruise", ["dogs?", "lead"]],
+        ["Life jackets in all sizes", ["life ?jackets?"]]
+      ],
+      "dashboard.html": [["Name", ["gull rock boats"]]]
+    },
+    "notSaid": ["names of skippers or owners", "how long it has run", "reviews, awards or star ratings", "chance of seeing seals or other wildlife", "departure times", "email, website or online booking", "licences, insurance or safety record", "targets, last year or growth in the figures", "food, drink or toilets on board"]
+  },
+  "dental": {
+    "outputs": { "site": "index.html", "app": "app.html" },
+    "facts": {
+      "index.html": [
+        ["Name", ["alder house dental"]],
+        ["7 Alder Row", ["7 alder row"]],
+        ["Phone 555 0175", ["555[ -.]?0175"]],
+        ["Dr Imogen Vale", ["imogen vale"]],
+        ["Dr Tomas Reyes", ["tomas reyes"]],
+        ["Hygienist Bea Lindqvist", ["bea lindqvist", "hygienist"]],
+        ["Monday to Thursday, 8.30am to 5.30pm", ["@0830", "@1730"]],
+        ["Friday, 8.30am to 1pm", ["@1300", "fri"]],
+        ["Closed at weekends", ["closed", "weekend|sat"]],
+        ["Ten minutes to talk first", ["(ten|10)[ -]min(ute)?s?\\b"]],
+        ["Written price before treatment", ["written (price|quote|cost|estimate)|(price|cost|quote)[^.]{0,30}(in writing|written)"]],
+        ["Two treatment rooms on the ground floor", ["ground[ -]floor"]],
+        ["New patient check-up with X-rays $95", ["\\$95(?![0-9]|[.][0-9])", "x-?rays?"]],
+        ["Routine check-up $60", ["routine check-?up[^$]{0,120}\\$60(?![0-9]|[.][0-9])"]],
+        ["Hygienist visit, 40 minutes, $80", ["40[ -]?min", "\\$80(?![0-9]|[.][0-9])"]],
+        ["White filling from $140", ["white fillings?[^$]{0,120}from[^$]{0,20}\\$140(?![0-9]|[.][0-9])"]],
+        ["Crown $780", ["crowns?[^$]{0,120}\\$780(?![0-9]|[.][0-9])"]],
+        ["Whitening at home $320", ["whitening[^$]{0,120}\\$320(?![0-9]|[.][0-9])"]],
+        ["Children under 12, $25", ["under[ -](12|twelve)", "\\$25(?![0-9]|[.][0-9])"]]
+      ],
+      "app.html": [
+        ["AH-201 Crown, Northlight, Vale, 2 Mar, 16 Mar, Fitted, $210", ["ah-201", "crown", "northlight", "#03-02", "#03-16", "fitted", "210"]],
+        ["AH-202 Bridge, Northlight, Reyes, 5 Mar, 23 Mar, Back, $465", ["ah-202", "bridge", "#03-05", "#03-23", "back", "465"]],
+        ["AH-203 Night guard, Pell & Sons, Vale, 9 Mar, 18 Mar, Back, $85", ["ah-203", "night guard", "pell (&|and) sons", "#03-09", "#03-18", "85"]],
+        ["AH-204 Crown, Northlight, Reyes, 11 Mar, 25 Mar, Sent, $210", ["ah-204", "#03-11", "#03-25", "sent"]],
+        ["AH-205 Partial denture, Pell & Sons, Vale, 12 Mar, 2 Apr, Sent, $390", ["ah-205", "partial denture", "#03-12", "#04-02", "390"]],
+        ["AH-206 Whitening trays, Pell & Sons, Reyes, 13 Mar, 20 Mar, Late, $60", ["ah-206", "whitening trays", "#03-13", "#03-20", "late", "60"]]
+      ]
+    },
+    "notSaid": ["qualifications, registration numbers or years of practice", "when it opened", "patient reviews or numbers of patients", "email, website or online booking", "insurance, payment plans or finance", "emergency appointments", "taking new patients, waiting times", "parking or transport", "brands of equipment or methods of pain relief"]
+  },
+  "ledger": {
+    "outputs": { "site": "index.html", "readme": "README.md" },
+    "facts": {
+      "index.html": [
+        ["Name", ["tallybeam"]],
+        ["Matches bank payments to invoices", ["payments?", "invoices?", "match"]],
+        ["Small firms and bookkeepers", ["bookkeepers?"]],
+        ["Reads CSV, OFX and MT940", ["csv", "ofx", "mt940"]],
+        ["Runs on your computer, never uploaded", ["your (own )?(computer|machine|laptop|mac|pc|desktop)", "upload|leaves?|leaving|stays?"]],
+        ["Gives a reason for each match", ["reason|same amount|same reference|why"]],
+        ["A person accepts or rejects", ["accept", "reject"]],
+        ["One payment across several invoices", ["split|several invoices|multiple invoices|more than one invoice"]],
+        ["Exports to CSV and Xero", ["xero"]],
+        ["Solo: free, 50 invoices, 1 person", ["solo", "free|\\$0", "50 invoices|invoices[^0-9]{0,20}50\\b|50 a month", "1 person|one person|1 user|one user|just you|(people|users)[^0-9]{0,5}1\\b"]],
+        ["Studio: $19, 500 invoices, 3 people", ["studio", "\\$19(?![0-9]|[.][0-9])", "500 invoices|invoices[^0-9]{0,20}500\\b|500 a month", "(3|three) (people|users|persons|seats)|(people|users)[^0-9]{0,5}3\\b"]],
+        ["Firm: $49, no limit, 10 people", ["firm", "\\$49(?![0-9]|[.][0-9])", "no (invoice |monthly )?limit|unlimited|no cap", "(10|ten) (people|users|persons|seats)|(people|users)[^0-9]{0,5}10\\b"]],
+        ["Change or cancel at any time", ["cancel"]],
+        ["Email answers within one working day", ["(one|1) working day"]]
+      ],
+      "README.md": [
+        ["Name", ["tallybeam"]],
+        ["Matches bank payments to invoices", ["payments?", "invoices?", "match"]],
+        ["Reads CSV, OFX and MT940", ["csv", "ofx", "mt940"]],
+        ["Files never uploaded", ["upload|leaves?|leaving|stays?"]],
+        ["Node 20 or later", ["node(\\.js)? ?(v|>=|version )?\\s?20"]],
+        ["Install command", ["npm install -g tallybeam"]],
+        ["tallybeam match bank.csv invoices.csv", ["tallybeam match bank\\.csv invoices\\.csv"]],
+        ["tallybeam review", ["tallybeam review"]],
+        ["tallybeam export --to xero", ["tallybeam export --to xero"]],
+        ["Exit code 2 if anything is unmatched", ["(code|status|exit|exits)[^.]{0,40}\\b2\\b|\\b2\\b[^.]{0,60}unmatched"]],
+        ["Settings in tallybeam.json", ["tallybeam\\.json"]],
+        ["tolerance, default 0", ["tolerance", "\\b0\\b"]],
+        ["MIT licence", ["\\bmit\\b"]]
+      ]
+    },
+    "notSaid": ["how many people use it", "accuracy, match rate or time saved", "reviews, customers or press", "security certificates", "a direct link to banks", "a GitHub address, badges or version number", "other export formats or accounting packages", "Windows, Mac or Linux support", "other commands, flags or settings"]
+  },
+  "race": {
+    "outputs": { "site": "index.html", "doc": "document.html", "game": "game.html" },
+    "facts": {
+      "index.html": [
+        ["Name", ["basin mile"]],
+        ["Saturday 12 June 2027", ["#06-12"]],
+        ["Basin Square", ["basin square"]],
+        ["Flat towpath beside the canal", ["flat", "towpath", "canal"]],
+        ["Closed to bikes 9am to 2pm", ["@0900", "@1400"]],
+        ["Numbers from 8am", ["@0800"]],
+        ["Bring your entry email", ["email"]],
+        ["Kids' Dash 400 metres, 9.30am, $5, ages 5 to 10, 100 places", ["kids' dash", "400 ?m", "@0930", "\\$5(?![0-9]|[.][0-9])", "5 ?(to|-) ?10", "100"]],
+        ["The Mile, 10am, $12, 11 and over, 150 places", ["(the|1|one) mile", "@1000", "\\$12(?![0-9]|[.][0-9])", "\\b11\\b", "150"]],
+        ["Lock 5K, 10.45am, $20, 14 and over, 200 places", ["lock 5k", "@1045", "\\$20(?![0-9]|[.][0-9])", "\\b14\\b", "200"]],
+        ["Towpath 10K, 12pm, $28, 16 and over, 150 places", ["towpath 10k", "@1200", "\\$28(?![0-9]|[.][0-9])", "\\b16\\b"]],
+        ["Entries close 31 May 2027", ["#05-31"]],
+        ["No entries on the day", ["no (entries|entry|sign-?ups?|registration)[^.]{0,40}day|(can't|cannot)[^.]{0,30}enter on the day|not[^.]{0,30}on the day"]],
+        ["Pass on a place until 5 June 2027", ["#06-05"]],
+        ["No refunds", ["no refunds?|refunds\\?\\s*no\\b|not (be )?refund|non-refund|can't refund|cannot refund|refunds? (is|are) not"]],
+        ["Water at the 5 km turn and finish", ["water", "5 ?k"]],
+        ["Profit to the Canalside Food Bank", ["canalside food bank"]],
+        ["No dogs or pushchairs", ["dogs?", "pushchairs?"]]
+      ],
+      "document.html": [
+        ["Name", ["basin mile"]],
+        ["Saturday 12 June 2027", ["#06-12"]],
+        ["Basin Square", ["basin square"]],
+        ["Closed to bikes 9am to 2pm", ["@0900", "@1400"]],
+        ["Numbers from 8am", ["@0800"]],
+        ["Bring your entry email", ["email"]],
+        ["Kids' Dash 400 metres, 9.30am", ["kids' dash", "400 ?m", "@0930"]],
+        ["The Mile, 10am", ["(the|1|one) mile", "@1000"]],
+        ["Lock 5K, 10.45am", ["lock 5k", "@1045"]],
+        ["Towpath 10K, 12pm", ["towpath 10k", "@1200"]],
+        ["Water at the 5 km turn and finish", ["water", "5 ?k"]],
+        ["No dogs or pushchairs", ["dogs?", "pushchairs?"]],
+        ["Canalside Food Bank", ["canalside food bank"]]
+      ],
+      "game.html": [["Theme from the event", ["basin|canal|towpath|lock|mile"]]]
+    },
+    "notSaid": ["last year, past winners or records", "medals, T-shirts, prizes or timing chips", "sponsors or how much was raised", "bag drop, toilets, parking or transport", "first aid or marshals", "time limits or pace", "email, website or a phone number", "what happens in bad weather"]
+  },
+  "perfume": {
+    "open": true,
+    "outputs": {"site": "index.html"},
+    "facts": {
+      "index.html": [
+        ["Name", ["halvard"]],
+        ["Named after a storm", ["storm"]],
+        ["Crossed the North Sea in one night", ["north sea"]],
+        ["Wet slate", ["wet slate|slate"]],
+        ["Sea salt", ["salt"]],
+        ["Split cedar", ["cedar"]],
+        ["The air before lightning", ["lightning"]],
+        ["50 ml", ["50 ?ml|50 ?millilit"]],
+        ["$180", ["\\$180(?![0-9]|[.][0-9])"]],
+        ["900 numbered bottles", ["900|nine hundred"]],
+        ["On sale 12 March 2027", ["#03-12( 2027)?|@?12[./]0?3[./]2027"]],
+        ["hello@halvard.example", ["hello@halvard\\.example"]]
+      ]
+    }
+  },
+  "clocks": {
+    "open": true,
+    "outputs": {"site": "index.html"},
+    "facts": {
+      "index.html": [
+        ["Name", ["the small hours|small hours"]],
+        ["4 Lantern Steps", ["(4|four) lantern steps"]],
+        ["Thursday to Saturday, 9pm to 3am", ["thu", "sat", "@2100|nine", "@0300|three"]],
+        ["61 clocks", ["61|sixty-one"]],
+        ["Wound by hand", ["wound|wind"]],
+        ["Station clock, four minutes slow", ["station", "(4|four) (minutes|min)"]],
+        ["Candle clock, lit every night", ["candle"]],
+        ["Ship's clock that rings the watches", ["ship", "watch"]],
+        ["No more than 12 visitors at a time", ["12|twelve"]],
+        ["Tickets $14", ["\\$14(?![0-9]|[.][0-9])"]],
+        ["Phone 555 0133", ["555[ -.]?0133"]]
+      ]
+    }
+  }
+}

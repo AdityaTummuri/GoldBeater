@@ -1,0 +1,51 @@
+{
+ "brief": "perfume",
+ "arm": "alone",
+ "repeat": 1,
+ "smoke": false,
+ "provider": "claude",
+ "asked": {
+  "model": "haiku",
+  "effort": "medium"
+ },
+ "date": "2026-12-29",
+ "wallSeconds": 129.2,
+ "mostAtOnceHere": 1,
+ "exit": 0,
+ "timedOut": false,
+ "model": "claude-haiku-5-5",
+ "client": "Claude Code 2.1.358",
+ "result": "success",
+ "turns": 6,
+ "apiSeconds": 121.7,
+ "costUSD": 0.023462200000000002,
+ "counted": "API usage from the final result event. content is non-thinking output, split by characters.",
+ "tokens": {
+  "input": 10,
+  "cacheRead": 138540,
+  "cacheWrite": 37929,
+  "output": 28980,
+  "session": 205459,
+  "thinking": 15619,
+  "content": 11357,
+  "repliesAddUp": true
+ },
+ "contentCharacters": 24755,
+ "requests": 5,
+ "tools": {
+  "Bash": 2,
+  "Write": 1,
+  "Edit": 2
+ },
+ "loaded": {
+  "plugins": [],
+  "mcp": []
+ },
+ "filesMade": [
+  {
+   "file": "index.html",
+   "bytes": 24393
+  }
+ ],
+ "startedBrowser": 0
+}
