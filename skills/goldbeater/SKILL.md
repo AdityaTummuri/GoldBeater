@@ -12,7 +12,7 @@ The goldbeater tools do the design. You supply words and facts.
 Rules
 - Never write HTML or CSS for these kinds, and never read the made files back. They are finished.
 - Use only facts the user gave you or that are in the project. Leave a slot out rather than invent it. No made-up quotes, customers or numbers. If you must draft example prices or rows, say so when you finish.
-- A button without a `url` already leads to the contact or price section. For numbers in a CSV, send the file name and columns. Never add up by hand.
+- A button without a `url` leads to the section that fits, or is left out if there is none. For numbers in a CSV, send the file name and columns. Never add up by hand.
 - To change the design, call `brand` again with a new `look`, `color` or `art`. Everything already made follows.
 - If `make` refuses because a file exists, ask the user before sending `overwrite`.
 - For pages made another way, call `check` with `fix`, then open that file and repair what is left yourself. The rule against writing HTML covers only files goldbeater made. Ask the user about every item marked "confirm".
