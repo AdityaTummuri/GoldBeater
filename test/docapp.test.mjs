@@ -73,7 +73,7 @@ test('app: status tone follows meaning, not order', () => {
   for (const s of ['Sent', 'Draft', 'Latest', 'Not done', 'Part paid', 'To be paid', 'In progress', 'Incomplete', 'Waiting for parts', 'Unresolved', 'No problems', '', null]) assert.equal(A.tone(s), 'r', String(s));
   for (const id of Object.keys(LOOKS)) for (const color of ['', '#ffff00', '#000000', '#ffffff', '#7a1fa2', '#8899aa', '#00a86b']) {
     const h = app({}, resolve({ look: id, color })), v = (n) => { const m = h.match(new RegExp(`--${n}:(#[0-9a-f]{6}|var\\(--([\\w-]+)\\))`)); return m[2] ? v(m[2]) : m[1]; };
-    for (const [a, b] of [['hot-ink', 'hot'], ['tag-ink', 'tag'], ['quiet-ink', 'quiet'], ['act-ink', 'act'], ['bar-ink', 'bar'], ['mut', 'paper'], ['mut', 'picked'], ['link', 'paper'], ['hot-text', 'paper'], ['hot-text', 'bg']]) assert.ok(contrast(v(a), v(b)) >= 4.5, `${id} ${color} ${a} on ${b}`);
+    for (const [a, b] of [['hot-ink', 'hot'], ['fresh-ink', 'fresh'], ['quiet', 'paper'], ['quiet', 'picked'], ['act-ink', 'act'], ['bar-ink', 'bar'], ['mut', 'paper'], ['mut', 'picked'], ['link', 'paper'], ['hot-text', 'paper'], ['hot-text', 'bg']]) assert.ok(contrast(v(a), v(b)) >= 4.5, `${id} ${color} ${a} on ${b}`);
     assert.match(h, /\.t-s::before\{[^}]*clip-path/); assert.match(h, /\.t-q::before\{[^}]*clip-path/);
   }
 });
