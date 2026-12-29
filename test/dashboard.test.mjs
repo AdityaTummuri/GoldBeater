@@ -129,6 +129,7 @@ test('wrong types in content do not stop the page', () => {
 test('chart colours read on every ground and stay apart from each other', () => {
   for (const look of Object.keys(LOOKS)) for (const color of ['', '#ffff00', '#000000', '#ffffff', '#7a1fa2', '#8899aa', '#00a86b']) {
     const h = page({ series: { labels: ['a', 'b'], lines: [{ name: 'x', values: [1, 2] }] } }, look, color), s = [1, 2, 3, 4, 5].map((i) => hex(h.match(new RegExp(`--series-${i}:(#[0-9a-f]{6})`))[1])), bg = workLook(resolve({ look, color })).bg;
+    const paper = [...h.split('@media print')[1].matchAll(/--series-\d:(rgb\([^)]*\))/g)].map((m) => m[1]); assert.equal(new Set(paper).size, 5, `on paper ${look} ${color} ${paper}`);
     assert.equal(new Set(s).size, 5, `${look} ${color} ${s}`); for (const x of s) assert.ok(contrast(x, bg) >= 2.95, `${look} ${color} ${x} on ${bg}`);
   }
 });
@@ -156,8 +157,8 @@ test('a field a spreadsheet dashboard cannot use is refused, not ignored', () =>
   assert.doesNotThrow(() => from(STRIPE, { filter: null, text: 'Hello', lang: 'en' })); assert.equal(from(STRIPE, { text: 'Hello' }).text, 'Hello');
 });
 test('refunded and failed rows stay in the sum and are declared with count and amount', () => {
-  const d = from(STRIPE, { unit: '$', group: 'Plan' }); assert.match(d.source, /1 Refunded \(\$199\) and 1 Failed \(\$199\)/); assert.match(d.source, /included/); assert.equal(total(d).reduce((a, b) => a + (b || 0), 0), 2933); assert.match(words(page(d)), /1 Refunded \(\$199\)/);
-  assert.match(d.caveat, /Status/); assert.doesNotMatch(from('date,g,v\n2026-01-05,Paid,1\n2026-01-06,Paid,2\n').source, /included/);
+  const d = from(STRIPE, { unit: '$', group: 'Plan' }); assert.match(d.source, /1 Refunded \(\$199\) and 1 Failed \(\$199\)/); assert.match(d.source, /still include/); assert.equal(total(d).reduce((a, b) => a + (b || 0), 0), 2933); assert.match(words(page(d)), /1 Refunded \(\$199\)/);
+  assert.match(d.caveat, /Status/); assert.doesNotMatch(from('date,g,v\n2026-01-05,Paid,1\n2026-01-06,Paid,2\n').source, /include/);
 });
 test('the chart has a real table that works without JavaScript, and the page has print rules', () => {
   const h = page({ series: { title: 'S', unit: '$', labels: ['Jan', 'Feb'], lines: [{ name: 'x', values: [12345, null] }] } }), t = words(h); assert.match(t, /<details[^>]* open/); assert.match(t, /<th scope="row">Jan<\/th><td class="n">\$12,345<\/td>/); assert.match(t, /<th scope="row">Feb<\/th><td class="n">No data<\/td>/); assert.match(t, /id="chart"[^>]* hidden/);
