@@ -58,7 +58,7 @@ test('dashboard: the chart draws four groups, adds up the rest, and never loses 
   assert.ok(!read(six, { title: 'Saturated' }).series.lines.some((l) => l.name === 'Sat')); assert.equal(read(six, {}, { lang: 'fr', loc: 'fr-u-ca-gregory-nu-latn' }).series.lines.length, 5);
 });
 test('dashboard: group lines read on the plot and the fill stays behind them', () => {
-  for (const look of looks) for (const color of ODD) { const h = board(read(['A', 'B', 'C', 'D']), look, color); for (let i = 1; i < 6; i++) assert.ok(contrast(vars(h, `series-${i}`), vars(h, 'bg')) >= 4.45, `${look} ${color} ${i}`); assert.match(h, /opacity="\.06"/); }
+  for (const look of looks) for (const color of ODD) { const h = board(read(['A', 'B', 'C', 'D']), look, color); for (let i = 1; i < 6; i++) assert.ok(contrast(vars(h, `series-${i}`), vars(h, 'bg')) >= 4.45, `${look} ${color} ${i}`); assert.match(h, /opacity="'\+\(S\.edge\|\|S\.split\?\.1:\.06\)/); }
 });
 const paper = (c, look = 'alloy', color = '') => doc(resolve({ look, color }), { name: 'Test' }, { title: 'T', ...c }), TWO = { sections: [{ title: 'One', text: 'a' }, { text: 'no title' }] };
 test('document: oxblood text lines up with the title, and signal text starts on the first line of its heading', () => {
@@ -80,10 +80,10 @@ test('README banner: the line under the name clears its descenders', () => {
   const at = (name) => { const s = banner(resolve({ look: 'signal' }), { name }, 'The route', false), y = [...s.matchAll(/<g transform="translate\([\d.]+ ([\d.]+)\) scale\(([\d.]+)\)/g)].map((m) => [+m[1], m[2] * 1000]); return [y[1][0] - y[0][0], y[0][1], y[1][1]]; };
   const [gap, size, small] = at('Loop map'); assert.ok(gap - small * 0.75 > size * 0.22 + 8, `${gap} ${size}`); assert.ok(at('Loom')[0] < gap);
 });
-test('dashboard: one or two values still make a trend, the trend fills its column, and the bars end on the chart\'s zero line', () => {
+test('dashboard: one or two values still make a trend, the trend fills its column, and the bars keep one step', () => {
   const t = (trends) => board({ table: { columns: ['a', 'b'], rows: trends.map((_, i) => ['r' + i, '1']), trends } }), svg = (h) => h.match(/<svg class="sp"[\s\S]*?<\/svg>/g);
   const [one, two, line] = svg(t([[null, 5, null], [3, null, 4], [1, 2, 3]])); assert.equal(one.match(/h0/g).length, 1); assert.equal(two.match(/h0/g).length, 2); assert.equal(line.match(/h0/g).length, 1); for (const s of [one, two, line]) assert.doesNotMatch(s, /NaN|Infinity/); assert.equal(svg(t([[null, null], [7, 7]])).length, 1);
-  for (const look of looks) { const h = board(read(['A', 'B']), look), c = css(h); assert.match(c, /\.b ul\{flex:1;[^}]*align-content:space-between[^}]*padding-bottom:calc\(46px \+ var\(--foot,46px\)\)/); assert.match(h, /setProperty\('--foot',B\+'px'\)/); assert.match(c, /\.t \.tr\{width:32%\}/); }
+  for (const look of looks) { const h = board(read(['A', 'B']), look), c = css(h); assert.match(c, /\.b ul\{display:grid;gap:10px;/); assert.doesNotMatch(c, /space-between[^}]*padding-bottom|--foot/); assert.match(c, /\.t \.tr\{width:32%\}/); }
 });
 test('dashboard: one style of decimals within a column, and no figure is rounded further than it was', () => {
   const rows = [[183000, 'A'], [138930, 'B'], [4315, 'C']].map(([v, n]) => `2026-01-01,${v},${n}`).join('\n'), d = fromCsv({ csv: 'a.csv', date: 'date', value: 'sales', group: 'area', unit: '$' }, `date,sales,area\n${rows}`); assert.deepEqual(d.table.rows.map((r) => r[1]), ['$183.0k', '$138.9k', '$4,315']);
