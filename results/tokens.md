@@ -6,8 +6,8 @@ Tested 29 December 2026 with Claude Code 2.1.358, `claude-haiku-5-5` and `claude
 
 - **To spend less, write "Be brief."** It was as good as or better than every skill on Haiku, about 20% cheaper at the median. The ranges overlap the baseline's, so treat that as likely, not proven.
 - **Caveman is worth trying for coding on Sonnet.** It was 28% cheaper there and all three runs were below all three baseline runs. On Haiku it saved nothing.
-- **Do not add Ponytail for this purpose.** On Haiku it cost more on the sandboxed coding task (3 runs). It was not run on Sonnet. Its main aim is less code, which this test does not measure.
-- **We did not add a general token-saving skill.** We wrote three versions. The two shorter ones lost quality; the careful one saved nothing on Haiku.
+- **Do not add Ponytail for this purpose.** On Haiku its median cost was higher on the sandboxed coding task (0.87 against 0.56 cents, 3 runs, ranges just overlapping). It was not run on Sonnet. Its main aim is less code, which this test does not measure.
+- **We did not add a general token-saving skill.** We wrote three versions. The first two each lost some quality; the third kept it but saved nothing on Haiku and 13% on Sonnet, within the spread.
 - **The Goldbeater skill was tightened.** On Haiku it now takes 3 requests every time instead of 3 to 4, with shorter final messages. Cost is unchanged within noise.
 
 Why the savings are small: in the Haiku coding baseline the final message is 324 words, roughly 8% of output tokens and under 1% of the session. About half the output is thinking, and most of the session is context being read again on each request.
@@ -85,7 +85,7 @@ The answers we read were clear to an ordinary reader under every option, caveman
 - **A small bug appeared in three Haiku fixes:** `1,234` read as 1.234. One was with "Be brief.", one with our draft 1 (round 1) and one with our draft 2. The visible test did not catch it.
 - **Missing fact:** the three-week turnaround was left off the website once each with "Be brief.", our draft 1 and the old finisher agent.
 - **Our second Goldbeater draft caused a wasted call.** Two of three runs sent all content in one `make` with kind `all`, which failed. The new wording asks for one call per kind, and none of its nine runs did this.
-- **Some answers wrongly said the quote button had no link.** Goldbeater links it to the contact section. The new skill says so, and none of its nine runs made the mistake; the old one did in one of nine.
+- **Some answers wrongly said the quote button had no link.** Goldbeater links it to the contact section. The new skill says so, and none of its nine runs made the mistake; with the old skill one of nine did, and another removed a working button for that reason.
 - **A tighter `agents/finisher.md` was tried and dropped.** It cost 0.39 cents (0.38-0.39) against 0.31 (0.29-0.33), three runs each on Haiku, so the original stays.
 
 ## Limits
