@@ -60,7 +60,7 @@ function note(first = '') {
 }
 function show(quiet, first) {
   const b = S.brand; files = { ...build(S, usable()), ...brandFiles(S) }; dress(resolve(b)); heading(S.made ? b.name : ''); stale = false;
-  $('who').replaceChildren(make('b', { textContent: b.name }), `${b.what ? `, ${b.what}` : ''}. ${S.made ? 'Draft words by Claude.' : S.edited ? 'A sample with your changes.' : 'A made-up sample.'}`);
+  $('who').replaceChildren(make('bdi', { textContent: b.name }), ...(b.what ? [', ', make('bdi', { textContent: b.what })] : []), `. ${S.made ? 'Draft words by Claude.' : S.edited ? 'A sample with your changes.' : 'A made-up sample.'}`);
   for (const [k, v] of views) { todo.set(v, htmlOf(k)); flush(v); if (!quiet) { v.classList.remove('hit'); void v.offsetWidth; v.classList.add('hit'); } }
   $('color').value = lead(b); $('reset').hidden = !b.color; $('undo').hidden = !past.length; $('back').hidden = !(S.made || S.edited); $('csvx').hidden = !own;
   facts(); note(first); store.set(KEY, JSON.stringify(S));
@@ -107,7 +107,7 @@ function room() {
   $('room').classList.toggle('edit', editing); $('df').classList.toggle('phone', phone); $('de').textContent = editing ? (small.matches ? 'See the page' : 'Done editing') : 'Edit words'; $('de').setAttribute('aria-expanded', editing); $('size').setAttribute('aria-pressed', phone);
   for (const t of $('tabs').children) { const on = t.dataset.o === open; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; if (on) { t.scrollIntoView({ block: 'nearest', inline: 'nearest' }); $('df').setAttribute('aria-labelledby', t.id); } }
 }
-function visit(k, edit = editing) { open = k; editing = edit; phone = phone && !small.matches; if (!$('dlg').open) $('dlg').showModal(); room(); tip(k === 'app' && !edit ? 'Try it: add, edit and sort. Records typed in this preview are not kept, but the file you download keeps them.' : ''); page(); if (editing) editor(); }
+function visit(k, edit = editing) { open = k; editing = edit; phone = phone && !small.matches; if (!$('dlg').open) $('dlg').showModal(); room(); tip(k === 'app' && !edit ? 'Try it: add, edit and sort. This preview forgets what you type. The file you download remembers it.' : ''); page(); if (editing) editor(); }
 let later; function redraw(now) { clearTimeout(later); stale = true; later = setTimeout(() => { Object.assign(files, build(S, usable(), [open])); store.set(KEY, JSON.stringify(S)); dress(resolve(S.brand)); page(top); }, now ? 0 : 350); }
 
 const ROOT = { site: 'site', readme: 'readme', app: 'app', doc: 'doc', game: 'game', dashboard: 'data' };
