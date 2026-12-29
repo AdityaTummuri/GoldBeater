@@ -16,6 +16,7 @@ The model sends words and facts. Goldbeater renders the finished files, all in o
 
 ## Working
 - Site, app, dashboard, document, README, game, and artwork for existing pages, in eight looks and any language, with labels built in for 11
+- Your own logo and photos
 - 3D scenes, transitions and optional sound
 - Slop checker for HTML, CSS, JSX, Vue, Svelte, Astro and Markdown
 - Studio page: one sentence in, six matching outputs, every word editable
@@ -30,4 +31,3 @@ The model sends words and facts. Goldbeater renders the finished files, all in o
 ## Not done
 - Blind comparison with people
 - Benchmark runs with browsers blocked, on every model
-- Photos and a logo

@@ -9,6 +9,7 @@
 - 3D opening scenes for six looks, light effects for the other two, transitions in each look's own style, and optional sound that is off by default.
 - Two opening layouts for each look, and more kinds of question, visit and footer sections.
 - The studio edits every word by hand, has a phone view and undo, and shows previews in a sealed frame.
+- Your own logo, hero photo and feature photos, from files in the project. Words over a photo stay readable on any picture. Five looks have no place for feature photos, and the reply says so.
 - Every sample brand has its own records, figures and document.
 - The game is rebuilt: a poster start screen, blocks and ground of its own in each look, combos, pause, optional sound, and play without Matter.js.
 - Each look has its own page structure for sites, apps and documents.

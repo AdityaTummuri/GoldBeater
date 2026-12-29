@@ -30,7 +30,7 @@ For another MCP app, download this repository and point the app at the server:
 
 ## What it makes
 
-- **Site:** hero with live or 3D artwork, features, steps, menus or price lists, plans, questions, opening hours. Every section is optional, and each look has two opening layouts.
+- **Site:** hero with live or 3D artwork or your own photo, features, steps, menus or price lists, plans, questions, opening hours. Every section is optional, and each look has two opening layouts.
 - **App:** a records app with search, filters, sorting, totals, undo and CSV export. It saves in the visitor's browser.
 - **Dashboard:** from finished numbers, or straight from a CSV. The tool does the sums, shows missing months as gaps and refuses to guess at unclear dates or mixed currencies.
 - **Document:** a report, proposal, menu or guide with tables and charts that prints cleanly.
@@ -73,7 +73,7 @@ Send `lang`, such as `fr` or `ar`. The page's own labels are built in for French
 
 ## One file holds the brand
 
-`DESIGN.md` follows the open [design.md format](https://github.com/google-labs-code/design.md), so other agents can read it. Change `look`, `color` or `art` at the top, make `all`, and every output follows. If a project already has a `DESIGN.md`, Goldbeater keeps it and uses its main colour.
+`DESIGN.md` follows the open [design.md format](https://github.com/google-labs-code/design.md), so other agents can read it. Change `look`, `color` or `art` at the top, make `all`, and every output follows. If a project already has a `DESIGN.md`, Goldbeater keeps it and uses its main colour. Set `logo` to a picture in the project and it takes the place of the name at the top of every page.
 
 ## Without an agent
 

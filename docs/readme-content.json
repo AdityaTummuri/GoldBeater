@@ -13,7 +13,7 @@
   "items": [
    {
     "title": "Site",
-    "text": "hero with live or 3D artwork, features, steps, menus or price lists, plans, questions, opening hours. Every section is optional, and each look has two opening layouts."
+    "text": "hero with live or 3D artwork or your own photo, features, steps, menus or price lists, plans, questions, opening hours. Every section is optional, and each look has two opening layouts."
    },
    {
     "title": "App",
@@ -74,7 +74,7 @@
   },
   {
    "title": "One file holds the brand",
-   "text": "`DESIGN.md` follows the open [design.md format](https://github.com/google-labs-code/design.md), so other agents can read it. Change `look`, `color` or `art` at the top, make `all`, and every output follows. If a project already has a `DESIGN.md`, Goldbeater keeps it and uses its main colour."
+   "text": "`DESIGN.md` follows the open [design.md format](https://github.com/google-labs-code/design.md), so other agents can read it. Change `look`, `color` or `art` at the top, make `all`, and every output follows. If a project already has a `DESIGN.md`, Goldbeater keeps it and uses its main colour. Set `logo` to a picture in the project and it takes the place of the name at the top of every page."
   },
   {
    "title": "Without an agent",
