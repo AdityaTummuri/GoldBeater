@@ -1,0 +1,31 @@
+{
+  "brief": "wine",
+  "arm": "goldbeater",
+  "model": "claude-haiku-5-5",
+  "pages": {
+    "index.html": {
+      "made": true,
+      "readFrom": "source",
+      "notSettled": [],
+      "facts": 21,
+      "shown": 21,
+      "onlyInCode": [],
+      "missing": [],
+      "numbersNotInBrief": [],
+      "scriptErrors": null,
+      "loadsFrom": null
+    },
+    "document.html": {
+      "made": true,
+      "readFrom": "source",
+      "notSettled": [],
+      "facts": 15,
+      "shown": 15,
+      "onlyInCode": [],
+      "missing": [],
+      "numbersNotInBrief": [],
+      "scriptErrors": null,
+      "loadsFrom": null
+    }
+  }
+}

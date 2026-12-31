@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hiring the back room · Harrow &amp; Quince</title>
+<style>
+  @page { size: A4; margin: 16mm 18mm 18mm; }
+
+  :root {
+    --paper: #F3EEE5;
+    --ink: #1E1A16;
+    --ink-2: #5B5249;
+    --claret: #5C1E26;
+    --ochre: #9C7430;
+    --rule: rgba(30, 26, 22, 0.16);
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 56px 32px 64px;
+  }
+
+  .label {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.01em; }
+  .amp { font-style: italic; color: var(--claret); }
+
+  /* Masthead */
+  .masthead {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--ink);
+  }
+  .mark { font-family: var(--serif); font-size: 24px; }
+  .masthead .label { text-align: right; }
+
+  h1 {
+    font-size: 46px;
+    line-height: 1.05;
+    margin: 36px 0 16px;
+  }
+  .intro { font-size: 16px; color: var(--ink-2); max-width: 36em; }
+
+  /* Sections */
+  section {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    break-inside: avoid;
+  }
+  .sec-title {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .num { font-family: var(--serif); font-style: italic; color: var(--ochre); font-size: 17px; }
+  h2 { font-size: 26px; line-height: 1.15; }
+
+  /* Key figures */
+  .figures {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+  }
+  .figures div { padding: 18px 16px 18px 0; }
+  .figures div + div { padding-left: 16px; border-left: 1px solid var(--rule); }
+  .figures .k { font-family: var(--serif); font-size: 34px; line-height: 1; margin-bottom: 8px; }
+  .figures .t { font-size: 13px; color: var(--ink-2); line-height: 1.45; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 12px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { font-weight: 600; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); }
+  td.r, th.r { text-align: right; white-space: nowrap; }
+  td.note { color: var(--ink-2); font-size: 14px; }
+  tr.na td { color: var(--ink-2); }
+
+  /* Two columns */
+  .two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+  .two p + p { margin-top: 10px; }
+  .two p { color: var(--ink); }
+
+  /* Timeline */
+  .timeline { list-style: none; position: relative; }
+  .timeline li {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 24px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .timeline li:last-child { border-bottom: none; }
+  .timeline .when { font-family: var(--serif); font-size: 18px; line-height: 1.3; }
+  .timeline .what { color: var(--ink-2); }
+
+  /* Facts box */
+  .box {
+    border: 1px solid var(--ink);
+    padding: 20px 24px;
+    margin-top: 4px;
+  }
+  .box p + p { margin-top: 8px; }
+  .box strong { font-weight: 600; }
+
+  /* Contact */
+  .contact { display: flex; justify-content: space-between; gap: 24px; align-items: flex-end; flex-wrap: wrap; }
+  .contact .big { font-family: var(--serif); font-size: 22px; line-height: 1.3; }
+  .contact .small { color: var(--ink-2); font-size: 14px; }
+
+  footer {
+    margin-top: 48px;
+    padding-top: 14px;
+    border-top: 1px solid var(--ink);
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--ink-2);
+    letter-spacing: 0.04em;
+  }
+
+  @media (max-width: 640px) {
+    .page { padding: 40px 20px 48px; }
+    .masthead { flex-direction: column; align-items: flex-start; }
+    .masthead .label { text-align: left; }
+    h1 { font-size: 38px; }
+    .figures { grid-template-columns: 1fr 1fr; }
+    .figures div:nth-child(3) { border-left: none; padding-left: 0; }
+    .figures div:nth-child(n+3) { border-top: 1px solid var(--rule); }
+    .two { grid-template-columns: 1fr; gap: 24px; }
+    .timeline li { grid-template-columns: 1fr; gap: 4px; }
+    footer { flex-direction: column; gap: 4px; }
+  }
+
+  @media print {
+    body { font-size: 11pt; }
+    .page { max-width: none; padding: 0; margin: 0; }
+    h1 { font-size: 36pt; margin-top: 24pt; }
+    section { margin-top: 20pt; padding-top: 14pt; }
+    h2 { font-size: 18pt; }
+    .figures .k { font-size: 24pt; }
+    table, .box, .figures, .timeline li { break-inside: avoid; }
+    footer { position: fixed; bottom: 0; left: 0; right: 0; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header class="masthead">
+    <span class="mark">Harrow <span class="amp">&amp;</span> Quince</span>
+    <span class="label">Private hire · Back room guide</span>
+  </header>
+
+  <h1>Hiring the back room.</h1>
+  <p class="intro">Everything you need to plan a private event in our back room: capacity, pricing by day, the set menu, how to hold your date, and what happens when.</p>
+
+  <section>
+    <div class="sec-title"><span class="num">01</span><h2>The room at a glance</h2></div>
+    <div class="figures">
+      <div><div class="k">22</div><div class="t">People seated</div></div>
+      <div><div class="k">35</div><div class="t">People standing</div></div>
+      <div><div class="k">6pm</div><div class="t">Room from</div></div>
+      <div><div class="k">10.30pm</div><div class="t">Room until</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-title"><span class="num">02</span><h2>Minimum spend</h2></div>
+    <table>
+      <thead>
+        <tr><th>Day</th><th class="r">Minimum spend</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Wednesday and Thursday</td><td class="r">$900</td></tr>
+        <tr><td>Friday and Saturday</td><td class="r">$1,400</td></tr>
+        <tr class="na"><td>Sunday</td><td class="r">Not available</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <div class="sec-title"><span class="num">03</span><h2>Set menu</h2></div>
+    <div class="box">
+      <p><strong>Three courses for $52 a person.</strong></p>
+      <p>Final numbers and any dietary needs are due 5 days before your event.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-title"><span class="num">04</span><h2>Holding your date</h2></div>
+    <div class="box">
+      <p><strong>A $250 deposit holds the date.</strong></p>
+      <p>It is returned in full if you cancel 14 days or more before your event.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-title"><span class="num">05</span><h2>Timeline</h2></div>
+    <ol class="timeline">
+      <li><span class="when">When you book</span><span class="what">Pay the $250 deposit to hold the date.</span></li>
+      <li><span class="when">14 days or more before</span><span class="what">Last point for a full deposit refund if you cancel.</span></li>
+      <li><span class="when">5 days before</span><span class="what">Send your final numbers and any dietary needs.</span></li>
+      <li><span class="when">Your event</span><span class="what">The room is yours from 6pm to 10.30pm.</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="sec-title"><span class="num">06</span><h2>Getting in</h2></div>
+    <div class="two">
+      <div>
+        <p><strong>Its own door on Fennel Lane.</strong></p>
+        <p>The back room has a separate entrance from the bar.</p>
+      </div>
+      <div>
+        <p><strong>Step-free access.</strong></p>
+        <p>There are no steps between the door and the room.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-title"><span class="num">07</span><h2>Contact</h2></div>
+    <div class="contact">
+      <div>
+        <p class="big">Harrow &amp; Quince</p>
+        <p class="small">41 Tallow Street</p>
+      </div>
+      <p class="big">555 0148</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>Harrow &amp; Quince · 41 Tallow Street · 555 0148</span>
+    <span>Back room guide</span>
+  </footer>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,120 @@
+{
+  "color": {
+    "$type": "color",
+    "primary": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1569,
+          0.098,
+          0.0627
+        ],
+        "hex": "#281910"
+      }
+    },
+    "on-primary": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "hex": "#ffffff"
+      }
+    },
+    "accent": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2431,
+          0.3294,
+          0.7961
+        ],
+        "hex": "#3e54cb"
+      }
+    },
+    "surface": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9608,
+          0.9137,
+          0.8627
+        ],
+        "hex": "#f5e9dc"
+      }
+    },
+    "on-surface": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1569,
+          0.098,
+          0.0627
+        ],
+        "hex": "#281910"
+      }
+    },
+    "on-surface-quiet": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4,
+          0.3412,
+          0.302
+        ],
+        "hex": "#66574d"
+      }
+    },
+    "panel": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9059,
+          0.8549,
+          0.8078
+        ],
+        "hex": "#e7dace"
+      }
+    },
+    "line": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8,
+          0.749,
+          0.702
+        ],
+        "hex": "#ccbfb3"
+      }
+    }
+  },
+  "font": {
+    "$type": "fontFamily",
+    "display": {
+      "$value": "Big Shoulders Variable"
+    },
+    "body": {
+      "$value": "Commissioner Variable"
+    }
+  },
+  "weight": {
+    "$type": "fontWeight",
+    "display": {
+      "$value": 430
+    },
+    "body": {
+      "$value": 400
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "control": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      }
+    }
+  }
+}
