@@ -5,7 +5,11 @@
 
 # Goldbeater
 
-Goldbeater is an MCP server and Claude Code plugin that turns a few hundred words into a finished website, app, dashboard, document, README or game, all in one matching brand. The model never writes HTML or CSS, so small models get the same design as large ones. It has no dependencies, no account and no telemetry.
+Give Goldbeater a few hundred words and it makes a finished website, app, dashboard, document, README or game, all in one matching brand. It is an MCP server and Claude Code plugin. The model never writes HTML or CSS, so small models get the same design as large ones, for far fewer tokens. No dependencies, no account, no telemetry.
+
+![First screens of eight websites, one in each look](assets/looks.jpg)
+
+These are sample brands, one in each of the eight looks.
 
 ## Install
 
@@ -30,13 +34,13 @@ For another MCP app, download this repository and point the app at the server:
 
 ## What it makes
 
-- **Site:** hero with live or 3D artwork or your own photo, features, steps, menus or price lists, plans, questions, opening hours. Every section is optional, and each look has two opening layouts.
-- **App:** a records app with search, filters, sorting, totals, undo and CSV export. Records with a status also show as a board, and dated ones as an agenda. It saves in the visitor's browser.
-- **Dashboard:** from finished numbers, or straight from a CSV, in one of three page layouts. The tool does the sums, shows missing months as gaps and refuses to guess at mixed currencies, or at unclear dates when no language settles them.
-- **Document:** a report, proposal, menu or guide with tables and charts that prints cleanly.
-- **README:** clean Markdown and a banner in the brand's own lettering, for light and dark mode. This page was made with it.
-- **Game:** a stacking game with real physics, built from the brand's own words.
-- **Art:** one script that adds the brand's moving artwork to any page you already have.
+- **Site:** artwork that moves or your own photo, features, steps, menus, prices, questions and opening hours. Every section is optional.
+- **App:** records with search, filters, sorting, totals, undo and CSV export, as a table, board or agenda. It saves in the visitor's browser.
+- **Dashboard:** from finished numbers or straight from a CSV. The tool does the sums and refuses to guess at mixed currencies.
+- **Document:** a report, proposal, menu or guide that prints cleanly.
+- **README:** clean Markdown and a banner in the brand's own lettering. This page was made with it.
+- **Game:** a stacking game built from the brand's own words.
+- **Art:** one script that adds the brand's moving artwork to a page you already have.
 
 ## Commands
 
@@ -47,46 +51,53 @@ For another MCP app, download this repository and point the app at the server:
 | `slots` | Shows more detail on the content a kind can take. Not needed before `make` |
 | `check` | Scores a page or README for generated-looking design and fixes the safe problems |
 
+## One brand, everything matches
+
+![A farm stall's website, job board, dashboard, price list and game in the same pink, green and fruit artwork](assets/one-brand.jpg)
+
+Name one of the eight looks and every file follows it: `porcelain`, `oxblood`, `signal`, `lagoon`, `alloy`, `press`, `orchard` or `velvet`. Bring your own colour and the text is corrected until it is readable.
+
+The brand lives in `DESIGN.md`, in the open [design.md format](https://github.com/google-labs-code/design.md). Change `look`, `color` or `art` at the top, call `brand`, and everything already made changes with it. Set `logo` to use your own.
+
+## Or a design of its own
+
+![Four briefs, each with two different composed designs](assets/composed.jpg)
+
+Name no look and the website is composed for your brand. Layout, type, colour, artwork and motion are picked separately, under rules that keep the page readable. Above, each column is one brief dealt twice. `look: "new"` deals another. [How it works](docs/ENGINE.md).
+
+This is new and covers websites only. Other files made for the same brand still use one of the eight looks, so they will not match a composed site. Name a look when you need a set.
+
 ## What it saves
 
-The same briefs, given to the same models with and without Goldbeater, measured at commit `1891cdc` (the code has changed since). These are the five briefs that give many facts. Whole session, thousand tokens, average per run:
+Whole session in thousand tokens, average per run, on five briefs that give many facts:
 
-| Model | Runs without and with | Without | With |
-|---|---|---|---|
-| Claude Haiku 5.5 | 15 each | 281 | 50 |
-| Claude Sonnet 5.6 | 5 each | 313 | 47 |
-| Claude Opus 5.6 | 5 each | 753 | 112 |
-| Claude Fable 5.2 | 5 each | 404 | 45 |
-| Gemini 4 Hydrogen | 5 each | 397 | 62 |
-| Gemini Helium | 5 each | 323 | 63 |
+| Model | Runs without and with | Without | With | Saved |
+|---|---|---|---|---|
+| Claude Haiku 5.5 | 15 each | 281 | 50 | 82% |
+| Claude Sonnet 5.6 | 5 each | 313 | 47 | 85% |
+| Claude Opus 5.6 | 5 each | 753 | 112 | 85% |
+| Claude Fable 5.2 | 5 each | 404 | 45 | 89% |
+| Gemini 4 Hydrogen | 5 each | 397 | 62 | 85% |
+| Gemini Helium | 5 each | 323 | 63 | 80% |
+
+Measured at commit `1891cdc`. On newer code, one Haiku run of one brief saved 67%, 135 against 45 ([both results, pages included](test/evals/compared/haiku-wine/README.md)).
 
 What went less well:
 
-- On two open briefs, with few facts and full freedom, Sonnet set Goldbeater's page aside and wrote its own, saving almost nothing (362 against 354). Haiku and Gemini still used 70 to 78% fewer tokens there. Opus and Fable have no finished open-brief runs with Goldbeater.
-- Goldbeater pages lost facts. Over all briefs, 11 of 1,316 facts were missing and 10 claims contradicted the brief. Hand-written pages from the same models missed none of 1,328 and had 2 wrong claims. They did invent more: 51 claims against 1. This is our own check.
-- 2 of the 5 Opus runs and 2 of the 5 Gemini Hydrogen runs without Goldbeater opened a browser, which adds tokens. Later runs were told not to.
-- GPT models were not run with Goldbeater.
-- Nobody has judged which pages look better. A [blind test](results/blind-test.html) is ready and not yet filled in.
+- With few facts and full freedom, Sonnet set Goldbeater's page aside, wrote its own and saved almost nothing. Haiku and Gemini still saved 70 to 78%. Opus and Fable have no finished runs of that kind with Goldbeater.
+- Goldbeater pages missed 11 of 1,316 facts and contradicted the brief 10 times. Hand-written pages missed none of 1,328 and contradicted it twice, but invented 51 claims against 1.
+- 2 of the 5 Opus and 2 of the 5 Gemini Hydrogen runs without Goldbeater opened a browser, which adds tokens.
+- Nobody has judged which pages look better. GPT models were not run with Goldbeater.
 
 [All figures and missing runs](results/haiku/results.md).
 
-## A design of its own
+## Motion, 3D and sound
 
-Name one of the eight looks and a website uses it. Name none and it is composed for your brand: layout, type, colour, artwork and motion are picked separately from a seed, under rules that keep the page readable. The design is kept in `DESIGN.md`, so remaking gives the same page; `look: "new"` deals another. This is new, covers websites only, and nobody has reviewed it yet. How it works: `docs/ENGINE.md`.
-
-## Eight looks
-
-`porcelain`, `oxblood`, `signal`, `lagoon`, `alloy`, `press`, `orchard` and `velvet`. Each sets the colour, type, page structure, artwork, motion and sound. The brand name picks the artwork and one of two opening layouts, so two brands on one look still differ. Any lead colour works: text is corrected until it is readable.
-
-Six looks open with a 3D scene. It loads after the page is showing, and the still artwork stays if 3D is blocked, the device is weak or the visitor prefers less motion. Sound is off until the visitor turns it on.
+Six looks open with a 3D scene that loads after the page is showing. The still artwork stays if 3D is blocked, the device is weak or the visitor prefers less motion. Sound is off until the visitor turns it on.
 
 ## Languages
 
-Send `lang`, such as `fr` or `ar`. The page's own labels are built in for French, Spanish, German, Portuguese, Italian, Arabic, Hebrew, Japanese, Chinese (simplified and traditional) and Hindi, and right-to-left pages are mirrored. For other languages, send the labels too. No native speaker has checked the translations yet.
-
-## One file holds the brand
-
-`DESIGN.md` follows the open [design.md format](https://github.com/google-labs-code/design.md), so other agents can read it. Change `look`, `color` or `art` at the top, call `brand`, and the file's colours and every output follow. If a project already has a `DESIGN.md`, Goldbeater keeps it and uses its main colour. Set `logo` to a picture in the project and it takes the place of the name at the top of every page except the game.
+Send `lang`, such as `fr` or `ar`. Labels are built in for French, Spanish, German, Portuguese, Italian, Arabic, Hebrew, Japanese, Chinese (simplified and traditional) and Hindi, and right-to-left pages are mirrored. No native speaker has checked the translations yet.
 
 ## Without an agent
 
@@ -105,7 +116,10 @@ It will not replace a file it did not make, or one you have edited, unless you a
 
 ## Known limits
 
-Each kind has a fixed set of sections. For a layout it does not offer, write your own page and use `art` and `check`. Forms, payments and logins are not included. Apps keep data in one browser. Tested in Chrome only: not yet in Safari, Firefox or with a screen reader.
+- Each kind has a fixed set of sections. For anything else, write your own page and use `art` and `check`. The [interactive portfolio](examples/portfolio/README.md) shows how far a hand-written page can go from a Goldbeater design.
+- A composed site can drop a `backdrop` without saying so when the content also has a `product` section.
+- Forms, payments and logins are not included. Apps keep data in one browser.
+- Tested in Chrome only: not yet in Safari, Firefox or with a screen reader.
 
 ## Credits
 

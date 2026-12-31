@@ -1,6 +1,6 @@
 # Status
 
-30 December 2026, version 0.2.0 in progress, not released.
+31 December 2026, version 0.2.0 in progress, not released.
 
 ## What it is
 The model sends words and facts. Goldbeater renders the finished files, all in one matching brand.
@@ -15,7 +15,7 @@ The model sends words and facts. Goldbeater renders the finished files, all in o
 - Browser checks run on GitHub's machines (`.github/workflows/pages.yml`).
 
 ## Working
-- Composed website designs for a brand with no look named (`docs/ENGINE.md`): 172 moves, 16 choices. Not yet reviewed or tried with a real model; apps, dashboards, documents and games still use the eight looks
+- Composed website designs for a brand with no look named (`docs/ENGINE.md`): 172 moves, 16 choices. Tried once with Haiku and once with Gemini Helium, not yet reviewed blind; apps, dashboards, documents and games still use the eight looks
 - Site, app, dashboard, document, README, game, and artwork for existing pages, in eight looks and any language, with labels built in for 11
 - Your own logo and photos
 - 3D scenes, transitions and optional sound
@@ -40,4 +40,6 @@ The model sends words and facts. Goldbeater renders the finished files, all in o
 - Blind comparison with people: `results/blind-test.html` is built, nobody has filled it in
 - Missing benchmark runs: Opus and Fable on the open briefs, GPT with Goldbeater, small models through a free API
 - Rerunning the runs without Goldbeater that opened a browser
-- Screenshots in the README
+- A composed site and the document, app, dashboard or game beside it do not match
+- A `backdrop` is dropped without a word when a composed site also has a `product` section, and the checker still gives 100
+- Default labels suit shops: a portfolio gets "Visit" and calls its projects "About"
